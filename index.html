@@ -1283,20 +1283,20 @@
     <section class="home-menu" id="homeMenu" aria-label="Menu chính">
       <div class="home-menu-header">
         <h2>Chọn chế độ bắt đầu</h2>
-        <p>Chọn <strong>Ôn tập</strong> (hỗ trợ chọn nhanh 10 / 20 / 30 câu hoặc đầy đủ) hoặc <strong>Thi thử</strong> (30 TN + 2 TL) với 14 bộ đề từ kho 449 câu. Kết quả tự động lưu ngay mỗi lần chọn đáp án.</p>
+        <p>Chọn <strong>Ôn tập</strong> (hỗ trợ chọn nhanh 10 / 20 / 30 câu hoặc đầy đủ) hoặc <strong>Thi thử</strong> (30 TN + 2 TL) với 14 bộ đề từ kho 449 câu. Khi đã bấm vào làm đề, kết quả sẽ tự chốt 1 lần cuối khi bạn nộp bài, hết giờ hoặc thoát đề.</p>
       </div>
       <div class="home-menu-grid">
         <button class="menu-card practice-card" id="homePracticeBtn" type="button">
           <div class="menu-card-icon" aria-hidden="true">📖</div>
           <h3>Ôn tập</h3>
-          <p>Hiện đúng/sai và giải thích chi tiết ngay sau mỗi câu trả lời, tự luận C hỗ trợ chấm AI &amp; barem. Kết quả tự động lưu liên tục.</p>
+          <p>Hiện đúng/sai và giải thích chi tiết ngay sau mỗi câu trả lời, tự luận C hỗ trợ chấm AI &amp; barem. Tự động chốt kết quả lần cuối khi nộp hoặc thoát đề.</p>
           <span class="menu-card-cta">Chọn bộ đề ôn tập →</span>
         </button>
 
         <button class="menu-card exam-card" id="homeExamBtn" type="button">
           <div class="menu-card-icon" aria-hidden="true">📝</div>
           <h3>Thi thử</h3>
-          <p>Mô phỏng phòng thi thực tế 90 phút đếm ngược, nộp bài hoặc hết giờ tự động chấm &amp; lưu điểm lên BXH (vô tình thoát vẫn lưu).</p>
+          <p>Mô phỏng phòng thi thực tế 90 phút đếm ngược, nộp bài, hết giờ hoặc vô tình thoát đều tự động chốt &amp; lưu điểm lần cuối lên BXH.</p>
           <span class="menu-card-cta">Chọn bộ đề thi thử →</span>
         </button>
 
@@ -1314,7 +1314,7 @@
       <div class="set-panel-topbar">
         <button class="btn" id="backToMenuBtn" type="button">← Menu chính</button>
         <div class="set-panel-mode-title" id="setPanelModeTitle">📖 Chế độ Ôn tập — Chọn mức câu &amp; bộ đề bên dưới để bắt đầu</div>
-        <span class="autosave-badge" id="autosaveStatus">💾 Tự động lưu kết quả</span>
+        <span class="autosave-badge" id="autosaveStatus">🛡️ Tự chốt điểm khi nộp hoặc thoát đề</span>
       </div>
 
       <div class="practice-count-bar" id="practiceCountBar">
@@ -8987,6 +8987,7 @@
       timerHandle: null,
       reviewFilter: "all",
       isRetryMode: false,
+      attemptFinalized: false,
       rankSubmitted: false,
       lastSubmittedScoreCents: null,
       rankSubmitting: false,
@@ -9346,57 +9347,71 @@
       return "Ẩn danh";
     }
 
-    function buildAttemptPayload(useLastAnswerSnapshot = true) {
+    function getCurrentElapsedSeconds() {
+      if (state.startedAtMs > 0 && !state.submitted) {
+        const wall = Math.max(state.elapsedSeconds, Math.floor((Date.now() - state.startedAtMs) / 1000));
+        return state.mode === "exam" ? Math.min(wall, getExamDurationSeconds()) : wall;
+      }
+      return state.elapsedSeconds;
+    }
+
+    function buildAttemptPayload() {
       const modeTag = state.mode === "exam" ? "exam" : "practice";
       const live = getLiveAttemptTotals();
-      const hasSnap = useLastAnswerSnapshot && state.lastAnswerCount > 0;
       return {
         name: getResolvedPlayerName(),
         setId: `nnlt:${modeTag}:${state.currentSetId}`,
-        score: hasSnap ? state.lastAnswerScore : live.scoreNum,
-        correct: hasSnap ? state.lastAnswerCorrect : live.counts.mcqCorrect,
-        timeSeconds: hasSnap ? state.lastAnswerTimeSeconds : state.elapsedSeconds
+        rawSetId: state.currentSetId,
+        score: live.scoreNum,
+        maxScore: Number(formatCents(live.counts.maxCents)),
+        correct: live.counts.mcqCorrect,
+        timeSeconds: getCurrentElapsedSeconds(),
+        startedAtMs: state.startedAtMs || Date.now(),
+        examLimitSec: state.mode === "exam" ? getExamDurationSeconds() : null
       };
-    }
-
-    function savePendingAttempt(forceEvenIfZero = false) {
-      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId) return;
-      if (!forceEvenIfZero && state.lastAnswerCount <= 0) return;
-      try {
-        const payload = buildAttemptPayload(true);
-        localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(payload));
-        if (elAutosaveStatus) {
-          const showExactScore = state.mode === "practice" || state.submitted;
-          const live = getLiveAttemptTotals();
-          elAutosaveStatus.textContent = showExactScore
-            ? `💾 Đã tự lưu (${payload.score.toFixed(2)}đ • ${live.counts.mcqAnswered}/${live.counts.mcqTotal} TN)`
-            : `💾 Đã tự lưu (${live.counts.mcqAnswered}/${live.counts.mcqTotal} câu TN)`;
-        }
-      } catch (_) {}
     }
 
     function clearPendingAttempt() {
       try { localStorage.removeItem(STORAGE_PENDING_KEY); } catch (_) {}
     }
 
-    function recordLatestAttemptSnapshot(forceEvenIfZero = false) {
-      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId) return;
+    // Lưu nháp ngầm vào bộ nhớ máy để phòng sự cố mất điện/sập trình duyệt — KHÔNG cập nhật điểm bộ đề hay gửi mạng liên tục
+    function updateSilentAttemptDraft() {
+      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId || state.attemptFinalized) return;
       const live = getLiveAttemptTotals();
       state.lastAnswerCount = live.actionCount;
       state.lastAnswerCorrect = live.counts.mcqCorrect;
       state.lastAnswerScoreCents = live.totalEarnedCents;
       state.lastAnswerScore = live.scoreNum;
-      state.lastAnswerTimeSeconds = state.elapsedSeconds;
+      state.lastAnswerTimeSeconds = getCurrentElapsedSeconds();
+      try {
+        const draftPayload = buildAttemptPayload();
+        localStorage.setItem(STORAGE_PENDING_KEY, JSON.stringify(draftPayload));
+      } catch (_) {}
+    }
 
-      if (live.actionCount > 0 || forceEvenIfZero) {
-        saveBestScore(state.currentSetId, live.scoreNum, true, Number(formatCents(live.counts.maxCents)));
-        savePendingAttempt(forceEvenIfZero);
+    function markAttemptDirtyOnUserAction() {
+      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId) return;
+      if (state.attemptFinalized && (state.mode === "practice" || !state.submitted)) {
+        state.attemptFinalized = false;
+        state.rankSubmitted = false;
+        if (elAutosaveStatus) {
+          elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
+        }
       }
+      updateSilentAttemptDraft();
     }
 
     function sendScoreReliable(payload, useBeacon = false) {
       if (typeof API_URL === "undefined" || !API_URL || API_URL.includes("PASTE_YOUR")) return;
-      const bodyStr = JSON.stringify(payload);
+      const networkPayload = {
+        name: payload.name,
+        setId: payload.setId,
+        score: payload.score,
+        correct: payload.correct,
+        timeSeconds: payload.timeSeconds
+      };
+      const bodyStr = JSON.stringify(networkPayload);
       if (useBeacon && navigator.sendBeacon) {
         try {
           const blob = new Blob([bodyStr], { type: "text/plain;charset=UTF-8" });
@@ -9415,25 +9430,25 @@
       } catch (_) {}
     }
 
-    function flushPendingAttempt(useBeacon = false, forceEvenIfZero = false) {
-      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId) return;
-      if (!forceEvenIfZero && state.lastAnswerCount <= 0) return;
-      const payload = buildAttemptPayload(true);
+    // Chốt và cập nhật điểm ĐÚNG 1 LẦN CUỐI khi người dùng ngừng làm đề (nộp bài, hết giờ, đổi đề, về menu hoặc đóng tab)
+    function finalizeActiveAttempt(useBeacon = false) {
+      if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId || state.attemptFinalized) return;
+      state.attemptFinalized = true;
+      const payload = buildAttemptPayload();
       const payloadCents = Math.round((Number(payload.score) || 0) * 100);
-      if (state.rankSubmitted && state.lastSubmittedScoreCents === payloadCents) {
-        clearPendingAttempt();
-        return;
-      }
-      state.rankSubmitted = true;
-      state.lastSubmittedScoreCents = payloadCents;
-      state.rankSendError = false;
+
+      saveBestScore(state.currentSetId, payload.score, true, payload.maxScore);
       clearPendingAttempt();
-      sendScoreReliable(payload, useBeacon);
+
+      if (!state.rankSubmitted) {
+        state.rankSubmitted = true;
+        state.lastSubmittedScoreCents = payloadCents;
+        state.rankSendError = false;
+        sendScoreReliable(payload, useBeacon);
+      }
+
       if (elAutosaveStatus) {
-        const showExactScore = state.mode === "practice" || state.submitted;
-        elAutosaveStatus.textContent = showExactScore
-          ? `✅ Đã lưu kết quả (${payload.score.toFixed(2)}đ)`
-          : `✅ Đã lưu kết quả tự động`;
+        elAutosaveStatus.textContent = `✅ Đã chốt kết quả lần cuối (${payload.score.toFixed(2)}đ)`;
       }
     }
 
@@ -9444,6 +9459,9 @@
         const payload = JSON.parse(raw);
         clearPendingAttempt();
         if (payload && payload.setId && payload.score !== undefined) {
+          if (payload.rawSetId) {
+            saveBestScore(payload.rawSetId, Number(payload.score) || 0, true, payload.maxScore ?? null);
+          }
           sendScoreReliable(payload, false);
         }
       } catch (_) {
@@ -9452,9 +9470,10 @@
     }
 
     function showHomeMenu() {
-      flushPendingAttempt(false);
+      finalizeActiveAttempt(false);
       stopTimer();
       state.hasActiveAttempt = false;
+      state.attemptFinalized = false;
       state.currentSetId = null;
       elHomeMenu.style.display = "block";
       elSetPanel.style.display = "none";
@@ -9466,10 +9485,11 @@
     }
 
     function openModePicker(targetMode) {
-      flushPendingAttempt(false);
+      finalizeActiveAttempt(false);
       stopTimer();
       state.mode = targetMode;
       state.hasActiveAttempt = false;
+      state.attemptFinalized = false;
       state.currentSetId = null;
       elModePracticeBtn.classList.toggle("active", targetMode === "practice");
       elModeExamBtn.classList.toggle("active", targetMode === "exam");
@@ -9478,8 +9498,8 @@
         targetMode === "exam"
           ? "📝 Chế độ Thi thử (90 phút • 30 TN + 2 TL = 10.00đ) — Chọn bộ đề bên dưới để bắt đầu"
           : "📖 Chế độ Ôn tập — Chọn mức số câu (10 / 20 / 30 / Đầy đủ) & bộ đề bên dưới";
-      elSetDesc.innerHTML = `<strong>Hãy chọn 1 trong ${QUIZ_SETS.length} bộ đề chuẩn 32 câu (hoặc 🎲 Đề ngẫu nhiên)</strong> ở trên để bắt đầu. Điểm số tự động lưu ngay từ lần chọn đáp án đầu tiên.`;
-      if (elAutosaveStatus) elAutosaveStatus.textContent = "💾 Tự động lưu kết quả";
+      elSetDesc.innerHTML = `<strong>Hãy chọn 1 trong ${QUIZ_SETS.length} bộ đề chuẩn 32 câu (hoặc 🎲 Đề ngẫu nhiên)</strong> ở trên để bắt đầu. Khi đã bấm vào làm đề, kết quả sẽ tự động chốt 1 lần cuối khi nộp bài, hết giờ hoặc thoát ra.`;
+      if (elAutosaveStatus) elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
       elHomeMenu.style.display = "none";
       elSetPanel.style.display = "block";
       elQuizWorkspace.style.display = "none";
@@ -9526,7 +9546,7 @@
     }
 
     function loadRandomSet() {
-      flushPendingAttempt(false);
+      finalizeActiveAttempt(false);
       const allMcqs = ALL_QUESTIONS.filter((q) => q.type !== "essay");
       const allEssays = ALL_QUESTIONS.filter((q) => q.type === "essay");
       const pickedMcqs = shuffleArray(allMcqs).slice(0, 30);
@@ -9536,6 +9556,7 @@
       state.currentSetId = "random-full";
       state.hasActiveAttempt = true;
       state.isRetryMode = false;
+      state.attemptFinalized = false;
       state.submitted = false;
       state.rankSubmitted = false;
       state.lastSubmittedScoreCents = null;
@@ -9556,7 +9577,7 @@
       state.aiAutoGrading = false;
       state.reviewFilter = "all";
 
-      if (elAutosaveStatus) elAutosaveStatus.textContent = "💾 Tự động lưu kết quả";
+      if (elAutosaveStatus) elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
       elModeExamBtn.textContent = "📝 Thi thử (90 phút)";
       updatePracticeLimitUI(); const activeLim = getActivePracticeMcqLimit(); elSetDesc.innerHTML = activeLim ? `<strong>Đề ngẫu nhiên — Mức luyện ${activeLim} câu TN (Tối đa ${(activeLim * 0.2).toFixed(2)}đ):</strong> Bốc ngẫu nhiên từ kho ${ALL_QUESTIONS.length} câu.` : `<strong>Đề ngẫu nhiên (32 câu: 30 TN + 2 Tự luận • 10.00đ):</strong> Bốc ngẫu nhiên chuẩn cấu trúc đề thi cuối kỳ từ toàn bộ kho ${ALL_QUESTIONS.length} câu (NNLT &amp; EE2081).`;
       elHomeMenu.style.display = "none";
@@ -9568,6 +9589,7 @@
       elTimerPill.style.display = "inline-flex";
       renderSetTabs();
       startTimer();
+      updateSilentAttemptDraft();
       renderAll();
     }
 
@@ -9580,10 +9602,11 @@
       const targetSet = QUIZ_SETS.find((s) => s.id === setId);
       if (!targetSet && !customSubset) return;
 
-      flushPendingAttempt(false);
+      finalizeActiveAttempt(false);
       state.currentSetId = setId;
       state.hasActiveAttempt = true;
       state.isRetryMode = Boolean(customSubset);
+      state.attemptFinalized = false;
       state.submitted = false;
       state.rankSubmitted = false;
       state.lastSubmittedScoreCents = null;
@@ -9605,7 +9628,7 @@
       state.aiAutoGrading = false;
       state.reviewFilter = "all";
 
-      if (elAutosaveStatus) elAutosaveStatus.textContent = "💾 Tự động lưu kết quả";
+      if (elAutosaveStatus) elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
       const mins = targetSet && targetSet.examMinutes ? targetSet.examMinutes : 90;
       elModeExamBtn.textContent = `📝 Thi thử (${mins} phút)`;
 
@@ -9627,6 +9650,7 @@
       elTimerPill.style.display = "inline-flex";
       renderSetTabs();
       startTimer();
+      updateSilentAttemptDraft();
       renderAll();
     }
 
@@ -9795,9 +9819,7 @@
     async function autoGradeEssaysAndSubmit(forceRegrade = false) {
       const essays = state.questions.filter((q) => q.type === "essay");
       if (!essays.length) {
-        if (!state.isRetryMode && !state.rankSubmitted) {
-          await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
-        }
+        finalizeActiveAttempt(false);
         return;
       }
 
@@ -9811,6 +9833,7 @@
         const alreadyOk = existing && !existing.error && !existing.loading && typeof existing.totalScore === "number";
         if (forceRegrade || !alreadyOk) {
           await gradeSingleEssayWithAI(q);
+          updateSilentAttemptDraft();
           updateSummaryMetricsUI();
           renderStatsAndPalette();
           renderReviewList();
@@ -9824,19 +9847,28 @@
         ? "🔄 Thử chấm lại AI toàn bộ Tự luận"
         : "🤖 Chấm lại AI toàn bộ Tự luận";
 
-      recordLatestAttemptSnapshot(true);
+      // Chốt điểm 1 lần cuối sau khi AI chấm xong phần Tự luận
+      if (!state.isRetryMode) {
+        if (!state.attemptFinalized && !anyError) {
+          const counts = getCounts();
+          saveBestScore(state.currentSetId, Number(formatCents(counts.earnedCents)), true, Number(formatCents(counts.maxCents)));
+          state.attemptFinalized = true;
+          clearPendingAttempt();
+          await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
+        } else if (!state.attemptFinalized) {
+          finalizeActiveAttempt(false);
+        } else if (forceRegrade && !anyError) {
+          const counts = getCounts();
+          saveBestScore(state.currentSetId, Number(formatCents(counts.earnedCents)), true, Number(formatCents(counts.maxCents)));
+          await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
+        }
+      } else {
+        clearPendingAttempt();
+      }
+
       updateSummaryMetricsUI();
       renderStatsAndPalette();
       renderReviewList();
-
-      // Lưu điểm lên hệ thống (BXH) kể cả khi AI chấm xong hoặc dùng điểm hiện có
-      if (!state.isRetryMode) {
-        if (!anyError) {
-          await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
-        } else {
-          flushPendingAttempt(false, true);
-        }
-      }
     }
 
     function getCounts() {
@@ -9915,7 +9947,7 @@
     }
 
     function checkAutoSaveIfAllDone() {
-      recordLatestAttemptSnapshot(false);
+      markAttemptDirtyOnUserAction();
     }
 
     function renderStatsAndPalette() {
@@ -10149,6 +10181,7 @@
         elEssayBox.style.display = "flex";
 
         elInsertSkeletonBtn.style.display = q.isCode ? "inline-flex" : "none";
+        elEssayEditor.readOnly = state.mode === "exam" && state.submitted;
         elEssayEditor.value = state.essayDrafts[q.id] || "";
         updateEssayCounterText();
 
@@ -10202,8 +10235,8 @@
       if (state.mode === "exam" && state.submitted) return;
 
       state.answers[q.id] = optionIdx;
-      // Lưu ngay điểm lần làm cuối, điểm cao nhất và bản nháp đồng bộ BXH ở MỖI lần chọn đáp án bất kỳ
-      recordLatestAttemptSnapshot(false);
+      // Chỉ cập nhật bản nháp ngầm trong máy; điểm chính thức chỉ chốt 1 lần cuối khi nộp bài, hết giờ hoặc thoát đề
+      markAttemptDirtyOnUserAction();
       renderAll();
     }
 
@@ -10341,12 +10374,13 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
       state.rankSubmitting = false;
       if (ok) {
+        state.attemptFinalized = true;
         state.rankSubmitted = true;
         state.lastSubmittedScoreCents = counts.earnedCents;
         state.rankSendError = false;
         clearPendingAttempt();
         if (elAutosaveStatus) {
-          elAutosaveStatus.textContent = `✅ Đã lưu kết quả (${payload.score.toFixed(2)}đ)`;
+          elAutosaveStatus.textContent = `✅ Đã chốt kết quả lần cuối (${payload.score.toFixed(2)}đ)`;
         }
       } else {
         state.rankSendError = true;
@@ -10391,7 +10425,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
       updateRankActionUI(counts);
 
-      if (state.currentSetId && (counts.mcqAnswered > 0 || counts.essayDraftCount > 0 || counts.essayGradedCount > 0 || state.submitted)) {
+      if (state.currentSetId && state.attemptFinalized && !state.isRetryMode) {
         saveBestScore(state.currentSetId, Number(scoreStr), true, Number(maxStr));
       }
     }
@@ -10399,10 +10433,11 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     function openSummary(options = {}) {
       const fromTimeout = Boolean(options.fromTimeout);
       const wasSubmitted = state.submitted;
+      state.elapsedSeconds = getCurrentElapsedSeconds();
       state.submitted = true;
       stopTimer();
 
-      recordLatestAttemptSnapshot(fromTimeout);
+      updateSilentAttemptDraft();
       const counts = getCounts();
       elSumTime.textContent = formatTime(state.elapsedSeconds);
 
@@ -10425,8 +10460,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         (q) => q.type === "essay" && (state.essayDrafts[q.id] || "").trim().length > 0
       );
 
-      if (!wasSubmitted && !hasWrittenEssay) {
-        // Không có bài tự luận nào được gõ -> lưu kết quả trắc nghiệm ngay lập tức không cần chờ mạng AI
+      if (!hasWrittenEssay) {
+        // Không có bài tự luận nào được gõ -> chốt kết quả 1 lần cuối ngay lập tức
         state.questions.forEach((q) => {
           if (q.type === "essay" && !state.essayAiResults[q.id]) {
             state.essayChecks[q.id] = q.rubric.map(() => false);
@@ -10438,8 +10473,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
             };
           }
         });
-        if (!state.isRetryMode && (counts.mcqAnswered > 0 || fromTimeout)) {
-          flushPendingAttempt(false, fromTimeout);
+        if (!state.isRetryMode) {
+          finalizeActiveAttempt(false);
         } else {
           clearPendingAttempt();
         }
@@ -10453,8 +10488,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       renderStatsAndPalette();
       renderReviewList();
 
-      // Có viết code Tự luận -> chấm AI tự động rồi lưu tổng điểm mới nhất
-      if (!wasSubmitted && !state.aiAutoGrading) {
+      // Có viết code Tự luận -> chấm AI tự động rồi chốt & lưu tổng điểm 1 lần cuối
+      if ((!wasSubmitted || !state.attemptFinalized) && !state.aiAutoGrading) {
         autoGradeEssaysAndSubmit(false);
       }
     }
@@ -10617,7 +10652,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
     function setMode(newMode) {
       if (state.mode === newMode) return;
-      flushPendingAttempt(false);
+      finalizeActiveAttempt(false);
       state.mode = newMode;
       elModePracticeBtn.classList.toggle("active", newMode === "practice");
       elModeExamBtn.classList.toggle("active", newMode === "exam");
@@ -10640,7 +10675,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         if (!btn) return;
         const newLimit = btn.dataset.limit;
         if (state.practiceLimit === newLimit) return;
-        flushPendingAttempt(false);
+        finalizeActiveAttempt(false);
         state.practiceLimit = newLimit;
         updatePracticeLimitUI();
         renderSetTabs();
@@ -10719,9 +10754,10 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     elEssayEditor.addEventListener("input", () => {
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
+      if (state.mode === "exam" && state.submitted) return;
       state.essayDrafts[q.id] = elEssayEditor.value;
       updateEssayCounterText();
-      recordLatestAttemptSnapshot(false);
+      markAttemptDirtyOnUserAction();
       if (state.mode === "exam" && !state.submitted) {
         renderStatsAndPalette();
       }
@@ -10729,6 +10765,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
     elEssayEditor.addEventListener("keydown", (e) => {
       if (e.key === "Tab") {
+        if (state.mode === "exam" && state.submitted) return;
         e.preventDefault();
         const start = elEssayEditor.selectionStart;
         const end = elEssayEditor.selectionEnd;
@@ -10739,6 +10776,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         if (q && q.type === "essay") {
           state.essayDrafts[q.id] = elEssayEditor.value;
           updateEssayCounterText();
+          markAttemptDirtyOnUserAction();
         }
       }
     });
@@ -10746,6 +10784,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     elInsertSkeletonBtn.addEventListener("click", () => {
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
+      if (state.mode === "exam" && state.submitted) return;
       const skeleton = "#include <stdio.h>\n\nint main(void) {\n    \n    return 0;\n}\n";
       if (elEssayEditor.value.trim().length > 0 && !confirm("Thay thế nội dung đang gõ bằng khung code C chuẩn?")) {
         return;
@@ -10753,18 +10792,21 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       elEssayEditor.value = skeleton;
       state.essayDrafts[q.id] = skeleton;
       updateEssayCounterText();
+      markAttemptDirtyOnUserAction();
       elEssayEditor.focus();
     });
 
     elClearDraftBtn.addEventListener("click", () => {
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
+      if (state.mode === "exam" && state.submitted) return;
       if (elEssayEditor.value.trim().length > 0 && !confirm("Xóa toàn bộ bài làm đang gõ ở câu này?")) {
         return;
       }
       elEssayEditor.value = "";
       state.essayDrafts[q.id] = "";
       updateEssayCounterText();
+      markAttemptDirtyOnUserAction();
       renderStatsAndPalette();
     });
 
@@ -10881,14 +10923,9 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       }
     });
 
-    // Tự động lưu kết quả ngay cả khi người dùng vô tình đóng tab / tải lại trang / chuyển tab ẩn
-    window.addEventListener("pagehide", () => flushPendingAttempt(true));
-    window.addEventListener("beforeunload", () => flushPendingAttempt(true));
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden") {
-        flushPendingAttempt(true);
-      }
-    });
+    // Chỉ chốt & lưu kết quả 1 lần cuối khi người dùng đóng tab / tải lại / rời khỏi trang (không gửi khi chỉ chuyển cửa sổ Alt+Tab)
+    window.addEventListener("pagehide", () => finalizeActiveAttempt(true));
+    window.addEventListener("beforeunload", () => finalizeActiveAttempt(true));
 
     // ===== TÍCH HỢP TÊN NGƯỜI CHƠI & BẢNG XẾP HẠNG =====
     const API_URL = "https://script.google.com/macros/s/AKfycbxAJhWxcwi0jEUHr5_rw9jiLh3hJ_nRyhLANknBJYjKY05JPiUdCZM2WXev2ELBqU9DxA/exec";
@@ -10936,6 +10973,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         localStorage.setItem("nnlt_player_name", playerName);
       } catch (_) {}
       updatePlayerUI();
+      updateSilentAttemptDraft();
       nameModal.classList.remove("show");
     });
 
@@ -11157,7 +11195,6 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     rankSetFilter.addEventListener("change", () => renderLeaderboardView());
 
     document.getElementById("leaderboardBtn").addEventListener("click", () => {
-      flushPendingAttempt(false);
       rankModal.classList.add("show");
       loadLeaderboard();
     });
