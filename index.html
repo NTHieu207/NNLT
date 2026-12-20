@@ -1013,6 +1013,76 @@
       color: var(--text-muted);
     }
 
+    /* AI Essay Grading Panel */
+    .ai-feedback-box {
+      margin-top: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--primary-border);
+      background: var(--primary-soft);
+      padding: 14px 16px;
+      display: none;
+      animation: fadeSlide 0.2s ease;
+    }
+    .ai-feedback-box.show { display: block; }
+    .ai-feedback-box.is-error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+    .ai-feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary);
+    }
+    .ai-feedback-box.is-error .ai-feedback-head { color: var(--danger); }
+    .ai-score-pill {
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+    .ai-feedback-body {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .ai-rubric-notes {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ai-rubric-note-item {
+      font-size: 0.83rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .ai-rubric-note-item.pass { border-left: 3px solid var(--success); }
+    .ai-rubric-note-item.fail { border-left: 3px solid var(--danger); }
+    .btn-ai {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn-ai:hover:not(:disabled) {
+      filter: brightness(1.06);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
     /* Modals & Leaderboard */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
@@ -1049,7 +1119,7 @@
         <div class="brand-icon" aria-hidden="true">💻</div>
         <div>
           <h1>Quiz Ngôn Ngữ Lập Trình C (NNLT)</h1>
-          <p>6 Bộ đề chính thức (257 câu) • +0.15đ TN đúng / -0.05đ TN sai • Tự luận C tự chấm</p>
+          <p>6 Bộ đề chính thức (257 câu) • +0.15đ TN đúng / -0.05đ TN sai • Tự luận C chấm AI &amp; barem</p>
         </div>
       </div>
 
@@ -1151,10 +1221,17 @@
 
             <div class="essay-meta-bar">
               <span class="essay-counter" id="essayCounter">Dòng: 1 • Ký tự: 0</span>
-              <button class="btn btn-purple" id="submitEssayBtn" type="button">
-                📤 Nộp câu tự luận &amp; Mở barem chấm
-              </button>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button class="btn btn-ai" id="gradeEssayAiBtn" type="button">
+                  🤖 Nộp &amp; Chấm AI
+                </button>
+                <button class="btn btn-purple" id="submitEssayBtn" type="button">
+                  📤 Mở barem tự chấm
+                </button>
+              </div>
             </div>
+
+            <div class="ai-feedback-box" id="essayAiFeedback" aria-live="polite"></div>
 
             <div class="exam-essay-note" id="examEssayNote" style="display: none;">
               💾 Bài làm đang được tự động lưu nháp. Bấm <strong>Nộp bài &amp; Chấm điểm</strong> khi hoàn tất cả bộ đề để mở lời giải mẫu và barem tự chấm.
@@ -1278,6 +1355,7 @@
         </div>
 
         <div class="summary-actions">
+          <button class="btn btn-ai" id="gradeAllEssaysAiBtn" type="button" style="display: none;">🤖 Chấm AI toàn bộ Tự luận</button>
           <button class="btn btn-success" id="sendRankBtn" type="button" style="display: none;">🏆 Gửi điểm lên BXH</button>
           <button class="btn btn-primary" id="retryWrongBtn" type="button">🎯 Làm lại câu TN sai</button>
           <button class="btn" id="restartFromSummaryBtn" type="button">🔄 Làm lại cả bộ đề</button>
@@ -4964,6 +5042,7 @@
       essayDrafts: {},       // { [essayId]: string }
       essaySubmitted: {},    // { [essayId]: boolean } (practice mode)
       essayChecks: {},       // { [essayId]: boolean[] }
+      essayAiResults: {},    // { [essayId]: { totalScore, rubricResults, feedback, loading, error, manualOverride } }
       elapsedSeconds: 0,
       timerHandle: null,
       reviewFilter: "all",
@@ -5008,6 +5087,8 @@
     const elClearDraftBtn = $("clearDraftBtn");
     const elEssayEditor = $("essayEditor");
     const elEssayCounter = $("essayCounter");
+    const elGradeEssayAiBtn = $("gradeEssayAiBtn");
+    const elEssayAiFeedback = $("essayAiFeedback");
     const elSubmitEssayBtn = $("submitEssayBtn");
     const elExamEssayNote = $("examEssayNote");
     const elEssaySolutionPanel = $("essaySolutionPanel");
@@ -5044,6 +5125,7 @@
     const elSumWrong = $("sumWrong");
     const elSumEssayPts = $("sumEssayPts");
     const elSumTime = $("sumTime");
+    const elGradeAllEssaysAiBtn = $("gradeAllEssaysAiBtn");
     const elSendRankBtn = $("sendRankBtn");
     const elRankStatusNote = $("rankStatusNote");
     const elRetryWrongBtn = $("retryWrongBtn");
@@ -5212,6 +5294,7 @@
       state.essayDrafts = {};
       state.essaySubmitted = {};
       state.essayChecks = {};
+      state.essayAiResults = {};
       state.reviewFilter = "all";
 
       elModeExamBtn.textContent = "📝 Thi thử (90 phút)";
@@ -5245,6 +5328,7 @@
       state.essayDrafts = {};
       state.essaySubmitted = {};
       state.essayChecks = {};
+      state.essayAiResults = {};
       state.reviewFilter = "all";
 
       const mins = targetSet && targetSet.examMinutes ? targetSet.examMinutes : 90;
@@ -5264,13 +5348,154 @@
     }
 
     function getEssayEarnedCents(q) {
+      const maxCents = Math.round(q.maxPoints * 100);
+      const ai = state.essayAiResults[q.id];
+      if (ai && !ai.manualOverride && typeof ai.totalScore === "number" && !isNaN(ai.totalScore)) {
+        return Math.max(0, Math.min(Math.round(ai.totalScore * 100), maxCents));
+      }
       const checks = state.essayChecks[q.id] || [];
       let cents = 0;
       q.rubric.forEach((item, idx) => {
         if (checks[idx]) cents += Math.round(item.points * 100);
       });
-      const maxCents = Math.round(q.maxPoints * 100);
       return Math.min(cents, maxCents);
+    }
+
+    function stripHtmlToPlainText(htmlStr) {
+      const div = document.createElement("div");
+      div.innerHTML = String(htmlStr || "");
+      return (div.textContent || div.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function buildAiFeedbackHtml(q, ai) {
+      if (!ai) return "";
+      if (ai.loading) {
+        return `
+          <div class="ai-feedback-head">
+            <span>🤖 AI đang đọc code C và chấm theo barem...</span>
+          </div>
+          <div class="ai-feedback-body">Vui lòng đợi vài giây, đừng tải lại trang.</div>
+        `;
+      }
+      if (ai.error) {
+        return `
+          <div class="ai-feedback-head">
+            <span>⚠️ Không thể chấm AI</span>
+          </div>
+          <div class="ai-feedback-body">${escapeHtml(ai.error)}</div>
+        `;
+      }
+      const scoreStr = Number(ai.totalScore || 0).toFixed(2);
+      const maxStr = Number(q.maxPoints || 0).toFixed(2);
+      const overrideNote = ai.manualOverride ? " • (Bạn đã tự chỉnh tay barem bên dưới)" : "";
+      const itemsHtml = Array.isArray(ai.rubricResults) && ai.rubricResults.length > 0
+        ? `<div class="ai-rubric-notes">${ai.rubricResults.map((r, idx) => {
+            const rub = q.rubric[r.index ?? idx] || q.rubric[idx];
+            const pts = Number(r.earned || 0).toFixed(2);
+            const maxPts = rub ? Number(rub.points).toFixed(2) : "";
+            const icon = r.passed ? "✅" : (Number(r.earned || 0) > 0 ? "🟡" : "❌");
+            return `<div class="ai-rubric-note-item ${r.passed ? "pass" : "fail"}">
+              <strong>${icon} Tiêu chí ${idx + 1} (${pts}${maxPts ? "/" + maxPts : ""}đ):</strong> ${escapeHtml(r.comment || (rub ? rub.text : ""))}
+            </div>`;
+          }).join("")}</div>`
+        : "";
+      return `
+        <div class="ai-feedback-head">
+          <span>🤖 Kết quả AI chấm tự luận${overrideNote}</span>
+          <span class="ai-score-pill">${scoreStr} / ${maxStr} đ</span>
+        </div>
+        <div class="ai-feedback-body">${escapeHtml(ai.feedback || "Đã chấm xong theo barem.")}</div>
+        ${itemsHtml}
+      `;
+    }
+
+    async function gradeSingleEssayWithAI(q) {
+      if (!q || q.type !== "essay") return false;
+      if (typeof API_URL === "undefined" || !API_URL || API_URL.includes("PASTE_YOUR")) {
+        state.essayAiResults[q.id] = { error: "Chưa cấu hình API_URL Apps Script." };
+        return false;
+      }
+
+      const studentAnswer = (state.essayDrafts[q.id] || "").trim();
+      state.essaySubmitted[q.id] = true;
+
+      if (!studentAnswer) {
+        state.essayChecks[q.id] = q.rubric.map(() => false);
+        state.essayAiResults[q.id] = {
+          totalScore: 0,
+          rubricResults: q.rubric.map((r, idx) => ({
+            index: idx,
+            passed: false,
+            earned: 0,
+            comment: "Chưa có bài làm."
+          })),
+          feedback: "Bạn chưa nhập bài làm cho câu này nên AI chấm 0.00 điểm.",
+          manualOverride: false
+        };
+        return true;
+      }
+
+      state.essayAiResults[q.id] = { loading: true };
+      if (elSummaryView.classList.contains("show")) {
+        renderReviewList();
+      } else {
+        renderAll();
+      }
+
+      try {
+        const payload = {
+          action: "grade_essay",
+          questionId: q.id,
+          question: stripHtmlToPlainText(q.question),
+          modelAnswer: q.modelCopyText || stripHtmlToPlainText(q.modelAnswerHtml),
+          rubric: q.rubric,
+          maxPoints: q.maxPoints,
+          studentAnswer
+        };
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const text = await res.text();
+        let json;
+        try {
+          json = JSON.parse(text);
+        } catch (_) {
+          throw new Error("Apps Script không trả về JSON hợp lệ. Hãy chắc chắn bạn đã Deploy phiên bản mới nhất với quyền 'Anyone' (Bất kỳ ai).");
+        }
+
+        if (json.status !== "ok" || !json.result) {
+          throw new Error(json.message || "Apps Script trả về lỗi khi chấm bài.");
+        }
+
+        const result = json.result;
+        const maxPts = Number(q.maxPoints) || 0;
+        const clampedScore = Math.max(0, Math.min(Number(result.totalScore) || 0, maxPts));
+
+        const checks = q.rubric.map((r, idx) => {
+          const found = Array.isArray(result.rubricResults)
+            ? (result.rubricResults.find((x) => x.index === idx) || result.rubricResults[idx])
+            : null;
+          return Boolean(found && (found.passed || Number(found.earned || 0) >= r.points * 0.8));
+        });
+
+        state.essayChecks[q.id] = checks;
+        state.essayAiResults[q.id] = {
+          totalScore: clampedScore,
+          rubricResults: Array.isArray(result.rubricResults) ? result.rubricResults : [],
+          feedback: result.feedback || "",
+          manualOverride: false
+        };
+        return true;
+      } catch (err) {
+        state.essayAiResults[q.id] = {
+          error: err && err.message ? err.message : String(err)
+        };
+        return false;
+      }
     }
 
     function getCounts() {
@@ -5478,6 +5703,7 @@
         cb.checked = Boolean(checks[idx]);
         cb.addEventListener("change", () => {
           checks[idx] = cb.checked;
+          if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
           renderEssayRubric(q);
           renderStatsAndPalette();
           checkAutoSaveIfAllDone();
@@ -5588,11 +5814,28 @@
         updateEssayCounterText();
 
         const showSol = shouldShowEssaySolution(q);
+        const canGradeNow = state.mode === "practice" || state.submitted;
+        const aiRes = state.essayAiResults[q.id];
+
+        elGradeEssayAiBtn.style.display = canGradeNow ? "inline-flex" : "none";
+        elGradeEssayAiBtn.disabled = Boolean(aiRes && aiRes.loading);
+        elGradeEssayAiBtn.textContent = aiRes && aiRes.loading
+          ? "⏳ AI đang chấm..."
+          : (aiRes && !aiRes.error ? "🤖 Chấm lại bằng AI" : "🤖 Nộp & Chấm AI");
+
         elSubmitEssayBtn.style.display = state.mode === "practice" ? "inline-flex" : "none";
         elSubmitEssayBtn.textContent = state.essaySubmitted[q.id]
-          ? "✓ Đã mở barem (có thể sửa tiếp bài làm)"
-          : "📤 Nộp câu tự luận & Mở barem chấm";
+          ? "✓ Đã mở barem"
+          : "📤 Mở barem tự chấm";
         elExamEssayNote.style.display = state.mode === "exam" && !state.submitted ? "block" : "none";
+
+        if (aiRes) {
+          elEssayAiFeedback.className = "ai-feedback-box show" + (aiRes.error ? " is-error" : "");
+          elEssayAiFeedback.innerHTML = buildAiFeedbackHtml(q, aiRes);
+        } else {
+          elEssayAiFeedback.className = "ai-feedback-box";
+          elEssayAiFeedback.innerHTML = "";
+        }
 
         if (showSol) {
           elEssaySolutionPanel.classList.add("show");
@@ -5677,7 +5920,7 @@
           elRankStatusNote.innerHTML = "⚠️ Không gửi được kết quả lên BXH (lỗi mạng hoặc bị chặn kết nối). Vui lòng thử gửi lại.";
         } else if (counts.essayTotal > 0) {
           elRankStatusNote.className = "rank-status-note is-warn";
-          elRankStatusNote.innerHTML = "💡 Hãy tick barem tự chấm phần Tự luận bên dưới trước, rồi bấm <strong>🏆 Gửi điểm lên BXH</strong> để ghi nhận đúng tổng điểm.";
+          elRankStatusNote.innerHTML = "💡 Bấm <strong>🤖 Chấm AI toàn bộ Tự luận</strong> (hoặc tự tick barem bên dưới) trước, rồi bấm <strong>🏆 Gửi điểm lên BXH</strong> để ghi nhận đúng tổng điểm.";
         } else {
           elRankStatusNote.className = "rank-status-note";
           elRankStatusNote.innerHTML = "💡 Bấm <strong>🏆 Gửi điểm lên BXH</strong> để ghi nhận kết quả của bạn.";
@@ -5795,6 +6038,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         (q) => q.type !== "essay" && state.answers[q.id] !== q.correctIndex
       );
       elRetryWrongBtn.style.display = needRetryMcq.length > 0 ? "inline-flex" : "none";
+      elGradeAllEssaysAiBtn.style.display = counts.essayTotal > 0 ? "inline-flex" : "none";
 
       elQuizWorkspace.style.display = "none";
       elSummaryView.classList.add("show");
@@ -5868,10 +6112,19 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
           const earnedCents = getEssayEarnedCents(q);
           const maxCents = Math.round(q.maxPoints * 100);
 
+          const aiRes = state.essayAiResults[q.id];
+          const aiBoxHtml = aiRes
+            ? `<div class="ai-feedback-box show ${aiRes.error ? "is-error" : ""}" style="margin-bottom: 12px;">${buildAiFeedbackHtml(q, aiRes)}</div>`
+            : "";
           const headHtml = `
-            <div class="review-q" style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+            <div class="review-q" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
               <span>${indexLabelMap[q.id]} (${q.topic})</span>
-              <span class="rubric-score-badge" id="revEssayBadge-${q.id}">${formatCents(earnedCents)} / ${formatCents(maxCents)} đ</span>
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <button class="btn-mini btn-ai rev-ai-btn" data-qid="${q.id}" type="button" ${aiRes && aiRes.loading ? "disabled" : ""}>
+                  ${aiRes && aiRes.loading ? "⏳ Đang chấm..." : (aiRes && !aiRes.error ? "🤖 Chấm lại AI" : "🤖 Chấm AI câu này")}
+                </button>
+                <span class="rubric-score-badge" id="revEssayBadge-${q.id}">${formatCents(earnedCents)} / ${formatCents(maxCents)} đ</span>
+              </div>
             </div>
             <div style="margin-bottom: 10px; font-size: 0.92rem;">${q.question}</div>
             <div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 4px;">✍️ Bài làm của bạn:</div>
@@ -5880,6 +6133,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
                 ? `<pre class="code-block">${escapeHtml(state.essayDrafts[q.id])}</pre>`
                 : `<p style="font-size: 0.85rem; color: var(--text-soft); font-style: italic; margin-bottom: 10px;">Chưa viết bài.</p>`
             }
+            ${aiBoxHtml}
             <div style="font-size: 0.84rem; font-weight: 700; color: var(--purple); margin-top: 8px;">📖 Lời giải mẫu:</div>
             ${q.modelAnswerHtml}
             <div class="review-exp" style="margin-bottom: 10px;">
@@ -5887,6 +6141,16 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
             </div>
           `;
           item.innerHTML = headHtml;
+
+          const revAiBtn = item.querySelector(".rev-ai-btn");
+          if (revAiBtn) {
+            revAiBtn.addEventListener("click", async () => {
+              await gradeSingleEssayWithAI(q);
+              updateSummaryMetricsUI();
+              renderStatsAndPalette();
+              renderReviewList();
+            });
+          }
 
           const rubricWrap = document.createElement("div");
           rubricWrap.className = "rubric-box";
@@ -5902,6 +6166,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
             cb.checked = Boolean(checks[idx]);
             cb.addEventListener("change", () => {
               checks[idx] = cb.checked;
+              if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
               label.classList.toggle("checked", cb.checked);
               const badgeEl = document.getElementById(`revEssayBadge-${q.id}`);
               if (badgeEl) {
@@ -5973,6 +6238,20 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
     elRestartBtn.addEventListener("click", () => loadSet(state.currentSetId));
     elSendRankBtn.addEventListener("click", () => sendCurrentScoreToRank());
+    elGradeAllEssaysAiBtn.addEventListener("click", async () => {
+      const essays = state.questions.filter((q) => q.type === "essay");
+      if (!essays.length) return;
+      elGradeAllEssaysAiBtn.disabled = true;
+      elGradeAllEssaysAiBtn.textContent = "⏳ AI đang chấm các câu tự luận...";
+      for (const q of essays) {
+        await gradeSingleEssayWithAI(q);
+        updateSummaryMetricsUI();
+        renderStatsAndPalette();
+        renderReviewList();
+      }
+      elGradeAllEssaysAiBtn.disabled = false;
+      elGradeAllEssaysAiBtn.textContent = "🤖 Chấm lại AI toàn bộ Tự luận";
+    });
     elRestartFromSummaryBtn.addEventListener("click", () => loadSet(state.currentSetId));
 
     elRetryWrongBtn.addEventListener("click", () => {
@@ -6051,6 +6330,14 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       renderStatsAndPalette();
     });
 
+    elGradeEssayAiBtn.addEventListener("click", async () => {
+      const q = state.questions[state.currentIndex];
+      if (!q || q.type !== "essay") return;
+      await gradeSingleEssayWithAI(q);
+      renderAll();
+      checkAutoSaveIfAllDone();
+    });
+
     elSubmitEssayBtn.addEventListener("click", () => {
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
@@ -6075,6 +6362,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
       state.essayChecks[q.id] = q.rubric.map(() => true);
+      if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
       renderEssayRubric(q);
       renderStatsAndPalette();
       checkAutoSaveIfAllDone();
@@ -6084,6 +6372,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       const q = state.questions[state.currentIndex];
       if (!q || q.type !== "essay") return;
       state.essayChecks[q.id] = q.rubric.map(() => false);
+      if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
       renderEssayRubric(q);
       renderStatsAndPalette();
       checkAutoSaveIfAllDone();
@@ -6150,7 +6439,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     loadSet(QUIZ_SETS[0].id);
 
     // ===== TÍCH HỢP TÊN NGƯỜI CHƠI & BẢNG XẾP HẠNG =====
-    const API_URL = "https://script.google.com/macros/s/AKfycbxEkCbRLWgDzEwCjmAtDT3-wGX8Ls_19JagQZPyPEnpxgNh4Nqn4Adh9LjDM0lzmO-h/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxAJhWxcwi0jEUHr5_rw9jiLh3hJ_nRyhLANknBJYjKY05JPiUdCZM2WXev2ELBqU9DxA/exec";
     let playerName = "";
     try {
       playerName = localStorage.getItem("nnlt_player_name") || "";
@@ -6322,8 +6611,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
         `;
       } else {
         const history = [...list].sort((a, b) => {
-          const ta = new Date(a.date || 0).getTime() || 0;
-          const tb = new Date(b.date || 0).getTime() || 0;
+          const ta = new Date(a.date || a.timestamp || 0).getTime() || 0;
+          const tb = new Date(b.date || b.timestamp || 0).getTime() || 0;
           return tb - ta;
         });
 
@@ -6340,7 +6629,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
                   <td>${escapeHtml(SET_LABELS[r._setId] || r._setId || "—")}</td>
                   <td><strong>${(Number(r.score) || 0).toFixed(2)}</strong></td>
                   <td>${fmtTimeRank(r.timeSeconds)}</td>
-                  <td style="font-size:0.78rem; color:var(--text-soft);">${fmtDateRank(r.date)}</td>
+                  <td style="font-size:0.78rem; color:var(--text-soft);">${fmtDateRank(r.date || r.timestamp)}</td>
                 </tr>
               `).join("")}
             </tbody>
@@ -6358,7 +6647,7 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       try {
         const res = await fetch(`${API_URL}?setId=all&_t=${Date.now()}`);
         const json = await res.json();
-        cachedRankData = json.data || [];
+        cachedRankData = Array.isArray(json) ? json : (json.data || []);
         renderLeaderboardView();
       } catch (err) {
         rankContent.innerHTML = "<p style='text-align:center; color:var(--danger);'>Không tải được BXH. Kiểm tra lại API_URL hoặc quyền truy cập Web App.</p>";
