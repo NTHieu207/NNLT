@@ -5043,6 +5043,7 @@
       essaySubmitted: {},    // { [essayId]: boolean } (practice mode)
       essayChecks: {},       // { [essayId]: boolean[] }
       essayAiResults: {},    // { [essayId]: { totalScore, rubricResults, feedback, loading, error, manualOverride } }
+      aiAutoGrading: false,
       elapsedSeconds: 0,
       timerHandle: null,
       reviewFilter: "all",
@@ -5295,6 +5296,7 @@
       state.essaySubmitted = {};
       state.essayChecks = {};
       state.essayAiResults = {};
+      state.aiAutoGrading = false;
       state.reviewFilter = "all";
 
       elModeExamBtn.textContent = "📝 Thi thử (90 phút)";
@@ -5329,6 +5331,7 @@
       state.essaySubmitted = {};
       state.essayChecks = {};
       state.essayAiResults = {};
+      state.aiAutoGrading = false;
       state.reviewFilter = "all";
 
       const mins = targetSet && targetSet.examMinutes ? targetSet.examMinutes : 90;
@@ -5495,6 +5498,59 @@
           error: err && err.message ? err.message : String(err)
         };
         return false;
+      }
+    }
+
+    function hasAnyEssayAiError() {
+      return state.questions.some(
+        (q) => q.type === "essay" && state.essayAiResults[q.id] && Boolean(state.essayAiResults[q.id].error)
+      );
+    }
+
+    function canManualGradeEssay(q) {
+      const ai = state.essayAiResults[q.id];
+      return Boolean(ai && ai.error);
+    }
+
+    async function autoGradeEssaysAndSubmit(forceRegrade = false) {
+      const essays = state.questions.filter((q) => q.type === "essay");
+      if (!essays.length) {
+        if (!state.isRetryMode && !state.rankSubmitted) {
+          await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
+        }
+        return;
+      }
+
+      state.aiAutoGrading = true;
+      elGradeAllEssaysAiBtn.disabled = true;
+      elGradeAllEssaysAiBtn.textContent = "⏳ AI đang tự động chấm Tự luận...";
+      updateSummaryMetricsUI();
+
+      for (const q of essays) {
+        const existing = state.essayAiResults[q.id];
+        const alreadyOk = existing && !existing.error && !existing.loading && typeof existing.totalScore === "number";
+        if (forceRegrade || !alreadyOk) {
+          await gradeSingleEssayWithAI(q);
+          updateSummaryMetricsUI();
+          renderStatsAndPalette();
+          renderReviewList();
+        }
+      }
+
+      state.aiAutoGrading = false;
+      const anyError = hasAnyEssayAiError();
+      elGradeAllEssaysAiBtn.disabled = false;
+      elGradeAllEssaysAiBtn.textContent = anyError
+        ? "🔄 Thử chấm lại AI toàn bộ Tự luận"
+        : "🤖 Chấm lại AI toàn bộ Tự luận";
+
+      updateSummaryMetricsUI();
+      renderStatsAndPalette();
+      renderReviewList();
+
+      // Nếu AI chấm thành công toàn bộ -> tự động nộp điểm lên hệ thống (BXH)
+      if (!anyError && !state.isRetryMode) {
+        await sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
       }
     }
 
@@ -5823,10 +5879,8 @@
           ? "⏳ AI đang chấm..."
           : (aiRes && !aiRes.error ? "🤖 Chấm lại bằng AI" : "🤖 Nộp & Chấm AI");
 
-        elSubmitEssayBtn.style.display = state.mode === "practice" ? "inline-flex" : "none";
-        elSubmitEssayBtn.textContent = state.essaySubmitted[q.id]
-          ? "✓ Đã mở barem"
-          : "📤 Mở barem tự chấm";
+        // Ẩn nút mở barem thủ công vì mặc định AI tự chấm; chỉ mở barem tự chấm khi AI lỗi
+        elSubmitEssayBtn.style.display = "none";
         elExamEssayNote.style.display = state.mode === "exam" && !state.submitted ? "block" : "none";
 
         if (aiRes) {
@@ -5842,7 +5896,13 @@
           elEssayModelContent.innerHTML = q.modelAnswerHtml;
           elEssayModelExplain.innerHTML = `<strong>Lưu ý chấm điểm:</strong> ${q.explanation}`;
           elEssayModelSource.innerHTML = `📚 Nguồn: ${q.source}`;
-          renderEssayRubric(q);
+          const rubricBoxEl = elEssaySolutionPanel.querySelector(".rubric-box");
+          if (rubricBoxEl) {
+            rubricBoxEl.style.display = canManualGradeEssay(q) ? "block" : "none";
+          }
+          if (canManualGradeEssay(q)) {
+            renderEssayRubric(q);
+          }
         } else {
           elEssaySolutionPanel.classList.remove("show");
         }
@@ -5899,29 +5959,41 @@
       const scoreStr = formatCents(counts.earnedCents);
       const setTitle = escapeHtml(getCurrentSetTitle());
       const modeLabel = state.mode === "exam" ? "📝 Thi thử" : "📖 Ôn tập";
+      const aiFailed = hasAnyEssayAiError();
 
-      elSendRankBtn.style.display = "inline-flex";
+      if (state.aiAutoGrading) {
+        elSendRankBtn.style.display = "none";
+        elRankStatusNote.className = "rank-status-note";
+        elRankStatusNote.innerHTML = "⏳ AI đang tự động chấm phần Tự luận và sẽ tự gửi tổng điểm lên hệ thống...";
+        return;
+      }
 
       if (state.rankSubmitting) {
+        elSendRankBtn.style.display = "inline-flex";
         elSendRankBtn.disabled = true;
-        elSendRankBtn.textContent = "⏳ Đang gửi lên BXH...";
+        elSendRankBtn.textContent = "⏳ Đang tự động gửi lên BXH...";
         elRankStatusNote.className = "rank-status-note";
         elRankStatusNote.innerHTML = "Đang gửi kết quả lên Google Sheets...";
         return;
       }
 
       if (!state.rankSubmitted) {
-        elSendRankBtn.disabled = false;
-        elSendRankBtn.textContent = state.rankSendError
-          ? `🔄 Thử gửi lại (${scoreStr}đ)`
-          : `🏆 Gửi điểm lên BXH (${scoreStr}đ)`;
-        if (state.rankSendError) {
+        if (aiFailed) {
+          elSendRankBtn.style.display = "inline-flex";
+          elSendRankBtn.disabled = false;
+          elSendRankBtn.textContent = `🏆 Nộp điểm thủ công (${scoreStr}đ)`;
+          elRankStatusNote.className = "rank-status-note is-warn";
+          elRankStatusNote.innerHTML = "⚠️ AI không chấm được một số câu Tự luận. Vui lòng tự tick barem ở câu bị lỗi bên dưới rồi bấm <strong>🏆 Nộp điểm thủ công</strong>.";
+        } else if (state.rankSendError) {
+          elSendRankBtn.style.display = "inline-flex";
+          elSendRankBtn.disabled = false;
+          elSendRankBtn.textContent = `🔄 Thử gửi lại (${scoreStr}đ)`;
           elRankStatusNote.className = "rank-status-note is-err";
           elRankStatusNote.innerHTML = "⚠️ Không gửi được kết quả lên BXH (lỗi mạng hoặc bị chặn kết nối). Vui lòng thử gửi lại.";
-        } else if (counts.essayTotal > 0) {
-          elRankStatusNote.className = "rank-status-note is-warn";
-          elRankStatusNote.innerHTML = "💡 Bấm <strong>🤖 Chấm AI toàn bộ Tự luận</strong> (hoặc tự tick barem bên dưới) trước, rồi bấm <strong>🏆 Gửi điểm lên BXH</strong> để ghi nhận đúng tổng điểm.";
         } else {
+          elSendRankBtn.style.display = "inline-flex";
+          elSendRankBtn.disabled = false;
+          elSendRankBtn.textContent = `🏆 Gửi điểm lên BXH (${scoreStr}đ)`;
           elRankStatusNote.className = "rank-status-note";
           elRankStatusNote.innerHTML = "💡 Bấm <strong>🏆 Gửi điểm lên BXH</strong> để ghi nhận kết quả của bạn.";
         }
@@ -5930,15 +6002,15 @@
 
       if (counts.earnedCents !== state.lastSubmittedScoreCents) {
         const prevStr = formatCents(state.lastSubmittedScoreCents);
+        elSendRankBtn.style.display = "inline-flex";
         elSendRankBtn.disabled = false;
         elSendRankBtn.textContent = `🔄 Gửi điểm mới lên BXH (${scoreStr}đ)`;
         elRankStatusNote.className = "rank-status-note is-warn";
-        elRankStatusNote.innerHTML = `ℹ️ Điểm hiện tại (${scoreStr}đ) khác với lần gửi trước (${prevStr}đ). Bấm nút để gửi thêm lượt mới (mục "Cao nhất" trên BXH tự giữ điểm cao hơn).`;
+        elRankStatusNote.innerHTML = `ℹ️ Điểm hiện tại (${scoreStr}đ) khác với lần gửi trước (${prevStr}đ). Bấm nút để gửi thêm lượt mới.`;
       } else {
-        elSendRankBtn.disabled = true;
-        elSendRankBtn.textContent = `✓ Đã gửi BXH (${scoreStr}đ)`;
+        elSendRankBtn.style.display = "none";
         elRankStatusNote.className = "rank-status-note is-ok";
-        elRankStatusNote.innerHTML = `🏆 Đã gửi kết quả (${scoreStr}đ) lên BXH mục ${modeLabel} (${setTitle})!`;
+        elRankStatusNote.innerHTML = `🏆 AI đã tự động chấm &amp; nộp điểm (${scoreStr}đ) lên BXH mục ${modeLabel} (${setTitle})!`;
       }
     }
 
@@ -6016,16 +6088,11 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     }
 
     function openSummary() {
+      const wasSubmitted = state.submitted;
       state.submitted = true;
       stopTimer();
 
       const counts = getCounts();
-      updateSummaryMetricsUI();
-
-      // Tự động gửi ngay chỉ khi bộ đề không có câu tự luận (tránh gửi nhầm 0.00đ tự luận trước khi tự chấm)
-      if (!state.isRetryMode && !state.rankSubmitted && counts.essayTotal === 0) {
-        sendCurrentScoreToRank({ skipZeroEssayConfirm: true });
-      }
       elSumTime.textContent = formatTime(state.elapsedSeconds);
 
       const setTitle =
@@ -6042,8 +6109,14 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
       elQuizWorkspace.style.display = "none";
       elSummaryView.classList.add("show");
+      updateSummaryMetricsUI();
       renderStatsAndPalette();
       renderReviewList();
+
+      // Tự động chấm AI toàn bộ câu Tự luận rồi tự nộp điểm lên hệ thống
+      if (!wasSubmitted && !state.aiAutoGrading) {
+        autoGradeEssaysAndSubmit(false);
+      }
     }
 
     function renderReviewList() {
@@ -6152,46 +6225,49 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
             });
           }
 
-          const rubricWrap = document.createElement("div");
-          rubricWrap.className = "rubric-box";
-          rubricWrap.innerHTML = `<div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 8px;">✅ Barem tự chấm (cập nhật trực tiếp tổng điểm):</div>`;
-          const rList = document.createElement("div");
-          rList.className = "rubric-list";
+          // Chỉ mở barem tự chấm thủ công khi AI không chấm được câu này
+          if (canManualGradeEssay(q)) {
+            const rubricWrap = document.createElement("div");
+            rubricWrap.className = "rubric-box";
+            rubricWrap.innerHTML = `<div style="font-size: 0.84rem; font-weight: 700; margin-bottom: 8px;">✅ Barem tự chấm thủ công (do AI không chấm được câu này):</div>`;
+            const rList = document.createElement("div");
+            rList.className = "rubric-list";
 
-          q.rubric.forEach((rItem, idx) => {
-            const label = document.createElement("label");
-            label.className = "rubric-item" + (checks[idx] ? " checked" : "");
-            const cb = document.createElement("input");
-            cb.type = "checkbox";
-            cb.checked = Boolean(checks[idx]);
-            cb.addEventListener("change", () => {
-              checks[idx] = cb.checked;
-              if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
-              label.classList.toggle("checked", cb.checked);
-              const badgeEl = document.getElementById(`revEssayBadge-${q.id}`);
-              if (badgeEl) {
-                badgeEl.textContent = `${formatCents(getEssayEarnedCents(q))} / ${formatCents(maxCents)} đ`;
-              }
-              updateSummaryMetricsUI();
-              renderStatsAndPalette();
+            q.rubric.forEach((rItem, idx) => {
+              const label = document.createElement("label");
+              label.className = "rubric-item" + (checks[idx] ? " checked" : "");
+              const cb = document.createElement("input");
+              cb.type = "checkbox";
+              cb.checked = Boolean(checks[idx]);
+              cb.addEventListener("change", () => {
+                checks[idx] = cb.checked;
+                if (state.essayAiResults[q.id]) state.essayAiResults[q.id].manualOverride = true;
+                label.classList.toggle("checked", cb.checked);
+                const badgeEl = document.getElementById(`revEssayBadge-${q.id}`);
+                if (badgeEl) {
+                  badgeEl.textContent = `${formatCents(getEssayEarnedCents(q))} / ${formatCents(maxCents)} đ`;
+                }
+                updateSummaryMetricsUI();
+                renderStatsAndPalette();
+              });
+
+              const txt = document.createElement("span");
+              txt.className = "rubric-text";
+              txt.textContent = rItem.text;
+
+              const pts = document.createElement("span");
+              pts.className = "rubric-pts";
+              pts.textContent = `+${rItem.points.toFixed(2)}đ`;
+
+              label.appendChild(cb);
+              label.appendChild(txt);
+              label.appendChild(pts);
+              rList.appendChild(label);
             });
 
-            const txt = document.createElement("span");
-            txt.className = "rubric-text";
-            txt.textContent = rItem.text;
-
-            const pts = document.createElement("span");
-            pts.className = "rubric-pts";
-            pts.textContent = `+${rItem.points.toFixed(2)}đ`;
-
-            label.appendChild(cb);
-            label.appendChild(txt);
-            label.appendChild(pts);
-            rList.appendChild(label);
-          });
-
-          rubricWrap.appendChild(rList);
-          item.appendChild(rubricWrap);
+            rubricWrap.appendChild(rList);
+            item.appendChild(rubricWrap);
+          }
         }
 
         elReviewList.appendChild(item);
@@ -6239,18 +6315,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     elRestartBtn.addEventListener("click", () => loadSet(state.currentSetId));
     elSendRankBtn.addEventListener("click", () => sendCurrentScoreToRank());
     elGradeAllEssaysAiBtn.addEventListener("click", async () => {
-      const essays = state.questions.filter((q) => q.type === "essay");
-      if (!essays.length) return;
-      elGradeAllEssaysAiBtn.disabled = true;
-      elGradeAllEssaysAiBtn.textContent = "⏳ AI đang chấm các câu tự luận...";
-      for (const q of essays) {
-        await gradeSingleEssayWithAI(q);
-        updateSummaryMetricsUI();
-        renderStatsAndPalette();
-        renderReviewList();
-      }
-      elGradeAllEssaysAiBtn.disabled = false;
-      elGradeAllEssaysAiBtn.textContent = "🤖 Chấm lại AI toàn bộ Tự luận";
+      if (state.aiAutoGrading) return;
+      await autoGradeEssaysAndSubmit(true);
     });
     elRestartFromSummaryBtn.addEventListener("click", () => loadSet(state.currentSetId));
 
