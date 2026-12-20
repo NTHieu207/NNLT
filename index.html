@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Thi Ngôn Ngữ Lập Trình C (NNLT &amp; EE2081) — 10 Bộ Đề • Kho 417 Câu</title>
+  <title>Ôn Thi Ngôn Ngữ Lập Trình C (NNLT &amp; EE2081) — 11 Bộ Đề • Kho 449 Câu</title>
   <style>
     :root {
       --bg: #f4f6fb;
@@ -1119,7 +1119,7 @@
         <div class="brand-icon" aria-hidden="true">💻</div>
         <div>
           <h1>Quiz Ngôn Ngữ Lập Trình C (NNLT)</h1>
-          <p>10 Bộ đề chính thức (Kho 417 câu NNLT &amp; EE2081) • +0.15đ TN đúng / -0.05đ TN sai • Tự luận C chấm AI &amp; barem</p>
+          <p>11 Bộ đề chính thức (Kho 449 câu NNLT &amp; EE2081) • Đề CK HK251 &amp; HK252 • Tự luận C chấm AI &amp; barem</p>
         </div>
       </div>
 
@@ -1313,9 +1313,9 @@
         <div class="side-card">
           <div class="score-note">
             <strong>Thang điểm chuẩn NNLT &amp; EE2081:</strong><br />
-            • Bộ 6–10 &amp; Đề ngẫu nhiên (42 câu): <strong>40 TN × +0.15đ (6.00đ)</strong> + <strong>2 Tự luận × 2.00đ (4.00đ)</strong> = <strong>10.00đ</strong>.<br />
-            • Bộ 1–5 (43 câu): <strong>40 TN (6.00đ)</strong> + <strong>3 Tự luận (1.0 + 1.5 + 1.5 = 4.00đ)</strong> = <strong>10.00đ</strong>.<br />
-            • Câu TN sai bị trừ <strong>-0.05đ</strong> (điểm phần TN tối thiểu <strong>0.00đ</strong>).<br />
+            • Bộ 11 — Đề CK HK252 gốc (32 câu): <strong>30 TN × +0.20đ / -0.10đ (6.00đ)</strong> + <strong>2 Tự luận × 2.00đ (4.00đ)</strong> = <strong>10.00đ</strong>.<br />
+            • Bộ 6–10 &amp; Đề ngẫu nhiên (42 câu): <strong>40 TN × +0.15đ / -0.05đ (6.00đ)</strong> + <strong>2 Tự luận × 2.00đ (4.00đ)</strong> = <strong>10.00đ</strong>.<br />
+            • Bộ 1–5 (43 câu): <strong>40 TN × +0.15đ / -0.05đ (6.00đ)</strong> + <strong>3 Tự luận (1.0 + 1.5 + 1.5 = 4.00đ)</strong> = <strong>10.00đ</strong>.<br />
             • Thời gian thi thử: <strong>90 phút</strong>.<br />
             • Quy ước mặc định: <code>int</code> = 2 byte (Turbo C 16-bit), mọi câu có liên quan kích thước/tràn số đều ghi rõ giả thiết trong đề.
           </div>
@@ -1417,6 +1417,7 @@
           <option value="bo-8">Bộ đề 8 (EE2081 - Đề L.O. 2)</option>
           <option value="bo-9">Bộ đề 9 (EE2081 - Đề L.O. 3)</option>
           <option value="bo-10">Bộ đề 10 (EE2081 - Đề L.O. 4)</option>
+          <option value="bo-11">Bộ đề 11 (CK HK252 - Gốc 32 câu)</option>
         </select>
         <div class="mode-switch" role="group" aria-label="Chế độ xem BXH">
           <button class="mode-btn active" id="rankTabBest" type="button">🏆 Cao nhất</button>
@@ -7703,7 +7704,529 @@
                                          ]
                           }
                       ]
-    }
+    },
+    {
+    "id":  "bo-11",
+    "title":  "Bộ đề 11 (32 câu)",
+    "subtitle":  "Đề Thi CK HK252 (Gốc) • 30 TN (6.00đ) + 2 Tự luận (4.00đ)",
+    "examMinutes":  90,
+    "mcqCorrectCents":  20,
+    "mcqWrongCents":  10,
+    "description":  "Đề thi Cuối kỳ HK252 môn Ngôn ngữ lập trình (EE2081 — ĐH Bách khoa ĐHQG-HCM, bản gốc 32 câu): 30 câu trắc nghiệm (+0.20đ đúng / -0.10đ sai = 6.00đ) + 2 câu lập trình C (2 × 2.00đ = 4.00đ) = 10.00đ.",
+    "questions":  [
+                      {
+                          "id":  "B11-01",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Cấp phát động malloc và mảng",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 1 • L.O.4.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint *p = malloc(4 * sizeof(int));\nfor (int i = 0; i \u0026lt; 4; i++)\n    p[i] = i * 2;\u003c/pre\u003eGiá trị của \u003ccode\u003ep[2]\u003c/code\u003e là:",
+                          "options":  [
+                                          "4",
+                                          "6",
+                                          "2",
+                                          "1"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Vòng lặp \u003ccode\u003efor\u003c/code\u003e gán \u003ccode\u003ep[i] = i * 2\u003c/code\u003e cho \u003ccode\u003ei = 0..3\u003c/code\u003e, do đó \u003ccode\u003ep[2] = 2 * 2 = \u003cstrong\u003e4\u003c/strong\u003e\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-02",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Phân vùng bộ nhớ động",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 2 • L.O.4.1)",
+                          "question":  "Bộ nhớ được cấp phát bởi \u003ccode\u003emalloc()\u003c/code\u003e nằm ở vùng nào?",
+                          "options":  [
+                                          "Heap",
+                                          "Register",
+                                          "Stack",
+                                          "Code segment"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Hàm \u003ccode\u003emalloc()\u003c/code\u003e cấp phát vùng nhớ động trên phân vùng \u003cstrong\u003eHeap\u003c/strong\u003e (trong khi biến cục bộ thông thường nằm trên Stack)."
+                      },
+                      {
+                          "id":  "B11-03",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Khái niệm con trỏ",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 3 • L.O.3.1)",
+                          "question":  "Trong ngôn ngữ C, con trỏ là gì?",
+                          "options":  [
+                                          "Một kiểu dữ liệu chỉ dùng cho mảng",
+                                          "Một biến lưu địa chỉ ô nhớ của biến khác",
+                                          "Một biến chỉ lưu số nguyên",
+                                          "Một hàm dùng để truy cập bộ nhớ"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Con trỏ là \u003cstrong\u003emột biến dùng để lưu địa chỉ ô nhớ\u003c/strong\u003e (thường là địa chỉ của một biến hoặc vùng nhớ khác)."
+                      },
+                      {
+                          "id":  "B11-04",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Truyền con trỏ vào hàm",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 4 • L.O.3.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003evoid func(int *a, int *b) {\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\u003c/pre\u003eMục đích của hàm là gì?",
+                          "options":  [
+                                          "So sánh hai số",
+                                          "Hoán đổi giá trị hai biến",
+                                          "Khởi tạo con trỏ",
+                                          "Cộng hai số"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Hàm dùng biến tạm \u003ccode\u003etemp\u003c/code\u003e và toán tử giải tham chiếu \u003ccode\u003e*\u003c/code\u003e để \u003cstrong\u003ehoán đổi giá trị tại hai địa chỉ\u003c/strong\u003e \u003ccode\u003ea\u003c/code\u003e và \u003ccode\u003eb\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-05",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Số học con trỏ trên mảng",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 5 • L.O.3.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[5] = {10, 20, 30, 40, 50};\nint *p = a;\u003c/pre\u003eGiá trị của \u003ccode\u003e*(p + 3)\u003c/code\u003e là:",
+                          "options":  [
+                                          "40",
+                                          "10",
+                                          "30",
+                                          "20"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Con trỏ \u003ccode\u003ep\u003c/code\u003e trỏ tới \u003ccode\u003ea[0]\u003c/code\u003e nên \u003ccode\u003e*(p + 3)\u003c/code\u003e tương đương \u003ccode\u003ea[3] = \u003cstrong\u003e40\u003c/strong\u003e\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-06",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Ý nghĩa con trỏ NULL",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 6 • L.O.3.1)",
+                          "question":  "Phát biểu nào đúng về \u003ccode\u003eNULL\u003c/code\u003e?",
+                          "options":  [
+                                          "Là địa chỉ chắc chắn hợp lệ",
+                                          "Chỉ dùng với con trỏ ký tự",
+                                          "Biểu thị con trỏ chưa trỏ đến đối tượng hợp lệ nào",
+                                          "Là một giá trị nguyên bất kỳ"
+                                      ],
+                          "correctIndex":  2,
+                          "explanation":  "\u003ccode\u003eNULL\u003c/code\u003e là hằng con trỏ đặc biệt biểu thị \u003cstrong\u003econ trỏ chưa trỏ tới đối tượng/vùng nhớ hợp lệ nào\u003c/strong\u003e; không được giải tham chiếu con trỏ \u003ccode\u003eNULL\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-07",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Cấp phát động mảng struct",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 7 • L.O.4.1)",
+                          "question":  "Cho khai báo:\u003cpre class=\"code-block\"\u003estruct Student {\n    char name[30];\n    float score;\n};\u003c/pre\u003eĐể cấp phát động cho 20 sinh viên, câu lệnh đúng là:",
+                          "options":  [
+                                          "malloc(struct Student);",
+                                          "struct Student *s = malloc(sizeof(s));",
+                                          "struct Student *s = malloc(20 * sizeof(struct Student));",
+                                          "struct Student s = malloc(20);"
+                                      ],
+                          "correctIndex":  2,
+                          "explanation":  "Cần biến con trỏ \u003ccode\u003estruct Student *s\u003c/code\u003e và tổng kích thước \u003ccode\u003e20 * sizeof(struct Student)\u003c/code\u003e byte. (Ở phương án B, \u003ccode\u003esizeof(s)\u003c/code\u003e chỉ là kích thước của 1 con trỏ)."
+                      },
+                      {
+                          "id":  "B11-08",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Thay đổi kích thước vùng nhớ với realloc",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 8 • L.O.4.1)",
+                          "question":  "Kết quả của đoạn chương trình sau là gì?\u003cpre class=\"code-block\"\u003eint *p = malloc(3 * sizeof(int));\np = realloc(p, 5 * sizeof(int));\u003c/pre\u003e",
+                          "options":  [
+                                          "Giải phóng p",
+                                          "Giảm số phần tử từ 5 xuống 3",
+                                          "Sao chép dữ liệu sang stack",
+                                          "Tăng kích thước vùng nhớ để chứa 5 số nguyên"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "\u003ccode\u003erealloc(p, 5 * sizeof(int))\u003c/code\u003e thay đổi kích thước khối nhớ động trên Heap từ 3 lên \u003cstrong\u003e5 số nguyên\u003c/strong\u003e và giữ nguyên dữ liệu cũ ở 3 phần tử đầu."
+                      },
+                      {
+                          "id":  "B11-09",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Duyệt mảng 1 chiều và lọc điều kiện",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 9 • L.O.3.2)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[5] = {5, 4, 3, 2, 1};\nfor (int i = 0; i \u0026lt; 5; i++) {\n    if (a[i] % 2 != 0)\n        printf(\"%d \", a[i]);\n}\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "1 3 5",
+                                          "4 2",
+                                          "5 4 3 2 1",
+                                          "5 3 1"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "Điều kiện \u003ccode\u003ea[i] % 2 != 0\u003c/code\u003e chọn các phần tử lẻ theo đúng thứ tự duyệt từ \u003ccode\u003ei = 0\u003c/code\u003e đến \u003ccode\u003e4\u003c/code\u003e: in ra \u003cstrong\u003e5 3 1\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-10",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Đối tượng con trỏ trỏ tới",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 10 • L.O.3.1)",
+                          "question":  "Trong C, con trỏ có thể trỏ tới:",
+                          "options":  [
+                                          "Phần tử mảng",
+                                          "Tất cả các đáp án còn lại (phần tử mảng, biến, vùng nhớ cấp phát động)",
+                                          "Biến",
+                                          "Vùng nhớ được cấp phát"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Con trỏ trong C có thể lưu địa chỉ của \u003cstrong\u003ebiến thông thường, phần tử mảng hoặc vùng nhớ được cấp phát động\u003c/strong\u003e trên Heap.",
+                          "noOptionShuffle":  true
+                      },
+                      {
+                          "id":  "B11-11",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Ứng dụng cấp phát bộ nhớ động",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 11 • L.O.4.1)",
+                          "question":  "Đâu là ví dụ về cấu trúc dữ liệu thường cần cấp phát động?",
+                          "options":  [
+                                          "Biến toàn cục",
+                                          "Hằng số ký tự",
+                                          "Mảng có kích thước cố định",
+                                          "Danh sách liên kết"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "Số lượng nút của \u003cstrong\u003edanh sách liên kết (linked list)\u003c/strong\u003e thay đổi linh hoạt trong lúc chạy chương trình nên mỗi nút thường được cấp phát động trên Heap."
+                      },
+                      {
+                          "id":  "B11-12",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Tính tổng có điều kiện trên mảng",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 12 • L.O.3.2)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[4] = {2, 4, 6, 8};\nint sum = 0;\nfor (int i = 0; i \u0026lt; 4; i++) {\n    if (a[i] % 4 == 0)\n        sum += a[i];\n}\nprintf(\"%d\", sum);\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "24",
+                                          "20",
+                                          "12",
+                                          "16"
+                                      ],
+                          "correctIndex":  2,
+                          "explanation":  "Trong mảng \u003ccode\u003e{2, 4, 6, 8}\u003c/code\u003e chỉ có \u003ccode\u003e4\u003c/code\u003e và \u003ccode\u003e8\u003c/code\u003e chia hết cho 4 nên \u003ccode\u003esum = 4 + 8 = \u003cstrong\u003e12\u003c/strong\u003e\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-13",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Xử lý ký tự ASCII trong chuỗi",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 13 • L.O.3.2)",
+                          "question":  "Đoạn mã sau dùng để làm gì?\u003cpre class=\"code-block\"\u003echar s[] = \"LapTrinh\";\nfor (int i = 0; s[i] != \u0027\\0\u0027; i++) {\n    if (s[i] \u0026gt;= \u0027A\u0027 \u0026amp;\u0026amp; s[i] \u0026lt;= \u0027Z\u0027)\n        s[i] = s[i] + 32;\n}\nprintf(\"%s\", s);\u003c/pre\u003e",
+                          "options":  [
+                                          "Chuyển chuỗi thành chữ thường",
+                                          "Đếm số chữ hoa",
+                                          "Đảo ngược chuỗi",
+                                          "Xóa ký tự hoa"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Trong bảng mã ASCII, cộng thêm \u003ccode\u003e32\u003c/code\u003e vào ký tự in hoa (\u003ccode\u003e\u0027A\u0027..\u0027Z\u0027\u003c/code\u003e) sẽ chuyển nó sang ký tự in thường tương ứng (in ra \u003ccode\u003e\"laptrinh\"\u003c/code\u003e)."
+                      },
+                      {
+                          "id":  "B11-14",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Truyền địa chỉ struct vào hàm",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 14 • L.O.3.3)",
+                          "question":  "Cho hàm:\u003cpre class=\"code-block\"\u003evoid tangX(struct Diem *p) {\n    p-\u0026gt;x++;\n}\u003c/pre\u003eLệnh gọi hàm đúng với biến \u003ccode\u003ea\u003c/code\u003e thuộc kiểu \u003ccode\u003estruct Diem\u003c/code\u003e là:",
+                          "options":  [
+                                          "tangX(a.x);",
+                                          "tangX(*a);",
+                                          "tangX(\u0026a);",
+                                          "tangX(a);"
+                                      ],
+                          "correctIndex":  2,
+                          "explanation":  "Tham số hàm \u003ccode\u003ep\u003c/code\u003e có kiểu con trỏ \u003ccode\u003estruct Diem *\u003c/code\u003e nên khi gọi hàm phải truyền địa chỉ của biến \u003ccode\u003ea\u003c/code\u003e: \u003cstrong\u003e\u003ccode\u003etangX(\u0026amp;a);\u003c/code\u003e\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-15",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Lỗi con trỏ treo (Dangling pointer)",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 15 • L.O.4.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint *p = (int*)malloc(2 * sizeof(int));\np[0] = 1;\np[1] = 2;\nfree(p);\np[0] = 10;\u003c/pre\u003eĐây là lỗi gì?",
+                          "options":  [
+                                          "Sai kiểu dữ liệu",
+                                          "Memory overflow",
+                                          "Double free",
+                                          "Dangling pointer access"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "Sau khi gọi \u003ccode\u003efree(p);\u003c/code\u003e, vùng nhớ đã được giải phóng nên \u003ccode\u003ep\u003c/code\u003e trở thành con trỏ treo (\u003cem\u003edangling pointer\u003c/em\u003e). Ghi \u003ccode\u003ep[0] = 10;\u003c/code\u003e là lỗi \u003cstrong\u003eDangling pointer access\u003c/strong\u003e (Use-after-free)."
+                      },
+                      {
+                          "id":  "B11-16",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Ý nghĩa toán tử mũi tên -\u003e",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 16 • L.O.3.3)",
+                          "question":  "Cho hàm:\u003cpre class=\"code-block\"\u003evoid nhap(struct SinhVien *sv) {\n    sv-\u0026gt;diem = 8.5;\n}\u003c/pre\u003eToán tử \u003ccode\u003e-\u0026gt;\u003c/code\u003e có thể được hiểu là:",
+                          "options":  [
+                                          "truy cập thành phần của con trỏ tới cấu trúc",
+                                          "ép kiểu dữ liệu",
+                                          "gán địa chỉ",
+                                          "truy cập thành phần của biến cấu trúc"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "\u003ccode\u003esv-\u0026gt;diem\u003c/code\u003e tương đương \u003ccode\u003e(*sv).diem\u003c/code\u003e, dùng để \u003cstrong\u003etruy cập thành phần thông qua con trỏ trỏ tới cấu trúc\u003c/strong\u003e (còn biến cấu trúc trực tiếp dùng toán tử dấu chấm \u003ccode\u003e.\u003c/code\u003e)."
+                      },
+                      {
+                          "id":  "B11-17",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • So sánh chuỗi với strcmp",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 17 • L.O.3.2)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s1[] = \"abc\";\nchar s2[] = \"abd\";\nif (strcmp(s1, s2) \u0026lt; 0)\n    printf(\"Dung\");\nelse\n    printf(\"Sai\");\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "Không xác định",
+                                          "Sai",
+                                          "Dung",
+                                          "Lỗi biên dịch"
+                                      ],
+                          "correctIndex":  2,
+                          "explanation":  "\u003ccode\u003estrcmp(s1, s2)\u003c/code\u003e so sánh từng cặp ký tự theo mã ASCII: tại vị trí thứ 3 có \u003ccode\u003e\u0027c\u0027 \u0026lt; \u0027d\u0027\u003c/code\u003e nên \u003ccode\u003estrcmp\u003c/code\u003e trả về số âm (\u003ccode\u003e\u0026lt; 0\u003c/code\u003e) → in ra \u003cstrong\u003eDung\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-18",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Gán con trỏ và giải tham chiếu",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 18 • L.O.3.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a = 5, b = 8;\nint *p = \u0026amp;a;\nint *q = \u0026amp;b;\np = q;\n*p = 20;\nprintf(\"%d %d\", a, b);\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "5 20",
+                                          "5 8",
+                                          "20 20",
+                                          "20 8"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Lệnh \u003ccode\u003ep = q;\u003c/code\u003e làm \u003ccode\u003ep\u003c/code\u003e chuyển sang trỏ tới \u003ccode\u003eb\u003c/code\u003e. Sau đó \u003ccode\u003e*p = 20;\u003c/code\u003e sửa \u003ccode\u003eb\u003c/code\u003e thành \u003ccode\u003e20\u003c/code\u003e còn \u003ccode\u003ea\u003c/code\u003e giữ nguyên \u003ccode\u003e5\u003c/code\u003e → in ra \u003cstrong\u003e5 20\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-19",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Truy cập thành phần biến struct",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 19 • L.O.3.3)",
+                          "question":  "Cho khai báo:\u003cpre class=\"code-block\"\u003estruct LopHoc {\n    char tenLop[20];\n    int siSo;\n};\u003c/pre\u003eGiả sử đã có biến \u003ccode\u003estruct LopHoc lop;\u003c/code\u003e. Để in sĩ số lớp, câu lệnh nào đúng?",
+                          "options":  [
+                                          "printf(\"%d\", LopHoc.siSo);",
+                                          "printf(\"%d\", lop.siSo);",
+                                          "printf(\"%d\", tenLop.siSo);",
+                                          "printf(\"%d\", siSo.lop);"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Truy cập trường \u003ccode\u003esiSo\u003c/code\u003e của biến cấu trúc \u003ccode\u003elop\u003c/code\u003e bằng toán tử chấm: \u003cstrong\u003e\u003ccode\u003eprintf(\"%d\", lop.siSo);\u003c/code\u003e\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-20",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Chỉ số mảng 1 chiều",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 20 • L.O.3.2)",
+                          "question":  "Kết quả của đoạn mã sau là gì?\u003cpre class=\"code-block\"\u003eint a[3] = {10, 20, 30};\nprintf(\"%d\", a[2]);\u003c/pre\u003e",
+                          "options":  [
+                                          "30",
+                                          "20",
+                                          "10",
+                                          "3"
+                                      ],
+                          "correctIndex":  0,
+                          "explanation":  "Chỉ số mảng trong C bắt đầu từ \u003ccode\u003e0\u003c/code\u003e nên \u003ccode\u003ea[2]\u003c/code\u003e là phần tử thứ ba có giá trị \u003cstrong\u003e30\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-21",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Phân biệt strlen và sizeof trên chuỗi",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 21 • L.O.3.2)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s[] = \"Hello\";\nprintf(\"%d %d\", (int)strlen(s), (int)sizeof(s));\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "5 5",
+                                          "5 6",
+                                          "6 6",
+                                          "6 5"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "\u003ccode\u003estrlen(s)\u003c/code\u003e đếm số ký tự trước \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e nên bằng \u003ccode\u003e5\u003c/code\u003e; còn \u003ccode\u003esizeof(s)\u003c/code\u003e tính toàn bộ kích thước mảng gồm cả byte kết thúc \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e nên bằng \u003ccode\u003e6\u003c/code\u003e → \u003cstrong\u003e5 6\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-22",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Thuật toán đảo ngược mảng",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 22 • L.O.3.2)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[6] = {1, 2, 3, 4, 5, 6};\nfor (int i = 0; i \u0026lt; 3; i++) {\n    int t = a[i];\n    a[i] = a[5 - i];\n    a[5 - i] = t;\n}\nfor (int i = 0; i \u0026lt; 6; i++)\n    printf(\"%d \", a[i]);\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "1 2 3 4 5 6",
+                                          "6 5 4 3 2 1",
+                                          "6 5 4 4 5 6",
+                                          "1 2 3 3 2 1"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Vòng lặp đầu tiên hoán đổi 3 cặp đối xứng (\u003ccode\u003ea[0]↔a[5]\u003c/code\u003e, \u003ccode\u003ea[1]↔a[4]\u003c/code\u003e, \u003ccode\u003ea[2]↔a[3]\u003c/code\u003e) làm đảo ngược toàn bộ mảng thành \u003cstrong\u003e6 5 4 3 2 1\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-23",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Dịch chuyển con trỏ p++ và *(p + 1)",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 23 • L.O.3.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[4] = {10, 20, 30, 40};\nint *p = a;\np++;\n*p = *p + 5;\nprintf(\"%d %d\", a[1], *(p + 1));\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "20 30",
+                                          "25 30",
+                                          "25 35",
+                                          "15 30"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "\u003ccode\u003ep++\u003c/code\u003e làm \u003ccode\u003ep\u003c/code\u003e trỏ tới \u003ccode\u003ea[1]\u003c/code\u003e; lệnh \u003ccode\u003e*p = *p + 5\u003c/code\u003e tăng \u003ccode\u003ea[1]\u003c/code\u003e từ \u003ccode\u003e20\u003c/code\u003e lên \u003ccode\u003e25\u003c/code\u003e; còn \u003ccode\u003e*(p + 1)\u003c/code\u003e chính là \u003ccode\u003ea[2] = 30\u003c/code\u003e → in ra \u003cstrong\u003e25 30\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-24",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.1 • Truyền mảng vào hàm qua con trỏ",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 24 • L.O.3.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003evoid nhan2(int *a, int n) {\n    for (int i = 0; i \u0026lt; n; i++)\n        a[i] = a[i] * 2;\n}\n\nint main() {\n    int x[3] = {1, 2, 3};\n    nhan2(x, 3);\n    printf(\"%d\", x[2]);\n}\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "3",
+                                          "6",
+                                          "2",
+                                          "12"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Tên mảng \u003ccode\u003ex\u003c/code\u003e truyền vào hàm là địa chỉ phần tử đầu tiên nên hàm \u003ccode\u003enhan2\u003c/code\u003e nhân đôi trực tiếp các phần tử của mảng gốc: \u003ccode\u003ex[2] = 3 * 2 = \u003cstrong\u003e6\u003c/strong\u003e\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-25",
+                          "type":  "mcq",
+                          "topic":  "L.O.4.1 • Rò rỉ bộ nhớ (Memory leak)",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 25 • L.O.4.1)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint *p = (int*)malloc(sizeof(int));\n*p = 5;\np = (int*)malloc(sizeof(int));\n*p = 7;\nfree(p);\u003c/pre\u003eVấn đề của đoạn chương trình là gì?",
+                          "options":  [
+                                          "Double free",
+                                          "Rò rỉ bộ nhớ (memory leak)",
+                                          "Dangling pointer access",
+                                          "Không có lỗi vì cuối chương trình đã gọi free(p)"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Con trỏ \u003ccode\u003ep\u003c/code\u003e bị gán đè bằng địa chỉ cấp phát lần thứ hai trước khi giải phóng vùng nhớ lần đầu, làm mất địa chỉ khối nhớ chứa số \u003ccode\u003e5\u003c/code\u003e và không thể \u003ccode\u003efree\u003c/code\u003e được nữa → \u003cstrong\u003eRò rỉ bộ nhớ (memory leak)\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-26",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Cấu trúc lồng nhau và con trỏ struct",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 26 • L.O.3.3)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003estruct Ngay { int d, m, y; };\nstruct SV {\n    char ten[10];\n    struct Ngay ns;\n};\n\nstruct SV s = {\"An\", {5, 10, 2005}};\nstruct SV *p = \u0026amp;s;\nprintf(\"%d\", p-\u0026gt;ns.m);\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "5",
+                                          "10",
+                                          "2005",
+                                          "Lỗi biên dịch"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "\u003ccode\u003ep-\u0026gt;ns\u003c/code\u003e truy cập biến cấu trúc lồng \u003ccode\u003ens\u003c/code\u003e qua con trỏ \u003ccode\u003ep\u003c/code\u003e, sau đó \u003ccode\u003e.m\u003c/code\u003e lấy trường tháng có giá trị \u003cstrong\u003e10\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-27",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Truyền struct theo giá trị (pass-by-value)",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 27 • L.O.3.3)",
+                          "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003estruct Diem { int x, y; };\n\nvoid doi(struct Diem d) {\n    d.x = 100;\n}\n\nint main() {\n    struct Diem a = {1, 2};\n    doi(a);\n    printf(\"%d\", a.x);\n}\u003c/pre\u003eKết quả là:",
+                          "options":  [
+                                          "100",
+                                          "1",
+                                          "2",
+                                          "Lỗi biên dịch"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "Biến \u003ccode\u003estruct\u003c/code\u003e trong C được truyền vào hàm theo \u003cstrong\u003etham trị (bản sao)\u003c/strong\u003e: hàm \u003ccode\u003edoi\u003c/code\u003e chỉ thay đổi bản sao cục bộ \u003ccode\u003ed\u003c/code\u003e, còn \u003ccode\u003ea.x\u003c/code\u003e trong \u003ccode\u003emain()\u003c/code\u003e vẫn bằng \u003cstrong\u003e1\u003c/strong\u003e."
+                      },
+                      {
+                          "id":  "B11-28",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Đặc điểm bộ nhớ của union",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 28 • L.O.3.3)",
+                          "question":  "Phát biểu nào sau đây đúng về \u003ccode\u003eunion\u003c/code\u003e trong C?",
+                          "options":  [
+                                          "Kích thước của union luôn bằng tổng kích thước các thành phần",
+                                          "Có thể lưu đồng thời các giá trị khác nhau cho tất cả các thành phần",
+                                          "Union không thể chứa thành phần kiểu mảng",
+                                          "Các thành phần trong union dùng chung một vùng nhớ"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "Mọi thành phần bên trong một \u003ccode\u003eunion\u003c/code\u003e \u003cstrong\u003edùng chung cùng một vùng nhớ\u003c/strong\u003e, và kích thước của \u003ccode\u003eunion\u003c/code\u003e bằng kích thước thành phần lớn nhất (có tính căn lề)."
+                      },
+                      {
+                          "id":  "B11-29",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.3 • Giá trị tự tăng của enum",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 29 • L.O.3.3)",
+                          "question":  "Cho khai báo:\u003cpre class=\"code-block\"\u003eenum Mua {XUAN = 1, HA, THU = 10, DONG};\u003c/pre\u003eGiá trị của \u003ccode\u003eDONG\u003c/code\u003e là:",
+                          "options":  [
+                                          "3",
+                                          "10",
+                                          "4",
+                                          "11"
+                                      ],
+                          "correctIndex":  3,
+                          "explanation":  "Trong \u003ccode\u003eenum\u003c/code\u003e, hằng liệt kê không gán giá trị sẽ tự động bằng giá trị phần tử đứng ngay trước cộng \u003ccode\u003e1\u003c/code\u003e: \u003ccode\u003eTHU = 10\u003c/code\u003e nên \u003ccode\u003eDONG = \u003cstrong\u003e11\u003c/strong\u003e\u003c/code\u003e."
+                      },
+                      {
+                          "id":  "B11-30",
+                          "type":  "mcq",
+                          "topic":  "L.O.3.2 • Nhập chuỗi không chứa khoảng trắng",
+                          "source":  "Đề CK HK252 – EE2081 (Câu 30 • L.O.3.2)",
+                          "question":  "Đoạn lệnh nào dùng để nhập một chuỗi không chứa khoảng trắng?",
+                          "options":  [
+                                          "gets(str);",
+                                          "scanf(\"%s\", str);",
+                                          "strcpy(str1, str2);",
+                                          "printf(\"%s\", str);"
+                                      ],
+                          "correctIndex":  1,
+                          "explanation":  "\u003cstrong\u003e\u003ccode\u003escanf(\"%s\", str);\u003c/code\u003e\u003c/strong\u003e đọc một chuỗi ký tự liên tiếp và tự động dừng lại khi gặp khoảng trắng (dấu cách, tab, xuống dòng). Hàm \u003ccode\u003egets\u003c/code\u003e đọc cả dòng và đã bị loại bỏ từ chuẩn C11."
+                      },
+                      {
+                          "id":  "B11-E01",
+                          "type":  "essay",
+                          "maxPoints":  2,
+                          "isCode":  true,
+                          "topic":  "L.O.3.2, L.O.3.3 • Quản lý danh sách học sinh (Struct HocSinh)",
+                          "source":  "Đề CK HK252 – EE2081 (Tự luận Câu 1 — 2.0 điểm)",
+                          "question":  "\u003cstrong\u003eĐề bài (2.00 điểm):\u003c/strong\u003e Xây dựng kiểu dữ liệu \u003ccode\u003eHocSinh\u003c/code\u003e gồm các thông tin: mã học sinh, tên, điểm Toán, điểm Văn.\u003cbr /\u003eViết chương trình bằng ngôn ngữ C để quản lý danh sách gồm \u003ccode\u003en\u003c/code\u003e học sinh, thực hiện các yêu cầu sau:\u003cbr /\u003e• Nhập vào số lượng học sinh \u003ccode\u003en\u003c/code\u003e (\u003ccode\u003e0 \u0026lt; n \u0026lt;= 100\u003c/code\u003e) và nhập danh sách gồm \u003ccode\u003en\u003c/code\u003e học sinh.\u003cbr /\u003e• Tính và in ra \u003cstrong\u003eđiểm trung bình\u003c/strong\u003e của từng học sinh, biết rằng: \u003ccode\u003eĐiểm trung bình = (điểm Toán + điểm Văn) / 2\u003c/code\u003e.\u003cbr /\u003e\u003cbr /\u003e\u003cstrong\u003eQuy định Input / Output:\u003c/strong\u003e\u003cpre class=\"code-block\"\u003e• Input:\n  - Dòng đầu tiên chứa số nguyên n (0 \u0026lt; n \u0026lt;= 100), là số lượng học sinh.\n  - Với mỗi học sinh, nhập lần lượt:\n    + mã học sinh (chuỗi tối đa 10 ký tự, không có khoảng trắng)\n    + tên (chuỗi tối đa 10 ký tự, không có khoảng trắng)\n    + điểm Toán (số chấm động dương)\n    + điểm Văn (số chấm động dương)\n• Output:\n  - Dòng tiêu đề: Danh sach hoc sinh va diem trung binh:\n  - n dòng tiếp theo theo đúng định dạng ví dụ (làm tròn 2 chữ số thập phân).\u003c/pre\u003e\u003cem\u003eVí dụ mẫu:\u003c/em\u003e\u003cpre class=\"code-block\"\u003eInput:\n3\nHS01\nAn\n8\n7\nHS02\nBinh\n9\n9\nHS03\nLan\n7\n8\n\nOutput:\nDanh sach hoc sinh va diem trung binh:\nHS01 - An - Toan: 8.00 - Van: 7.00 - DTB: 7.50\nHS02 - Binh - Toan: 9.00 - Van: 9.00 - DTB: 9.00\nHS03 - Lan - Toan: 7.00 - Van: 8.00 - DTB: 7.50\u003c/pre\u003e",
+                          "modelAnswerHtml":  "\u003cpre class=\"code-block\"\u003e#include \u0026lt;stdio.h\u0026gt;\n\nstruct HocSinh {\n    char ma[11];\n    char ten[11];\n    float toan;\n    float van;\n};\n\nint main(void) {\n    struct HocSinh ds[100];\n    int n;\n    scanf(\"%d\", \u0026amp;n);\n    for (int i = 0; i \u0026lt; n; i++) {\n        scanf(\"%10s %10s %f %f\", ds[i].ma, ds[i].ten, \u0026amp;ds[i].toan, \u0026amp;ds[i].van);\n    }\n\n    printf(\"Danh sach hoc sinh va diem trung binh:\\n\");\n    for (int i = 0; i \u0026lt; n; i++) {\n        float dtb = (ds[i].toan + ds[i].van) / 2.0f;\n        printf(\"%s - %s - Toan: %.2f - Van: %.2f - DTB: %.2f\\n\",\n               ds[i].ma, ds[i].ten, ds[i].toan, ds[i].van, dtb);\n    }\n    return 0;\n}\u003c/pre\u003e",
+                          "modelCopyText":  "#include \u003cstdio.h\u003e\n\nstruct HocSinh {\n    char ma[11];\n    char ten[11];\n    float toan;\n    float van;\n};\n\nint main(void) {\n    struct HocSinh ds[100];\n    int n;\n    scanf(\"%d\", \u0026n);\n    for (int i = 0; i \u003c n; i++) {\n        scanf(\"%10s %10s %f %f\", ds[i].ma, ds[i].ten, \u0026ds[i].toan, \u0026ds[i].van);\n    }\n\n    printf(\"Danh sach hoc sinh va diem trung binh:\\n\");\n    for (int i = 0; i \u003c n; i++) {\n        float dtb = (ds[i].toan + ds[i].van) / 2.0f;\n        printf(\"%s - %s - Toan: %.2f - Van: %.2f - DTB: %.2f\\n\",\n               ds[i].ma, ds[i].ten, ds[i].toan, ds[i].van, dtb);\n    }\n    return 0;\n}",
+                          "explanation":  "Lưu ý khai báo mảng \u003ccode\u003echar ma[11], ten[11]\u003c/code\u003e để chừa 1 byte cho ký tự kết thúc chuỗi \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e (có thể dùng \u003ccode\u003e%10s\u003c/code\u003e trong \u003ccode\u003escanf\u003c/code\u003e để đọc an toàn cả khi dữ liệu nằm trên nhiều dòng hoặc cùng dòng).",
+                          "rubric":  [
+                                         {
+                                             "text":  "Khai báo đúng struct HocSinh gồm ma[11], ten[11] (chứa tối đa 10 ký tự + \u0027\\0\u0027) và điểm Toán, Văn kiểu thực",
+                                             "points":  0.5
+                                         },
+                                         {
+                                             "text":  "Nhập đúng số lượng học sinh n (0 \u003c n \u003c= 100) và danh sách thông tin của n học sinh",
+                                             "points":  0.5
+                                         },
+                                         {
+                                             "text":  "Tính chính xác điểm trung bình từng học sinh: DTB = (toan + van) / 2.0",
+                                             "points":  0.5
+                                         },
+                                         {
+                                             "text":  "In đúng dòng tiêu đề và định dạng từng học sinh (\u003cma\u003e - \u003cten\u003e - Toan: %.2f - Van: %.2f - DTB: %.2f)",
+                                             "points":  0.5
+                                         }
+                                     ]
+                      },
+                      {
+                          "id":  "B11-E02",
+                          "type":  "essay",
+                          "maxPoints":  2,
+                          "isCode":  true,
+                          "topic":  "L.O.3.2 • Quản lý mảng điểm sinh viên và Tìm 3 điểm cao nhất",
+                          "source":  "Đề CK HK252 – EE2081 (Tự luận Câu 2 — 2.0 điểm)",
+                          "question":  "\u003cstrong\u003eĐề bài (2.00 điểm):\u003c/strong\u003e Viết chương trình bằng ngôn ngữ C để quản lý điểm của các sinh viên được lưu trong một mảng một chiều. Thực hiện các yêu cầu sau:\u003cbr /\u003e\u003cstrong\u003ea)\u003c/strong\u003e Nhập vào số lượng sinh viên \u003ccode\u003en\u003c/code\u003e (\u003ccode\u003e0 \u0026lt; n \u0026lt;= 100\u003c/code\u003e) và nhập danh sách điểm của \u003ccode\u003en\u003c/code\u003e sinh viên.\u003cbr /\u003e\u003cstrong\u003eb)\u003c/strong\u003e Tính và in ra điểm trung bình của cả lớp.\u003cbr /\u003e\u003cstrong\u003ec)\u003c/strong\u003e In ra 3 điểm cao nhất trong danh sách. Nếu số sinh viên nhỏ hơn 3 thì in ra tất cả các điểm hiện có theo thứ tự từ cao xuống thấp.\u003cbr /\u003e\u003cbr /\u003e\u003cstrong\u003eQuy định Input / Output:\u003c/strong\u003e\u003cpre class=\"code-block\"\u003e• Input:\n  - Dòng đầu tiên chứa số nguyên n (0 \u0026lt; n \u0026lt;= 100), là số lượng sinh viên.\n  - n dòng tiếp theo, mỗi dòng chứa một số thực là điểm của một sinh viên.\n• Output:\n  - Dòng 1: Diem trung binh: \u0026lt;dtb\u0026gt; (định dạng %.2f)\n  - Dòng 2: 3 diem cao nhat: \u0026lt;d1\u0026gt; \u0026lt;d2\u0026gt; \u0026lt;d3\u0026gt; (hoặc toàn bộ điểm hiện có giảm dần nếu n \u0026lt; 3, định dạng %.2f).\u003c/pre\u003e\u003cem\u003eVí dụ mẫu:\u003c/em\u003e\u003cpre class=\"code-block\"\u003eInput:\n5\n8.5\n7\n9\n6.5\n10\n\nOutput:\nDiem trung binh: 8.20\n3 diem cao nhat: 10.00 9.00 8.50\u003c/pre\u003e",
+                          "modelAnswerHtml":  "\u003cpre class=\"code-block\"\u003e#include \u0026lt;stdio.h\u0026gt;\n\nint main(void) {\n    float a[100], tong = 0.0f;\n    int n;\n    scanf(\"%d\", \u0026amp;n);\n    for (int i = 0; i \u0026lt; n; i++) {\n        scanf(\"%f\", \u0026amp;a[i]);\n        tong += a[i];\n    }\n    printf(\"Diem trung binh: %.2f\\n\", tong / n);\n\n    for (int i = 0; i \u0026lt; n - 1; i++) {\n        for (int j = i + 1; j \u0026lt; n; j++) {\n            if (a[j] \u0026gt; a[i]) {\n                float t = a[i];\n                a[i] = a[j];\n                a[j] = t;\n            }\n        }\n    }\n\n    int k = (n \u0026lt; 3) ? n : 3;\n    printf(\"3 diem cao nhat:\");\n    for (int i = 0; i \u0026lt; k; i++) {\n        printf(\" %.2f\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}\u003c/pre\u003e",
+                          "modelCopyText":  "#include \u003cstdio.h\u003e\n\nint main(void) {\n    float a[100], tong = 0.0f;\n    int n;\n    scanf(\"%d\", \u0026n);\n    for (int i = 0; i \u003c n; i++) {\n        scanf(\"%f\", \u0026a[i]);\n        tong += a[i];\n    }\n    printf(\"Diem trung binh: %.2f\\n\", tong / n);\n\n    for (int i = 0; i \u003c n - 1; i++) {\n        for (int j = i + 1; j \u003c n; j++) {\n            if (a[j] \u003e a[i]) {\n                float t = a[i];\n                a[i] = a[j];\n                a[j] = t;\n            }\n        }\n    }\n\n    int k = (n \u003c 3) ? n : 3;\n    printf(\"3 diem cao nhat:\");\n    for (int i = 0; i \u003c k; i++) {\n        printf(\" %.2f\", a[i]);\n    }\n    printf(\"\\n\");\n    return 0;\n}",
+                          "explanation":  "Cộng dồn mảng để tính trung bình cộng \u003ccode\u003etong / n\u003c/code\u003e, sau đó sắp xếp mảng giảm dần và lấy \u003ccode\u003ek = (n \u0026lt; 3) ? n : 3\u003c/code\u003e phần tử đầu tiên để vừa đúng cho trường hợp thông thường vừa xử lý gọn trường hợp biên \u003ccode\u003en \u0026lt; 3\u003c/code\u003e.",
+                          "rubric":  [
+                                         {
+                                             "text":  "Ý (a): Khai báo mảng float đủ 100 phần tử, nhập số lượng n (0 \u003c n \u003c= 100) và danh sách n điểm",
+                                             "points":  0.5
+                                         },
+                                         {
+                                             "text":  "Ý (b): Tính đúng điểm trung bình cộng của cả lớp và in chuẩn định dạng %.2f",
+                                             "points":  0.5
+                                         },
+                                         {
+                                             "text":  "Ý (c): Sắp xếp hoặc tìm chính xác 3 điểm cao nhất theo thứ tự giảm dần (%.2f)",
+                                             "points":  0.6
+                                         },
+                                         {
+                                             "text":  "Ý (c): Xử lý đúng trường hợp biên n \u003c 3 (in tất cả n điểm hiện có từ cao xuống thấp, không truy cập vượt mảng)",
+                                             "points":  0.4
+                                         }
+                                     ]
+                      }
+                  ]
+}
     ];
 
     const EXTRA_BANK_QUESTIONS = [
@@ -7903,6 +8426,18 @@
       return (cents / 100).toFixed(2);
     }
 
+    function getCurrentMcqScoring() {
+      const s = QUIZ_SETS.find((x) => x.id === state.currentSetId);
+      const correctCents = s && typeof s.mcqCorrectCents === "number" ? s.mcqCorrectCents : MCQ_CORRECT_CENTS;
+      const wrongCents = s && typeof s.mcqWrongCents === "number" ? s.mcqWrongCents : MCQ_WRONG_CENTS;
+      return {
+        correctCents,
+        wrongCents,
+        correctStr: formatCents(correctCents),
+        wrongStr: formatCents(wrongCents)
+      };
+    }
+
     function getExamDurationSeconds() {
       const targetSet = QUIZ_SETS.find((s) => s.id === state.currentSetId);
       const mins = targetSet && targetSet.examMinutes ? targetSet.examMinutes : 90;
@@ -7951,7 +8486,7 @@
           text,
           isCorrect: idx === q.correctIndex
         }));
-        const finalOptions = elShuffleOpt.checked ? shuffleArray(indexedOptions) : indexedOptions;
+        const finalOptions = (elShuffleOpt.checked && !q.noOptionShuffle) ? shuffleArray(indexedOptions) : indexedOptions;
         const newCorrectIndex = finalOptions.findIndex((o) => o.isCorrect);
         return {
           ...q,
@@ -8371,10 +8906,11 @@
         }
       });
 
-      const mcqMaxCents = mcqs.length * MCQ_CORRECT_CENTS;
-      const rawMcqCents = mcqCorrect * MCQ_CORRECT_CENTS - mcqWrong * MCQ_WRONG_CENTS;
+      const { correctCents, wrongCents } = getCurrentMcqScoring();
+      const mcqMaxCents = mcqs.length * correctCents;
+      const rawMcqCents = mcqCorrect * correctCents - mcqWrong * wrongCents;
       const mcqEarnedCents = Math.max(0, rawMcqCents);
-      const penaltyCents = mcqWrong * MCQ_WRONG_CENTS;
+      const penaltyCents = mcqWrong * wrongCents;
 
       const total = state.questions.length;
       const completedCount =
@@ -8579,7 +9115,8 @@
         const mcqTotal = state.questions.filter((x) => x.type !== "essay").length;
         elQNumber.className = "q-number";
         elQNumber.textContent = (state.isRetryMode ? "Ôn câu sai • " : "Phần I • ") + `Câu ${mcqIndex} / ${mcqTotal}`;
-        elQPoints.textContent = "+0.15đ đúng / -0.05đ sai";
+        const mcqScoring = getCurrentMcqScoring();
+        elQPoints.textContent = `+${mcqScoring.correctStr}đ đúng / -${mcqScoring.wrongStr}đ sai`;
 
         elOptionsList.style.display = "flex";
         elEssayBox.style.display = "none";
@@ -8630,8 +9167,8 @@
             picked === undefined
               ? "⚪ Bạn chưa trả lời câu này (0.00 điểm)"
               : isCorrect
-              ? "✅ Chính xác! (+0.15 điểm)"
-              : "❌ Chưa chính xác (-0.05 điểm)";
+              ? `✅ Chính xác! (+${mcqScoring.correctStr} điểm)`
+              : `❌ Chưa chính xác (-${mcqScoring.wrongStr} điểm)`;
           elFeedbackCorrectKey.textContent = `Đáp án đúng: ${LETTERS[q.correctIndex]}`;
           elFeedbackExplain.innerHTML = `<strong>Giải thích:</strong> ${q.explanation}`;
           elFeedbackSource.innerHTML = `📚 Nguồn: ${q.source}`;
@@ -8861,8 +9398,11 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
 
       elSumScoreBig.textContent = `${scoreStr} / ${maxStr} đ`;
       elSumSubtitle.innerHTML = `Trắc nghiệm: ${mcqStr} / ${mcqMaxStr}đ (đúng ${counts.mcqCorrect}, sai ${counts.mcqWrong}, phạt -${penaltyStr}đ) • Tự luận: ${essayStr} / ${essayMaxStr}đ`;
+      const sumMcqScoring = getCurrentMcqScoring();
       elSumCorrect.textContent = counts.mcqCorrect;
       elSumWrong.textContent = counts.mcqWrong;
+      if (elSumCorrect.nextElementSibling) elSumCorrect.nextElementSibling.textContent = `TN Đúng (+${sumMcqScoring.correctStr}đ)`;
+      if (elSumWrong.nextElementSibling) elSumWrong.nextElementSibling.textContent = `TN Sai (-${sumMcqScoring.wrongStr}đ)`;
       elSumEssayPts.textContent = `${essayStr}đ`;
 
       updateRankActionUI(counts);
@@ -8944,7 +9484,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
             ? `${LETTERS[picked]}. ${escapeHtml(q.options[picked])}`
             : "<em>Chưa trả lời</em>";
           const correctText = `${LETTERS[q.correctIndex]}. ${escapeHtml(q.options[q.correctIndex])}`;
-          const ptsLabel = isBlank ? "(0.00đ)" : isCorrect ? "(+0.15đ)" : "(-0.05đ)";
+          const revScoring = getCurrentMcqScoring();
+          const ptsLabel = isBlank ? "(0.00đ)" : isCorrect ? `(+${revScoring.correctStr}đ)` : `(-${revScoring.wrongStr}đ)`;
 
           item.innerHTML = `
             <div class="review-q">${indexLabelMap[q.id]} (${q.topic}):</div>
@@ -9374,7 +9915,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       "bo-7": "Bộ đề 7 (EE2081)",
       "bo-8": "Bộ đề 8 (EE2081)",
       "bo-9": "Bộ đề 9 (EE2081)",
-      "bo-10": "Bộ đề 10 (EE2081)"
+      "bo-10": "Bộ đề 10 (EE2081)",
+      "bo-11": "Bộ đề 11 (HK252)"
     };
 
     function parseSetIdAndMode(rawSetId) {
