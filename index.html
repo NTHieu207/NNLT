@@ -1312,7 +1312,10 @@
     <!-- Set Selector -->
     <section class="set-panel" id="setPanel" aria-label="Chọn bộ đề" style="display: none;">
       <div class="set-panel-topbar">
-        <button class="btn" id="backToMenuBtn" type="button">← Menu chính</button>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button class="btn" id="backToSetsBtn" type="button" style="display: none;">← Chọn bộ đề khác</button>
+          <button class="btn" id="backToMenuBtn" type="button">← Menu chính</button>
+        </div>
         <div class="set-panel-mode-title" id="setPanelModeTitle">📖 Chế độ Ôn tập — Chọn mức câu &amp; bộ đề bên dưới để bắt đầu</div>
         <span class="autosave-badge" id="autosaveStatus">🛡️ Tự chốt điểm khi nộp hoặc thoát đề</span>
       </div>
@@ -1333,7 +1336,7 @@
       <div class="set-toolbar">
         <div class="set-desc" id="setDesc"></div>
         <div class="set-controls">
-          <div class="mode-switch" role="group" aria-label="Chế độ làm bài">
+          <div class="mode-switch" id="modeSwitchGroup" role="group" aria-label="Chế độ làm bài">
             <button class="mode-btn active" id="modePracticeBtn" type="button" title="Hiện đúng/sai &amp; giải thích ngay sau mỗi câu">
               📖 Ôn tập (Hiện ngay)
             </button>
@@ -1540,9 +1543,10 @@
         <div class="summary-actions">
           <button class="btn btn-ai" id="gradeAllEssaysAiBtn" type="button" style="display: none;">🤖 Chấm AI toàn bộ Tự luận</button>
           <button class="btn btn-success" id="sendRankBtn" type="button" style="display: none;">🏆 Gửi điểm lên BXH</button>
-          <button class="btn btn-primary" id="retryWrongBtn" type="button">🎯 Làm lại câu TN sai</button>
+          <button class="btn btn-primary" id="retryWrongBtn" type="button" title="Làm lại các câu TN sai để ôn tập — không cộng thêm hay ghi đè điểm BXH">🎯 Làm lại câu TN sai</button>
           <button class="btn" id="restartFromSummaryBtn" type="button">🔄 Làm lại cả bộ đề</button>
           <button class="btn" id="backToQuizBtn" type="button">← Quay lại xem từng câu</button>
+          <button class="btn" id="backToSetsFromSummaryBtn" type="button">← Chọn bộ đề khác</button>
         </div>
         <div class="rank-status-note" id="rankStatusNote"></div>
       </div>
@@ -9581,7 +9585,9 @@
     const elHomeThemeIcon = $("homeThemeIcon");
     const elHomeThemeDesc = $("homeThemeDesc");
     const elHomeThemeCta = $("homeThemeCta");
+    const elBackToSetsBtn = $("backToSetsBtn");
     const elBackToMenuBtn = $("backToMenuBtn");
+    const elModeSwitchGroup = $("modeSwitchGroup");
     const elSetPanelModeTitle = $("setPanelModeTitle");
     const elAutosaveStatus = $("autosaveStatus");
     const elPracticeCountBar = $("practiceCountBar");
@@ -9663,6 +9669,7 @@
     const elRetryWrongBtn = $("retryWrongBtn");
     const elRestartFromSummaryBtn = $("restartFromSummaryBtn");
     const elBackToQuizBtn = $("backToQuizBtn");
+    const elBackToSetsFromSummaryBtn = $("backToSetsFromSummaryBtn");
     const elReviewFilters = $("reviewFilters");
     const elReviewList = $("reviewList");
 
@@ -9777,13 +9784,24 @@
 
     function updatePracticeLimitUI() {
       if (elPracticeCountBar) {
-        elPracticeCountBar.style.display = state.mode === "practice" ? "flex" : "none";
+        elPracticeCountBar.style.display = (!state.hasActiveAttempt && state.mode === "practice") ? "flex" : "none";
       }
       if (elPracticeLimitSwitch) {
         elPracticeLimitSwitch.querySelectorAll(".mode-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.limit === state.practiceLimit);
         });
       }
+    }
+
+    function syncSetPanelLayout() {
+      const inActiveSet = Boolean(state.hasActiveAttempt && state.currentSetId);
+      if (elSetTabs) elSetTabs.style.display = inActiveSet ? "none" : "";
+      if (elPracticeCountBar) {
+        elPracticeCountBar.style.display = (!inActiveSet && state.mode === "practice") ? "flex" : "none";
+      }
+      if (elBackToSetsBtn) elBackToSetsBtn.style.display = inActiveSet ? "inline-flex" : "none";
+      if (elRestartBtn) elRestartBtn.style.display = inActiveSet ? "inline-flex" : "none";
+      if (elModeSwitchGroup) elModeSwitchGroup.style.display = inActiveSet ? "none" : "inline-flex";
     }
 
     function prepareQuestions(rawQuestions) {
@@ -10083,6 +10101,7 @@
       if (elTopbarActions) elTopbarActions.style.display = "flex";
       elLiveScorePill.style.display = "none";
       elTimerPill.style.display = "none";
+      syncSetPanelLayout();
       renderSetTabs();
       requireName();
     }
@@ -10168,7 +10187,14 @@
 
       if (elAutosaveStatus) elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
       elModeExamBtn.textContent = "📝 Thi thử (90 phút)";
-      updatePracticeLimitUI(); const activeLim = getActivePracticeMcqLimit(); elSetDesc.innerHTML = activeLim ? `<strong>Đề ngẫu nhiên — Mức luyện ${activeLim} câu TN (Tối đa ${(activeLim * 0.2).toFixed(2)}đ):</strong> Bốc ngẫu nhiên trọng tâm Mảng, Con trỏ, Struct kết hợp các chương từ kho ${ALL_QUESTIONS.length} câu.` : `<strong>Đề ngẫu nhiên (37 câu: 35 TN [7.00đ] + 2 Tự luận [3.00đ] = 10.00đ):</strong> Bốc ngẫu nhiên theo cấu trúc trọng tâm Mảng, Chuỗi, Con trỏ &amp; Kiểu tự định nghĩa (kết hợp các chương khác) từ kho ${ALL_QUESTIONS.length} câu.`;
+      updatePracticeLimitUI(); const activeLim = getActivePracticeMcqLimit();
+      if (elSetPanelModeTitle) {
+        const modeIcon = state.mode === "exam" ? "📝 Thi thử" : "📖 Ôn tập";
+        elSetPanelModeTitle.textContent = activeLim
+          ? `${modeIcon} • 🎲 Đề ngẫu nhiên (${activeLim} câu TN)`
+          : `${modeIcon} • 🎲 Đề ngẫu nhiên (37 câu)`;
+      }
+      elSetDesc.innerHTML = activeLim ? `<strong>Đề ngẫu nhiên — Mức luyện ${activeLim} câu TN (Tối đa ${(activeLim * 0.2).toFixed(2)}đ):</strong> Bốc ngẫu nhiên trọng tâm Mảng, Con trỏ, Struct kết hợp các chương từ kho ${ALL_QUESTIONS.length} câu.` : `<strong>Đề ngẫu nhiên (37 câu: 35 TN [7.00đ] + 2 Tự luận [3.00đ] = 10.00đ):</strong> Bốc ngẫu nhiên theo cấu trúc trọng tâm Mảng, Chuỗi, Con trỏ &amp; Kiểu tự định nghĩa (kết hợp các chương khác) từ kho ${ALL_QUESTIONS.length} câu.`;
       elHomeMenu.style.display = "none";
       elSetPanel.style.display = "block";
       elSummaryView.classList.remove("show");
@@ -10176,6 +10202,7 @@
       if (elTopbarActions) elTopbarActions.style.display = "flex";
       elLiveScorePill.style.display = "inline-flex";
       elTimerPill.style.display = "inline-flex";
+      syncSetPanelLayout();
       renderSetTabs();
       startTimer();
       updateSilentAttemptDraft();
@@ -10217,14 +10244,29 @@
       state.aiAutoGrading = false;
       state.reviewFilter = "all";
 
-      if (elAutosaveStatus) elAutosaveStatus.textContent = "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
+      if (elAutosaveStatus) {
+        elAutosaveStatus.textContent = state.isRetryMode
+          ? "🎯 Ôn lại câu sai (không cộng điểm BXH)"
+          : "🛡️ Tự chốt điểm khi nộp hoặc thoát đề";
+      }
       const mins = targetSet && targetSet.examMinutes ? targetSet.examMinutes : 90;
       elModeExamBtn.textContent = `📝 Thi thử (${mins} phút)`;
 
       updatePracticeLimitUI();
       const activeLim = getActivePracticeMcqLimit();
+      if (elSetPanelModeTitle) {
+        const modeIcon = state.mode === "exam" ? "📝 Thi thử" : "📖 Ôn tập";
+        const baseTitle = setId === "random-full" ? "🎲 Đề ngẫu nhiên" : (targetSet ? targetSet.title : setId);
+        if (state.isRetryMode) {
+          elSetPanelModeTitle.textContent = `🎯 Làm lại câu TN sai (${state.questions.length} câu) — ${baseTitle}`;
+        } else {
+          elSetPanelModeTitle.textContent = activeLim
+            ? `${modeIcon} • ${baseTitle} (Mức ${activeLim} câu TN)`
+            : `${modeIcon} • ${baseTitle}`;
+        }
+      }
       if (state.isRetryMode) {
-        elSetDesc.innerHTML = `<strong>🎯 Chế độ ôn lại câu TN sai (${state.questions.length} câu • Tối đa ${(state.questions.length * 0.2).toFixed(2)}đ):</strong> Tập trung làm lại các câu trắc nghiệm bạn vừa trả lời sai hoặc bỏ trống.`;
+        elSetDesc.innerHTML = `<strong>🎯 Chế độ ôn lại câu TN sai (${state.questions.length} câu • Không cộng điểm lên BXH):</strong> Tập trung làm lại các câu trắc nghiệm bạn vừa trả lời sai hoặc bỏ trống.`;
       } else if (targetSet) {
         const limBadge = activeLim ? ` <span style="color:var(--primary); font-weight:700;">[Đang luyện mức ${activeLim} câu TN • Tối đa ${(activeLim * 0.2).toFixed(2)}đ]</span>` : "";
         elSetDesc.innerHTML = `<strong>${targetSet.title} — ${targetSet.subtitle}:</strong> ${targetSet.description}${limBadge}`;
@@ -10237,6 +10279,7 @@
       if (elTopbarActions) elTopbarActions.style.display = "flex";
       elLiveScorePill.style.display = "inline-flex";
       elTimerPill.style.display = "inline-flex";
+      syncSetPanelLayout();
       renderSetTabs();
       startTimer();
       updateSilentAttemptDraft();
@@ -10851,7 +10894,7 @@
       if (state.isRetryMode) {
         elSendRankBtn.style.display = "none";
         elRankStatusNote.className = "rank-status-note";
-        elRankStatusNote.innerHTML = "ℹ️ Chế độ làm lại các câu sai không ghi đè lên Bảng Xếp Hạng.";
+        elRankStatusNote.innerHTML = "ℹ️ Chế độ làm lại các câu sai chỉ để ôn tập — không cộng thêm hay ghi đè điểm lên Bảng Xếp Hạng.";
         return;
       }
 
@@ -11279,6 +11322,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     elModeExamBtn.addEventListener("click", () => setMode("exam"));
     elHomePracticeBtn.addEventListener("click", () => openModePicker("practice"));
     elHomeExamBtn.addEventListener("click", () => openModePicker("exam"));
+    if (elBackToSetsBtn) elBackToSetsBtn.addEventListener("click", () => openModePicker(state.mode));
+    if (elBackToSetsFromSummaryBtn) elBackToSetsFromSummaryBtn.addEventListener("click", () => openModePicker(state.mode));
     elBackToMenuBtn.addEventListener("click", () => showHomeMenu());
 
     elPrevBtn.addEventListener("click", () => {
@@ -11512,8 +11557,11 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       }
     });
 
-    // Chỉ chốt & lưu kết quả 1 lần cuối khi người dùng đóng tab / tải lại / rời khỏi trang (không gửi khi chỉ chuyển cửa sổ Alt+Tab)
-    window.addEventListener("pagehide", () => finalizeActiveAttempt(true));
+    // Không tự ngắt khi người dùng AFK; chỉ chốt điểm lần cuối khi thực sự đóng/rời trang (bỏ qua trạng thái ngủ BFCache)
+    window.addEventListener("pagehide", (e) => {
+      if (e && e.persisted) return;
+      finalizeActiveAttempt(true);
+    });
     window.addEventListener("beforeunload", () => finalizeActiveAttempt(true));
 
     // ===== TÍCH HỢP TÊN NGƯỜI CHƠI & BẢNG XẾP HẠNG =====
@@ -11784,6 +11832,15 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
     rankSetFilter.addEventListener("change", () => renderLeaderboardView());
 
     document.getElementById("leaderboardBtn").addEventListener("click", () => {
+      currentRankMode = state.mode === "exam" ? "exam" : "practice";
+      rankModeExam.classList.toggle("active", currentRankMode === "exam");
+      rankModePractice.classList.toggle("active", currentRankMode === "practice");
+      if (state.hasActiveAttempt && state.currentSetId) {
+        const hasOpt = Array.from(rankSetFilter.options).some((o) => o.value === state.currentSetId);
+        rankSetFilter.value = hasOpt ? state.currentSetId : "all";
+      } else {
+        rankSetFilter.value = "all";
+      }
       rankModal.classList.add("show");
       loadLeaderboard();
     });
