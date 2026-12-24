@@ -1254,7 +1254,7 @@
         <div class="brand-icon" aria-hidden="true">💻</div>
         <div>
           <h1>Quiz Ngôn Ngữ Lập Trình C (NNLT)</h1>
-          <p>13 Bộ đề chuẩn (35 TN [7đ] + 2 TL [3đ] = 37 câu • Kho 486 câu) • Trọng tâm Mảng, Con trỏ, Struct • Ôn tập 10 / 20 / 30 / 35 câu</p>
+          <p>15 Bộ đề (13 bộ chuẩn + 2 Đề tham khảo EN • Kho 534 câu) • Trọng tâm Mảng, Con trỏ, Struct • Ôn tập 10 / 20 / 30 / 35 câu</p>
         </div>
       </div>
 
@@ -1283,7 +1283,7 @@
     <section class="home-menu" id="homeMenu" aria-label="Menu chính">
       <div class="home-menu-header">
         <h2>Chọn chế độ bắt đầu</h2>
-        <p>Chọn <strong>Ôn tập</strong> (chọn nhanh 10 / 20 / 30 / 35 câu hoặc đầy đủ) hoặc <strong>Thi thử</strong> (35 TN [7.00đ] + 2 TL [3.00đ] = 10.00đ) với 13 bộ đề trọng tâm Mảng, Con trỏ &amp; Kiểu tự định nghĩa từ kho 486 câu. Khi đã bấm vào làm đề, kết quả sẽ tự chốt 1 lần cuối khi nộp bài, hết giờ hoặc thoát đề.</p>
+        <p>Chọn <strong>Ôn tập</strong> (chọn nhanh 10 / 20 / 30 / 35 câu hoặc đầy đủ) hoặc <strong>Thi thử</strong> (35 TN [7.00đ] + 2 TL [3.00đ] = 10.00đ) với 15 bộ đề (gồm 2 Đề tham khảo tiếng Anh gốc) từ kho 534 câu. Điểm chỉ bắt đầu tính &amp; chốt 1 lần cuối khi bạn chọn đề và trả lời ít nhất 1 câu hỏi.</p>
       </div>
       <div class="home-menu-grid">
         <button class="menu-card practice-card" id="homePracticeBtn" type="button">
@@ -1591,7 +1591,7 @@
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; align-items:center;">
         <select id="rankSetFilter" class="name-input" style="margin-bottom:0; padding:8px 12px; flex:1; min-width:160px;">
-          <option value="all">Tất cả 13 bộ đề</option>
+          <option value="all">Tất cả 15 bộ đề</option>
           <option value="random-full">🎲 Đề ngẫu nhiên (37 câu)</option>
           <option value="bo-1">Bộ đề 1 (Trọng tâm &amp; C99 Đề 1)</option>
           <option value="bo-2">Bộ đề 2 (Trọng tâm &amp; C99 Đề 2)</option>
@@ -1606,6 +1606,8 @@
           <option value="bo-11">Bộ đề 11 (EE2081 - OT05)</option>
           <option value="bo-12">Bộ đề 12 (CK HK252 Mở rộng)</option>
           <option value="bo-13">Bộ đề 13 (Chuyên đề ND Ôn L8–L10)</option>
+          <option value="bo-14">Đề tham khảo 1 (37 câu • EN)</option>
+          <option value="bo-15">Đề tham khảo 2 — Bonus (11 câu • EN)</option>
         </select>
         <div class="mode-switch" role="group" aria-label="Chế độ xem BXH">
           <button class="mode-btn active" id="rankTabBest" type="button">🏆 Cao nhất</button>
@@ -3120,34 +3122,34 @@
                               "explanation":  "• \u003ccode\u003ep\u003c/code\u003e trỏ tới \u003ccode\u003ea[1] = 20\u003c/code\u003e; \u003ccode\u003eq\u003c/code\u003e trỏ tới \u003ccode\u003ea[5] = 60\u003c/code\u003e.\u003cbr\u003e• Phép trừ hai con trỏ cùng mảng \u003ccode\u003eq - p\u003c/code\u003e trả về khoảng cách theo \u003cem\u003esố phần tử\u003c/em\u003e: \u003ccode\u003e5 - 1 = \u003cstrong\u003e4\u003c/strong\u003e\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003eq - 2\u003c/code\u003e trỏ tới \u003ccode\u003ea[3] = 40\u003c/code\u003e nên \u003ccode\u003e*(q - 2) - *p = 40 - 20 = \u003cstrong\u003e20\u003c/strong\u003e\u003c/code\u003e → \u003cstrong\u003e4 20\u003c/strong\u003e."
                           },
                           {
-                              "id":  "B6-13",
+                              "id":  "B5-23",
                               "type":  "mcq",
-                              "topic":  "L.O.4.1 • Mảng \u0026amp; Con trỏ",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 13)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[5] = {1, 3, 5, 7, 9};\nint *p = a;\nprintf(\"%d\", *(p + 3));\u003c/pre\u003eKết quả in ra là:",
+                              "topic":  "Chương 12 • Bẫy hoán đổi hai bản sao con trỏ trong hàm",
+                              "source":  "Slide Chương 9 \u0026amp; Đề EE2081 OT04 Câu 21",
+                              "question":  "Kết quả in ra màn hình của đoạn code C sau là gì?\u003cpre class=\"code-block\"\u003evoid fakeSwap(int *p, int *q) {\n    int *t = p; p = q; q = t;\n}\nint main() {\n    int a = 5, b = 9;\n    fakeSwap(\u0026amp;a, \u0026amp;b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}\u003c/pre\u003e",
                               "options":  [
-                                              "3",
-                                              "5",
-                                              "7",
-                                              "9"
-                                          ],
-                              "correctIndex":  2,
-                              "explanation":  "\u003ccode\u003e*(p + 3)\u003c/code\u003e tương đương \u003ccode\u003ea[3]\u003c/code\u003e, phần tử thứ 4 (chỉ số 3) của mảng là \u003cstrong\u003e7\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B6-14",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.1 • Duyệt mảng bước nhảy âm",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 14)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[6] = {1, 2, 3, 4, 5, 6}, s = 0;\nfor (int i = 5; i \u0026gt;= 0; i -= 2)\n    s += a[i];\nprintf(\"%d\", s);\u003c/pre\u003eKết quả in ra là:",
-                              "options":  [
-                                              "9",
-                                              "12",
-                                              "15",
-                                              "18"
+                                              "9 5",
+                                              "5 9",
+                                              "9 9",
+                                              "5 5"
                                           ],
                               "correctIndex":  1,
-                              "explanation":  "\u003ccode\u003ei\u003c/code\u003e nhận các giá trị \u003ccode\u003e5, 3, 1\u003c/code\u003e → \u003ccode\u003es = a[5] + a[3] + a[1] = 6 + 4 + 2 = \u003cstrong\u003e12\u003c/strong\u003e\u003c/code\u003e."
+                              "explanation":  "Hàm \u003ccode\u003efakeSwap\u003c/code\u003e chỉ hoán đổi \u003cstrong\u003ehai biến con trỏ cục bộ\u003c/strong\u003e \u003ccode\u003ep\u003c/code\u003e và \u003ccode\u003eq\u003c/code\u003e (không hề dùng toán tử \u003ccode\u003e*p\u003c/code\u003e để thay đổi vùng nhớ gốc tại \u003ccode\u003ea, b\u003c/code\u003e). Vì vậy \u003ccode\u003ea\u003c/code\u003e và \u003ccode\u003eb\u003c/code\u003e vẫn là \u003cstrong\u003e5 9\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B5-25",
+                              "type":  "mcq",
+                              "topic":  "Chương 12 \u0026amp; 14 • Đệ quy kết hợp con trỏ cập nhật đối xứng mảng (Nâng cao)",
+                              "source":  "Đề CK nâng cao • Đệ quy trên mảng",
+                              "question":  "Kết quả in ra màn hình của đoạn chương trình C sau là gì?\u003cpre class=\"code-block\"\u003evoid revAdd(int *a, int l, int r) {\n    if (l \u0026gt;= r) return;\n    a[l] += a[r];\n    a[r] = a[l] - a[r];\n    revAdd(a, l + 1, r - 1);\n}\nint main(void) {\n    int a[] = {1, 2, 3, 4, 5};\n    revAdd(a, 0, 4);\n    printf(\"%d %d %d\", a[0], a[1], a[4]);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "5 4 1",
+                                              "6 6 1",
+                                              "6 5 1",
+                                              "6 6 5"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "• Cặp \u003ccode\u003e(0, 4)\u003c/code\u003e: \u003ccode\u003ea[0] = 1 + 5 = \u003cstrong\u003e6\u003c/strong\u003e\u003c/code\u003e; sau đó \u003ccode\u003ea[4] = a[0] - a[4] = 6 - 5 = \u003cstrong\u003e1\u003c/strong\u003e\u003c/code\u003e (giữ nguyên giá trị ban đầu của \u003ccode\u003ea[0]\u003c/code\u003e!).\u003cbr\u003e• Cặp \u003ccode\u003e(1, 3)\u003c/code\u003e: \u003ccode\u003ea[1] = 2 + 4 = \u003cstrong\u003e6\u003c/strong\u003e\u003c/code\u003e; \u003ccode\u003ea[3] = 6 - 4 = 2\u003c/code\u003e.\u003cbr\u003e• Cặp \u003ccode\u003e(2, 2)\u003c/code\u003e: chạm điều kiện dừng \u003ccode\u003el \u0026gt;= r\u003c/code\u003e.\u003cbr\u003e⇒ In ra \u003cstrong\u003e6 6 1\u003c/strong\u003e."
                           },
                           {
                               "id":  "C40",
@@ -3416,126 +3418,6 @@
         "description":  "Cấu trúc chuẩn 37 câu: 35 câu trắc nghiệm (+0.20đ / -0.10đ = 7.00đ, trọng tâm 21/35 câu Mảng - Chuỗi - Con trỏ - Struct/Union/Enum + 14 câu chương khác) + 2 câu tự luận C × 1.50đ = 3.00đ (Tổng 10.00đ).",
         "questions":  [
                           {
-                              "id":  "B6-15",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.2 • Phép toán con trỏ trên mảng char",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 15)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s[10] = {6, 1, 4, 2, 5, 0, 9, 8}, a;\nchar *pchar1, *pchar2;\npchar1 = s;\npchar1 += 3;\na = *pchar1;\npchar2 = pchar1 + 3;\n*pchar2 += a \u0026gt;\u0026gt; 1;\nprintf(\"%d\", *pchar2);\u003c/pre\u003eGiá trị của \u003ccode\u003e*pchar1\u003c/code\u003e là:",
-                              "options":  [
-                                              "2",
-                                              "1",
-                                              "4",
-                                              "5"
-                                          ],
-                              "correctIndex":  0,
-                              "explanation":  "\u003ccode\u003epchar1 = s\u003c/code\u003e trỏ đến \u003ccode\u003es[0]\u003c/code\u003e, sau lệnh \u003ccode\u003epchar1 += 3\u003c/code\u003e trỏ đến \u003ccode\u003es[3]\u003c/code\u003e nên \u003ccode\u003e*pchar1 = s[3] = \u003cstrong\u003e2\u003c/strong\u003e\u003c/code\u003e."
-                          },
-                          {
-                              "id":  "B6-16",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.2 • Con trỏ \u0026amp; Toán tử dịch bit",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 16)",
-                              "question":  "Với đoạn chương trình ở câu trên:\u003cpre class=\"code-block\"\u003echar s[10] = {6, 1, 4, 2, 5, 0, 9, 8}, a;\nchar *pchar1, *pchar2;\npchar1 = s;\npchar1 += 3;\na = *pchar1;\npchar2 = pchar1 + 3;\n*pchar2 += a \u0026gt;\u0026gt; 1;\nprintf(\"%d\", *pchar2);\u003c/pre\u003eKết quả in ra màn hình là:",
-                              "options":  [
-                                              "9",
-                                              "10",
-                                              "8",
-                                              "11"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "• \u003ccode\u003ea = *pchar1 = s[3] = 2\u003c/code\u003e → \u003ccode\u003ea \u0026gt;\u0026gt; 1 = 2 / 2 = 1\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003epchar2 = pchar1 + 3\u003c/code\u003e trỏ đến \u003ccode\u003es[6]\u003c/code\u003e có giá trị \u003ccode\u003e9\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003e*pchar2 += 1\u003c/code\u003e → \u003ccode\u003e9 + 1 = \u003cstrong\u003e10\u003c/strong\u003e\u003c/code\u003e."
-                          },
-                          {
-                              "id":  "B6-17",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.2 • Chuỗi ký tự \u0026amp; strlen",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 17)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s[40];\nstrcpy(s, \"Chao mung HK251\");\nprintf(\"%d\\n\", (int)strlen(s));\u003c/pre\u003eKết quả in ra là:",
-                              "options":  [
-                                              "14",
-                                              "15",
-                                              "16",
-                                              "Tất cả đều sai"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Đếm từng ký tự của \u003ccode\u003e\"Chao mung HK251\"\u003c/code\u003e: \u003ccode\u003eChao\u003c/code\u003e (4) + dấu cách (1) + \u003ccode\u003emung\u003c/code\u003e (4) + dấu cách (1) + \u003ccode\u003eHK251\u003c/code\u003e (5) = \u003cstrong\u003e15\u003c/strong\u003e (\u003ccode\u003estrlen\u003c/code\u003e không tính \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e)."
-                          },
-                          {
-                              "id":  "B6-23",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.1 • Sao chép chuỗi strcpy",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 23)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar str1[] = \"abc\";\nchar str2[10];\nstrcpy(str2, str1);\nstr2[1] = \u0027z\u0027;\nprintf(\"%s %s\", str1, str2);\u003c/pre\u003eKết quả in ra là:",
-                              "options":  [
-                                              "abc azc",
-                                              "abc abc",
-                                              "azc abc",
-                                              "azc azc"
-                                          ],
-                              "correctIndex":  0,
-                              "explanation":  "\u003ccode\u003estrcpy(str2, str1)\u003c/code\u003e sao chép nội dung \u003ccode\u003e\"abc\"\u003c/code\u003e sang mảng độc lập \u003ccode\u003estr2\u003c/code\u003e. Đổi \u003ccode\u003estr2[1] = \u0027z\u0027\u003c/code\u003e chỉ làm \u003ccode\u003estr2\u003c/code\u003e thành \u003ccode\u003e\"azc\"\u003c/code\u003e, \u003ccode\u003estr1\u003c/code\u003e vẫn là \u003ccode\u003e\"abc\"\u003c/code\u003e ⇒ \u003cstrong\u003eabc azc\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B6-24",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.3 • Con trỏ trỏ vào giữa mảng",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 24)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint arr[] = {10, 20, 30, 40};\nint *p = arr + 1;\nprintf(\"%d\", *(p + 2));\u003c/pre\u003eKết quả in ra là:",
-                              "options":  [
-                                              "10",
-                                              "20",
-                                              "30",
-                                              "40"
-                                          ],
-                              "correctIndex":  3,
-                              "explanation":  "\u003ccode\u003ep = arr + 1\u003c/code\u003e trỏ đến \u003ccode\u003earr[1]\u003c/code\u003e (20). Do đó \u003ccode\u003e*(p + 2)\u003c/code\u003e là \u003ccode\u003earr[1 + 2] = arr[3] = \u003cstrong\u003e40\u003c/strong\u003e\u003c/code\u003e."
-                          },
-                          {
-                              "id":  "B6-25",
-                              "type":  "mcq",
-                              "topic":  "L.O.4.3 • Kiểu dữ liệu union",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 25)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eunion data {\n    int i;\n    char c;\n};\nunion data x;\nx.i = 65;\nprintf(\"%d\", x.c);\u003c/pre\u003eKết quả in ra là:",
-                              "options":  [
-                                              "A",
-                                              "65",
-                                              "Lỗi",
-                                              "Không xác định"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Các thành phần của \u003ccode\u003eunion\u003c/code\u003e dùng chung một vùng nhớ. Trên kiến trúc little-endian (x86/x64), byte thấp nhất của \u003ccode\u003ex.i = 65\u003c/code\u003e chính là \u003ccode\u003ex.c = 65\u003c/code\u003e. Lệnh \u003ccode\u003eprintf(\"%d\", x.c)\u003c/code\u003e in số nguyên → \u003cstrong\u003e65\u003c/strong\u003e (nếu dùng \u003ccode\u003e%c\u003c/code\u003e mới in \u003ccode\u003eA\u003c/code\u003e)."
-                          },
-                          {
-                              "id":  "B5-23",
-                              "type":  "mcq",
-                              "topic":  "Chương 12 • Bẫy hoán đổi hai bản sao con trỏ trong hàm",
-                              "source":  "Slide Chương 9 \u0026amp; Đề EE2081 OT04 Câu 21",
-                              "question":  "Kết quả in ra màn hình của đoạn code C sau là gì?\u003cpre class=\"code-block\"\u003evoid fakeSwap(int *p, int *q) {\n    int *t = p; p = q; q = t;\n}\nint main() {\n    int a = 5, b = 9;\n    fakeSwap(\u0026amp;a, \u0026amp;b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}\u003c/pre\u003e",
-                              "options":  [
-                                              "9 5",
-                                              "5 9",
-                                              "9 9",
-                                              "5 5"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Hàm \u003ccode\u003efakeSwap\u003c/code\u003e chỉ hoán đổi \u003cstrong\u003ehai biến con trỏ cục bộ\u003c/strong\u003e \u003ccode\u003ep\u003c/code\u003e và \u003ccode\u003eq\u003c/code\u003e (không hề dùng toán tử \u003ccode\u003e*p\u003c/code\u003e để thay đổi vùng nhớ gốc tại \u003ccode\u003ea, b\u003c/code\u003e). Vì vậy \u003ccode\u003ea\u003c/code\u003e và \u003ccode\u003eb\u003c/code\u003e vẫn là \u003cstrong\u003e5 9\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B5-25",
-                              "type":  "mcq",
-                              "topic":  "Chương 12 \u0026amp; 14 • Đệ quy kết hợp con trỏ cập nhật đối xứng mảng (Nâng cao)",
-                              "source":  "Đề CK nâng cao • Đệ quy trên mảng",
-                              "question":  "Kết quả in ra màn hình của đoạn chương trình C sau là gì?\u003cpre class=\"code-block\"\u003evoid revAdd(int *a, int l, int r) {\n    if (l \u0026gt;= r) return;\n    a[l] += a[r];\n    a[r] = a[l] - a[r];\n    revAdd(a, l + 1, r - 1);\n}\nint main(void) {\n    int a[] = {1, 2, 3, 4, 5};\n    revAdd(a, 0, 4);\n    printf(\"%d %d %d\", a[0], a[1], a[4]);\n    return 0;\n}\u003c/pre\u003e",
-                              "options":  [
-                                              "5 4 1",
-                                              "6 6 1",
-                                              "6 5 1",
-                                              "6 6 5"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "• Cặp \u003ccode\u003e(0, 4)\u003c/code\u003e: \u003ccode\u003ea[0] = 1 + 5 = \u003cstrong\u003e6\u003c/strong\u003e\u003c/code\u003e; sau đó \u003ccode\u003ea[4] = a[0] - a[4] = 6 - 5 = \u003cstrong\u003e1\u003c/strong\u003e\u003c/code\u003e (giữ nguyên giá trị ban đầu của \u003ccode\u003ea[0]\u003c/code\u003e!).\u003cbr\u003e• Cặp \u003ccode\u003e(1, 3)\u003c/code\u003e: \u003ccode\u003ea[1] = 2 + 4 = \u003cstrong\u003e6\u003c/strong\u003e\u003c/code\u003e; \u003ccode\u003ea[3] = 6 - 4 = 2\u003c/code\u003e.\u003cbr\u003e• Cặp \u003ccode\u003e(2, 2)\u003c/code\u003e: chạm điều kiện dừng \u003ccode\u003el \u0026gt;= r\u003c/code\u003e.\u003cbr\u003e⇒ In ra \u003cstrong\u003e6 6 1\u003c/strong\u003e."
-                          },
-                          {
                               "id":  "B5-27",
                               "type":  "mcq",
                               "topic":  "Chương 12 • Chuỗi thao tác *++p, (*p)++, *p--",
@@ -3729,6 +3611,126 @@
                                           ],
                               "correctIndex":  1,
                               "explanation":  "• Word 1 (16 bit): chứa \u003ccode\u003ef1\u003c/code\u003e (10 bit), còn dư 6 bit không đủ chứa \u003ccode\u003ef2\u003c/code\u003e (8 bit).\u003cbr\u003e• Word 2 (16 bit): chứa \u003ccode\u003ef2\u003c/code\u003e (8 bit), còn dư 8 bit không đủ chứa \u003ccode\u003ef3\u003c/code\u003e (9 bit).\u003cbr\u003e• Word 3 (16 bit): chứa \u003ccode\u003ef3\u003c/code\u003e (9 bit).\u003cbr\u003e⇒ Tổng cộng dùng 3 word 16-bit = \u003cstrong\u003e6 byte\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B5-40",
+                              "type":  "mcq",
+                              "topic":  "Chương 13 • Kết hợp Little-Endian và union 16-bit",
+                              "source":  "Slide Chương 13 (tr. 21) \u0026amp; CK221 Câu 33",
+                              "question":  "Giả sử trình dịch 16-bit (\u003ccode\u003eunsigned int\u003c/code\u003e = 2 byte) trên máy Little-Endian. Kết quả in ra của đoạn code sau là gì?\u003cpre class=\"code-block\"\u003eunion X {\n    unsigned int v;\n    unsigned char b[2];\n} u;\nu.b[0] = 5;\nu.b[1] = 1;\nprintf(\"%u\", u.v);\u003c/pre\u003e",
+                              "options":  [
+                                              "1281",
+                                              "261",
+                                              "6",
+                                              "51"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Trên Little-Endian, \u003ccode\u003eu.b[0] = 5\u003c/code\u003e là byte thấp (LSB = \u003ccode\u003e0x05\u003c/code\u003e) và \u003ccode\u003eu.b[1] = 1\u003c/code\u003e là byte cao (MSB = \u003ccode\u003e0x01\u003c/code\u003e). Ghép lại thành \u003ccode\u003e0x0105 = 1×256 + 5 = \u003cstrong\u003e261\u003c/strong\u003e\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "B6-13",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.1 • Mảng \u0026amp; Con trỏ",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 13)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[5] = {1, 3, 5, 7, 9};\nint *p = a;\nprintf(\"%d\", *(p + 3));\u003c/pre\u003eKết quả in ra là:",
+                              "options":  [
+                                              "3",
+                                              "5",
+                                              "7",
+                                              "9"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003e*(p + 3)\u003c/code\u003e tương đương \u003ccode\u003ea[3]\u003c/code\u003e, phần tử thứ 4 (chỉ số 3) của mảng là \u003cstrong\u003e7\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B6-14",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.1 • Duyệt mảng bước nhảy âm",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 14)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a[6] = {1, 2, 3, 4, 5, 6}, s = 0;\nfor (int i = 5; i \u0026gt;= 0; i -= 2)\n    s += a[i];\nprintf(\"%d\", s);\u003c/pre\u003eKết quả in ra là:",
+                              "options":  [
+                                              "9",
+                                              "12",
+                                              "15",
+                                              "18"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003ei\u003c/code\u003e nhận các giá trị \u003ccode\u003e5, 3, 1\u003c/code\u003e → \u003ccode\u003es = a[5] + a[3] + a[1] = 6 + 4 + 2 = \u003cstrong\u003e12\u003c/strong\u003e\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "B6-15",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.2 • Phép toán con trỏ trên mảng char",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 15)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s[10] = {6, 1, 4, 2, 5, 0, 9, 8}, a;\nchar *pchar1, *pchar2;\npchar1 = s;\npchar1 += 3;\na = *pchar1;\npchar2 = pchar1 + 3;\n*pchar2 += a \u0026gt;\u0026gt; 1;\nprintf(\"%d\", *pchar2);\u003c/pre\u003eGiá trị của \u003ccode\u003e*pchar1\u003c/code\u003e là:",
+                              "options":  [
+                                              "2",
+                                              "1",
+                                              "4",
+                                              "5"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "\u003ccode\u003epchar1 = s\u003c/code\u003e trỏ đến \u003ccode\u003es[0]\u003c/code\u003e, sau lệnh \u003ccode\u003epchar1 += 3\u003c/code\u003e trỏ đến \u003ccode\u003es[3]\u003c/code\u003e nên \u003ccode\u003e*pchar1 = s[3] = \u003cstrong\u003e2\u003c/strong\u003e\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "B6-16",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.2 • Con trỏ \u0026amp; Toán tử dịch bit",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 16)",
+                              "question":  "Với đoạn chương trình ở câu trên:\u003cpre class=\"code-block\"\u003echar s[10] = {6, 1, 4, 2, 5, 0, 9, 8}, a;\nchar *pchar1, *pchar2;\npchar1 = s;\npchar1 += 3;\na = *pchar1;\npchar2 = pchar1 + 3;\n*pchar2 += a \u0026gt;\u0026gt; 1;\nprintf(\"%d\", *pchar2);\u003c/pre\u003eKết quả in ra màn hình là:",
+                              "options":  [
+                                              "9",
+                                              "10",
+                                              "8",
+                                              "11"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "• \u003ccode\u003ea = *pchar1 = s[3] = 2\u003c/code\u003e → \u003ccode\u003ea \u0026gt;\u0026gt; 1 = 2 / 2 = 1\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003epchar2 = pchar1 + 3\u003c/code\u003e trỏ đến \u003ccode\u003es[6]\u003c/code\u003e có giá trị \u003ccode\u003e9\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003e*pchar2 += 1\u003c/code\u003e → \u003ccode\u003e9 + 1 = \u003cstrong\u003e10\u003c/strong\u003e\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "B6-17",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.2 • Chuỗi ký tự \u0026amp; strlen",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 17)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar s[40];\nstrcpy(s, \"Chao mung HK251\");\nprintf(\"%d\\n\", (int)strlen(s));\u003c/pre\u003eKết quả in ra là:",
+                              "options":  [
+                                              "14",
+                                              "15",
+                                              "16",
+                                              "Tất cả đều sai"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Đếm từng ký tự của \u003ccode\u003e\"Chao mung HK251\"\u003c/code\u003e: \u003ccode\u003eChao\u003c/code\u003e (4) + dấu cách (1) + \u003ccode\u003emung\u003c/code\u003e (4) + dấu cách (1) + \u003ccode\u003eHK251\u003c/code\u003e (5) = \u003cstrong\u003e15\u003c/strong\u003e (\u003ccode\u003estrlen\u003c/code\u003e không tính \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e)."
+                          },
+                          {
+                              "id":  "B6-23",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.1 • Sao chép chuỗi strcpy",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 23)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003echar str1[] = \"abc\";\nchar str2[10];\nstrcpy(str2, str1);\nstr2[1] = \u0027z\u0027;\nprintf(\"%s %s\", str1, str2);\u003c/pre\u003eKết quả in ra là:",
+                              "options":  [
+                                              "abc azc",
+                                              "abc abc",
+                                              "azc abc",
+                                              "azc azc"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "\u003ccode\u003estrcpy(str2, str1)\u003c/code\u003e sao chép nội dung \u003ccode\u003e\"abc\"\u003c/code\u003e sang mảng độc lập \u003ccode\u003estr2\u003c/code\u003e. Đổi \u003ccode\u003estr2[1] = \u0027z\u0027\u003c/code\u003e chỉ làm \u003ccode\u003estr2\u003c/code\u003e thành \u003ccode\u003e\"azc\"\u003c/code\u003e, \u003ccode\u003estr1\u003c/code\u003e vẫn là \u003ccode\u003e\"abc\"\u003c/code\u003e ⇒ \u003cstrong\u003eabc azc\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B6-24",
+                              "type":  "mcq",
+                              "topic":  "L.O.4.3 • Con trỏ trỏ vào giữa mảng",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 24)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint arr[] = {10, 20, 30, 40};\nint *p = arr + 1;\nprintf(\"%d\", *(p + 2));\u003c/pre\u003eKết quả in ra là:",
+                              "options":  [
+                                              "10",
+                                              "20",
+                                              "30",
+                                              "40"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "\u003ccode\u003ep = arr + 1\u003c/code\u003e trỏ đến \u003ccode\u003earr[1]\u003c/code\u003e (20). Do đó \u003ccode\u003e*(p + 2)\u003c/code\u003e là \u003ccode\u003earr[1 + 2] = arr[3] = \u003cstrong\u003e40\u003c/strong\u003e\u003c/code\u003e."
                           },
                           {
                               "id":  "B2-15",
@@ -4012,19 +4014,19 @@
         "description":  "Cấu trúc chuẩn 37 câu: 35 câu trắc nghiệm (+0.20đ / -0.10đ = 7.00đ, trọng tâm 21/35 câu Mảng - Chuỗi - Con trỏ - Struct/Union/Enum + 14 câu chương khác) + 2 câu tự luận C × 1.50đ = 3.00đ (Tổng 10.00đ).",
         "questions":  [
                           {
-                              "id":  "B5-40",
+                              "id":  "B6-25",
                               "type":  "mcq",
-                              "topic":  "Chương 13 • Kết hợp Little-Endian và union 16-bit",
-                              "source":  "Slide Chương 13 (tr. 21) \u0026amp; CK221 Câu 33",
-                              "question":  "Giả sử trình dịch 16-bit (\u003ccode\u003eunsigned int\u003c/code\u003e = 2 byte) trên máy Little-Endian. Kết quả in ra của đoạn code sau là gì?\u003cpre class=\"code-block\"\u003eunion X {\n    unsigned int v;\n    unsigned char b[2];\n} u;\nu.b[0] = 5;\nu.b[1] = 1;\nprintf(\"%u\", u.v);\u003c/pre\u003e",
+                              "topic":  "L.O.4.3 • Kiểu dữ liệu union",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 25)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eunion data {\n    int i;\n    char c;\n};\nunion data x;\nx.i = 65;\nprintf(\"%d\", x.c);\u003c/pre\u003eKết quả in ra là:",
                               "options":  [
-                                              "1281",
-                                              "261",
-                                              "6",
-                                              "51"
+                                              "A",
+                                              "65",
+                                              "Lỗi",
+                                              "Không xác định"
                                           ],
                               "correctIndex":  1,
-                              "explanation":  "Trên Little-Endian, \u003ccode\u003eu.b[0] = 5\u003c/code\u003e là byte thấp (LSB = \u003ccode\u003e0x05\u003c/code\u003e) và \u003ccode\u003eu.b[1] = 1\u003c/code\u003e là byte cao (MSB = \u003ccode\u003e0x01\u003c/code\u003e). Ghép lại thành \u003ccode\u003e0x0105 = 1×256 + 5 = \u003cstrong\u003e261\u003c/strong\u003e\u003c/code\u003e."
+                              "explanation":  "Các thành phần của \u003ccode\u003eunion\u003c/code\u003e dùng chung một vùng nhớ. Trên kiến trúc little-endian (x86/x64), byte thấp nhất của \u003ccode\u003ex.i = 65\u003c/code\u003e chính là \u003ccode\u003ex.c = 65\u003c/code\u003e. Lệnh \u003ccode\u003eprintf(\"%d\", x.c)\u003c/code\u003e in số nguyên → \u003cstrong\u003e65\u003c/strong\u003e (nếu dùng \u003ccode\u003e%c\u003c/code\u003e mới in \u003ccode\u003eA\u003c/code\u003e)."
                           },
                           {
                               "id":  "B6-31",
@@ -6861,64 +6863,64 @@
                               "explanation":  "Biến tĩnh cục bộ \u003ccode\u003estatic int x = 2\u003c/code\u003e bên trong \u003ccode\u003ef\u003c/code\u003e che khuất biến toàn cục \u003ccode\u003ex\u003c/code\u003e ở bên ngoài, còn \u003ccode\u003emain()\u003c/code\u003e đọc/sửa biến toàn cục \u003ccode\u003ex\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003er1 = f(1)\u003c/code\u003e: \u003ccode\u003ex_static = 2 + 1 = 3\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003ex_global += 3\u003c/code\u003e → \u003ccode\u003ex_global = 4\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003er2 = f(4)\u003c/code\u003e: \u003ccode\u003ex_static = 3 + 4 = 7\u003c/code\u003e.\u003cbr\u003e⇒ In ra \u003cstrong\u003e3 7 4\u003c/strong\u003e."
                           },
                           {
-                              "id":  "B6-01",
+                              "id":  "B5-21",
                               "type":  "mcq",
-                              "topic":  "L.O.5.2 • Toán tử tăng giảm ++",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 1)",
-                              "question":  "Cho đoạn chương trình sau:\u003cpre class=\"code-block\"\u003eint x = 5;\nint y = x++ + ++x;\u003c/pre\u003eGiá trị của \u003ccode\u003ey\u003c/code\u003e sau khi đoạn chương trình thực thi là bao nhiêu?",
+                              "topic":  "Chương 10 \u0026amp; 14 • Đệ quy dùng biến static bên trong hàm",
+                              "source":  "Slide Chương 10 \u0026amp; 14",
+                              "question":  "Kết quả in ra màn hình của lời gọi \u003ccode\u003eprintf(\"%d\", g(5));\u003c/code\u003e với hàm sau là bao nhiêu?\u003cpre class=\"code-block\"\u003eint g(int n) {\n    static int c = 0;\n    c += n;\n    if (n \u0026lt;= 1) return c;\n    return g(n - 2);\n}\u003c/pre\u003e",
                               "options":  [
+                                              "5",
+                                              "9",
+                                              "8",
+                                              "15"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Biến \u003ccode\u003estatic int c\u003c/code\u003e được dùng chung xuyên suốt mọi tầng đệ quy:\u003cbr\u003e• \u003ccode\u003eg(5)\u003c/code\u003e: \u003ccode\u003ec = 0 + 5 = 5\u003c/code\u003e, gọi \u003ccode\u003eg(3)\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003eg(3)\u003c/code\u003e: \u003ccode\u003ec = 5 + 3 = 8\u003c/code\u003e, gọi \u003ccode\u003eg(1)\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003eg(1)\u003c/code\u003e: \u003ccode\u003ec = 8 + 1 = 9\u003c/code\u003e, chạm \u003ccode\u003en \u0026lt;= 1\u003c/code\u003e → trả về \u003cstrong\u003e9\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B5-22",
+                              "type":  "mcq",
+                              "topic":  "Chương 9 \u0026amp; 14 • Đệ quy tương hỗ (gián tiếp)",
+                              "source":  "Slide Chương 9 (tr. 45)",
+                              "question":  "Kết quả in ra màn hình của lời gọi \u003ccode\u003eprintf(\"%d\", A(4));\u003c/code\u003e với cặp hàm đệ quy gián tiếp sau là bao nhiêu?\u003cpre class=\"code-block\"\u003eint B(int n);\nint A(int n) {\n    if (n \u0026lt;= 0) return 0;\n    return n + B(n - 1);\n}\nint B(int n) {\n    if (n \u0026lt;= 0) return 1;\n    return n + A(n - 2);\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "8",
+                                              "9",
                                               "10",
-                                              "11",
-                                              "12",
-                                              "13"
-                                          ],
-                              "correctIndex":  2,
-                              "explanation":  "Theo đáp án chuẩn đề thi 2512 (và trình biên dịch GCC phổ biến): \u003ccode\u003ex++\u003c/code\u003e lấy \u003ccode\u003e5\u003c/code\u003e rồi tăng \u003ccode\u003ex = 6\u003c/code\u003e, tiếp theo \u003ccode\u003e++x\u003c/code\u003e tăng \u003ccode\u003ex = 7\u003c/code\u003e rồi lấy \u003ccode\u003e7\u003c/code\u003e → \u003ccode\u003ey = 5 + 7 = \u003cstrong\u003e12\u003c/strong\u003e\u003c/code\u003e. (Lưu ý học thuật: chuẩn C99 coi việc sửa đổi cùng 1 biến hai lần không có sequence point là Undefined Behavior)."
-                          },
-                          {
-                              "id":  "B6-02",
-                              "type":  "mcq",
-                              "topic":  "L.O.6.1 • Truyền tham trị \u0026amp; tham biến",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 2)",
-                              "question":  "Sự khác biệt giữa truyền tham trị và truyền tham biến khi truyền đối số cho hàm là gì?",
-                              "options":  [
-                                              "Truyền tham trị truyền giá trị của đối số, truyền tham biến truyền địa chỉ của đối số.",
-                                              "Truyền tham biến nhanh hơn truyền tham trị.",
-                                              "Truyền tham trị nhanh hơn truyền tham biến.",
-                                              "Không có sự khác biệt."
-                                          ],
-                              "correctIndex":  0,
-                              "explanation":  "\u003cstrong\u003eTruyền tham trị\u003c/strong\u003e sao chép giá trị của đối số vào tham số hình thức (không làm thay đổi biến gốc), còn \u003cstrong\u003etruyền tham biến\u003c/strong\u003e (qua con trỏ trong C) truyền địa chỉ của đối số nên có thể thay đổi trực tiếp giá trị biến gốc."
-                          },
-                          {
-                              "id":  "B6-03",
-                              "type":  "mcq",
-                              "topic":  "L.O.3.2 • Độ ưu tiên toán tử",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 3)",
-                              "question":  "Chọn phát biểu đúng về độ ưu tiên của các toán tử trong C:",
-                              "options":  [
-                                              "+ cao hơn *",
-                                              "* cao hơn +",
-                                              "== cao hơn \u003e\u003e",
-                                              "|| cao hơn \u0026\u0026"
+                                              "7"
                                           ],
                               "correctIndex":  1,
-                              "explanation":  "Trong C, toán tử nhân \u003ccode\u003e*\u003c/code\u003e có độ ưu tiên cao hơn toán tử cộng \u003ccode\u003e+\u003c/code\u003e. (Ngược lại: \u003ccode\u003e\u0026gt;\u0026gt;\u003c/code\u003e cao hơn \u003ccode\u003e==\u003c/code\u003e và \u003ccode\u003e\u0026amp;\u0026amp;\u003c/code\u003e cao hơn \u003ccode\u003e||\u003c/code\u003e)."
+                              "explanation":  "Tính từng bước từ ngoài vào:\u003cbr\u003e\u003ccode\u003eA(4) = 4 + B(3)\u003c/code\u003e\u003cbr\u003e\u003ccode\u003eB(3) = 3 + A(1)\u003c/code\u003e\u003cbr\u003e\u003ccode\u003eA(1) = 1 + B(0) = 1 + 1 = 2\u003c/code\u003e\u003cbr\u003e⇒ \u003ccode\u003eB(3) = 3 + 2 = 5\u003c/code\u003e ⇒ \u003ccode\u003eA(4) = 4 + 5 = \u003cstrong\u003e9\u003c/strong\u003e\u003c/code\u003e."
                           },
                           {
-                              "id":  "B6-04",
+                              "id":  "B5-24",
                               "type":  "mcq",
-                              "topic":  "L.O.3.2 • Toán tử điều kiện ? :",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 4)",
-                              "question":  "Sau khi chạy đoạn chương trình sau, các biến \u003ccode\u003ex\u003c/code\u003e và \u003ccode\u003ey\u003c/code\u003e lần lượt có giá trị bao nhiêu?\u003cpre class=\"code-block\"\u003eint main(void) {\n    int x, y, p, q;\n    p = q = 3;\n    x = (p % 2) ? 5 : 4;\n    y = (--q % 2) ? 6 : 7;\n}\u003c/pre\u003e",
+                              "topic":  "Chương 14 • Tổng số lần gọi hàm của Fibonacci đệ quy",
+                              "source":  "Slide Chương 14 \u0026amp; Ôn tập giữa kỳ (L.O.2.3)",
+                              "question":  "Kết quả in ra màn hình của đoạn code C sau là gì?\u003cpre class=\"code-block\"\u003eint dem = 0;\nint fib(int n) {\n    dem++;\n    if (n \u0026lt;= 1) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\nint main() {\n    int r = fib(4);\n    printf(\"%d %d\", r, dem);\n    return 0;\n}\u003c/pre\u003e",
                               "options":  [
-                                              "x = 5, y = 6",
-                                              "x = 5, y = 7",
-                                              "x = 4, y = 6",
-                                              "x = 4, y = 7"
+                                              "5 5",
+                                              "5 9",
+                                              "5 7",
+                                              "3 5"
                                           ],
                               "correctIndex":  1,
-                              "explanation":  "• \u003ccode\u003ep = 3\u003c/code\u003e → \u003ccode\u003ep % 2 = 1\u003c/code\u003e (đúng) → \u003ccode\u003ex = 5\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003e--q\u003c/code\u003e giảm \u003ccode\u003eq\u003c/code\u003e từ \u003ccode\u003e3\u003c/code\u003e xuống \u003ccode\u003e2\u003c/code\u003e → \u003ccode\u003e2 % 2 = 0\u003c/code\u003e (sai) → \u003ccode\u003ey = 7\u003c/code\u003e.\u003cbr\u003e⇒ \u003cstrong\u003ex = 5, y = 7\u003c/strong\u003e."
+                              "explanation":  "• Giá trị: \u003ccode\u003efib(0)=1, fib(1)=1, fib(2)=2, fib(3)=3, fib(4)=\u003cstrong\u003e5\u003c/strong\u003e\u003c/code\u003e.\u003cbr\u003e• Cây gọi: \u003ccode\u003efib(4)\u003c/code\u003e gọi \u003ccode\u003efib(3)\u003c/code\u003e (5 lần) + \u003ccode\u003efib(2)\u003c/code\u003e (3 lần) + chính nó (1 lần) = \u003ccode\u003e5 + 3 + 1 = \u003cstrong\u003e9\u003c/strong\u003e\u003c/code\u003e lần gọi hàm."
+                          },
+                          {
+                              "id":  "B5-26",
+                              "type":  "mcq",
+                              "topic":  "Chương 10 • Biểu thức khởi tạo biến static",
+                              "source":  "Slide Chương 10 (tr. 24–25)",
+                              "question":  "Tại sao đoạn code sau bên trong hàm \u003ccode\u003emain()\u003c/code\u003e bị trình biên dịch C báo \u003cstrong\u003eLỖI\u003c/strong\u003e?\u003cpre class=\"code-block\"\u003eint x = 5;\nstatic int y = x + 1;\u003c/pre\u003e",
+                              "options":  [
+                                              "Vì biến static không được phép gán giá trị khởi tạo",
+                                              "Vì biến static chỉ được phép khởi tạo bằng biểu thức hằng (constant expression) xác định lúc biên dịch, không được phụ thuộc biến động x",
+                                              "Vì thiếu từ khóa auto trước int x",
+                                              "Vì x + 1 vượt quá tầm giá trị của int"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Theo bảng khởi tạo Slide Chương 10 (tr. 24–25): biến toàn cục và biến \u003ccode\u003estatic\u003c/code\u003e chỉ được khởi tạo 1 lần từ đầu chương trình nên giá trị khởi tạo \u003cstrong\u003ebắt buộc là biểu thức hằng\u003c/strong\u003e."
                           },
                           {
                               "id":  "B-OT03-E01",
@@ -7322,6 +7324,66 @@
                               "explanation":  "\u003cstrong\u003eLý thuyết:\u003c/strong\u003e struct cấp phát riêng cho từng trường (tổng kích thước + padding); union dùng chung vùng nhớ (bằng trường lớn nhất)."
                           },
                           {
+                              "id":  "B6-01",
+                              "type":  "mcq",
+                              "topic":  "L.O.5.2 • Toán tử tăng giảm ++",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 1)",
+                              "question":  "Cho đoạn chương trình sau:\u003cpre class=\"code-block\"\u003eint x = 5;\nint y = x++ + ++x;\u003c/pre\u003eGiá trị của \u003ccode\u003ey\u003c/code\u003e sau khi đoạn chương trình thực thi là bao nhiêu?",
+                              "options":  [
+                                              "10",
+                                              "11",
+                                              "12",
+                                              "13"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "Theo đáp án chuẩn đề thi 2512 (và trình biên dịch GCC phổ biến): \u003ccode\u003ex++\u003c/code\u003e lấy \u003ccode\u003e5\u003c/code\u003e rồi tăng \u003ccode\u003ex = 6\u003c/code\u003e, tiếp theo \u003ccode\u003e++x\u003c/code\u003e tăng \u003ccode\u003ex = 7\u003c/code\u003e rồi lấy \u003ccode\u003e7\u003c/code\u003e → \u003ccode\u003ey = 5 + 7 = \u003cstrong\u003e12\u003c/strong\u003e\u003c/code\u003e. (Lưu ý học thuật: chuẩn C99 coi việc sửa đổi cùng 1 biến hai lần không có sequence point là Undefined Behavior)."
+                          },
+                          {
+                              "id":  "B6-02",
+                              "type":  "mcq",
+                              "topic":  "L.O.6.1 • Truyền tham trị \u0026amp; tham biến",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 2)",
+                              "question":  "Sự khác biệt giữa truyền tham trị và truyền tham biến khi truyền đối số cho hàm là gì?",
+                              "options":  [
+                                              "Truyền tham trị truyền giá trị của đối số, truyền tham biến truyền địa chỉ của đối số.",
+                                              "Truyền tham biến nhanh hơn truyền tham trị.",
+                                              "Truyền tham trị nhanh hơn truyền tham biến.",
+                                              "Không có sự khác biệt."
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "\u003cstrong\u003eTruyền tham trị\u003c/strong\u003e sao chép giá trị của đối số vào tham số hình thức (không làm thay đổi biến gốc), còn \u003cstrong\u003etruyền tham biến\u003c/strong\u003e (qua con trỏ trong C) truyền địa chỉ của đối số nên có thể thay đổi trực tiếp giá trị biến gốc."
+                          },
+                          {
+                              "id":  "B6-03",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.2 • Độ ưu tiên toán tử",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 3)",
+                              "question":  "Chọn phát biểu đúng về độ ưu tiên của các toán tử trong C:",
+                              "options":  [
+                                              "+ cao hơn *",
+                                              "* cao hơn +",
+                                              "== cao hơn \u003e\u003e",
+                                              "|| cao hơn \u0026\u0026"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Trong C, toán tử nhân \u003ccode\u003e*\u003c/code\u003e có độ ưu tiên cao hơn toán tử cộng \u003ccode\u003e+\u003c/code\u003e. (Ngược lại: \u003ccode\u003e\u0026gt;\u0026gt;\u003c/code\u003e cao hơn \u003ccode\u003e==\u003c/code\u003e và \u003ccode\u003e\u0026amp;\u0026amp;\u003c/code\u003e cao hơn \u003ccode\u003e||\u003c/code\u003e)."
+                          },
+                          {
+                              "id":  "B6-04",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.2 • Toán tử điều kiện ? :",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 4)",
+                              "question":  "Sau khi chạy đoạn chương trình sau, các biến \u003ccode\u003ex\u003c/code\u003e và \u003ccode\u003ey\u003c/code\u003e lần lượt có giá trị bao nhiêu?\u003cpre class=\"code-block\"\u003eint main(void) {\n    int x, y, p, q;\n    p = q = 3;\n    x = (p % 2) ? 5 : 4;\n    y = (--q % 2) ? 6 : 7;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "x = 5, y = 6",
+                                              "x = 5, y = 7",
+                                              "x = 4, y = 6",
+                                              "x = 4, y = 7"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "• \u003ccode\u003ep = 3\u003c/code\u003e → \u003ccode\u003ep % 2 = 1\u003c/code\u003e (đúng) → \u003ccode\u003ex = 5\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003e--q\u003c/code\u003e giảm \u003ccode\u003eq\u003c/code\u003e từ \u003ccode\u003e3\u003c/code\u003e xuống \u003ccode\u003e2\u003c/code\u003e → \u003ccode\u003e2 % 2 = 0\u003c/code\u003e (sai) → \u003ccode\u003ey = 7\u003c/code\u003e.\u003cbr\u003e⇒ \u003cstrong\u003ex = 5, y = 7\u003c/strong\u003e."
+                          },
+                          {
                               "id":  "B6-05",
                               "type":  "mcq",
                               "topic":  "L.O.3.2 • Toán tử gán phức hợp",
@@ -7455,66 +7517,6 @@
                                           ],
                               "correctIndex":  2,
                               "explanation":  "Hàm tính giai thừa \u003ccode\u003en!\u003c/code\u003e: \u003ccode\u003ef(4) = 4 × 3 × 2 × 1 = \u003cstrong\u003e24\u003c/strong\u003e\u003c/code\u003e."
-                          },
-                          {
-                              "id":  "B6-19",
-                              "type":  "mcq",
-                              "topic":  "L.O.3.2 • Chia số nguyên \u0026amp; định dạng %.2f",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 19)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a = 5, b = 2;\nfloat c;\nc = a / b;\nprintf(\"%.2f\", c);\u003c/pre\u003eKết quả in ra màn hình là:",
-                              "options":  [
-                                              "2.50",
-                                              "2.00",
-                                              "2.5",
-                                              "2.0"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Vì \u003ccode\u003ea\u003c/code\u003e và \u003ccode\u003eb\u003c/code\u003e đều là \u003ccode\u003eint\u003c/code\u003e nên \u003ccode\u003ea / b\u003c/code\u003e thực hiện phép chia nguyên bằng \u003ccode\u003e2\u003c/code\u003e, sau đó gán vào \u003ccode\u003efloat c\u003c/code\u003e thành \u003ccode\u003e2.0f\u003c/code\u003e. Định dạng \u003ccode\u003e%.2f\u003c/code\u003e in ra \u003cstrong\u003e2.00\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B6-20",
-                              "type":  "mcq",
-                              "topic":  "L.O.3.3 • Vòng lặp while \u0026amp; break",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 20)",
-                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a = 0;\nwhile (a \u0026lt; 5)\n    if (a == 3)\n        break;\n    else\n        a++;\nprintf(\"%d\", a);\u003c/pre\u003eKết quả in ra màn hình là:",
-                              "options":  [
-                                              "5",
-                                              "3",
-                                              "4",
-                                              "0"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "\u003ccode\u003ea\u003c/code\u003e tăng lần lượt \u003ccode\u003e0 → 1 → 2 → 3\u003c/code\u003e. Khi \u003ccode\u003ea == 3\u003c/code\u003e gặp \u003ccode\u003ebreak\u003c/code\u003e thoát vòng lặp ngay → in ra \u003cstrong\u003e3\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B6-21",
-                              "type":  "mcq",
-                              "topic":  "L.O.3.4 • Truyền tham trị trong C",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 21)",
-                              "question":  "Khi truyền tham trị trong C, điều gì xảy ra?",
-                              "options":  [
-                                              "Biến trong hàm bị thay đổi giá trị thật ngoài main()",
-                                              "Giá trị của biến được sao chép vào tham số hàm",
-                                              "Địa chỉ của biến được truyền vào hàm",
-                                              "Biến toàn cục bị ghi đè"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Khi truyền tham trị (pass by value), C chỉ \u003cstrong\u003esao chép giá trị của đối số vào tham số hình thức\u003c/strong\u003e của hàm."
-                          },
-                          {
-                              "id":  "B6-22",
-                              "type":  "mcq",
-                              "topic":  "L.O.3.5 • Lớp lưu trữ register",
-                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 22)",
-                              "question":  "Khi nào nên dùng \u003ccode\u003eregister\u003c/code\u003e?",
-                              "options":  [
-                                              "Khi cần lưu trữ dữ liệu lớn",
-                                              "Khi cần lưu trữ biến dùng nhiều lần trong vòng lặp",
-                                              "Khi cần truy cập biến toàn cục",
-                                              "Khi cần giữ giá trị giữa các lần gọi hàm"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Từ khóa \u003ccode\u003eregister\u003c/code\u003e gợi ý trình biên dịch lưu biến cục bộ (thường là biến đếm vòng lặp được truy cập nhiều lần) vào thanh ghi CPU để tăng tốc độ truy xuất. (Giữ giá trị giữa các lần gọi hàm là công dụng của \u003ccode\u003estatic\u003c/code\u003e)."
                           },
                           {
                               "id":  "B-OT04-E01",
@@ -7918,6 +7920,66 @@
                               "explanation":  "Áp dụng (căn lề theo trường lớn nhất double = 8):\u003cbr /\u003e- int id: 4 byte (0..3) + 4 byte đệm (4..7)\u003cbr /\u003e- double val: 8 byte (8..15)\u003cbr /\u003e- char flag: 1 byte (16) + 7 byte đệm cuối (17..23)\u003cbr /\u003eTổng = 24 byte."
                           },
                           {
+                              "id":  "B6-19",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.2 • Chia số nguyên \u0026amp; định dạng %.2f",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 19)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a = 5, b = 2;\nfloat c;\nc = a / b;\nprintf(\"%.2f\", c);\u003c/pre\u003eKết quả in ra màn hình là:",
+                              "options":  [
+                                              "2.50",
+                                              "2.00",
+                                              "2.5",
+                                              "2.0"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Vì \u003ccode\u003ea\u003c/code\u003e và \u003ccode\u003eb\u003c/code\u003e đều là \u003ccode\u003eint\u003c/code\u003e nên \u003ccode\u003ea / b\u003c/code\u003e thực hiện phép chia nguyên bằng \u003ccode\u003e2\u003c/code\u003e, sau đó gán vào \u003ccode\u003efloat c\u003c/code\u003e thành \u003ccode\u003e2.0f\u003c/code\u003e. Định dạng \u003ccode\u003e%.2f\u003c/code\u003e in ra \u003cstrong\u003e2.00\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B6-20",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.3 • Vòng lặp while \u0026amp; break",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 20)",
+                              "question":  "Cho đoạn chương trình:\u003cpre class=\"code-block\"\u003eint a = 0;\nwhile (a \u0026lt; 5)\n    if (a == 3)\n        break;\n    else\n        a++;\nprintf(\"%d\", a);\u003c/pre\u003eKết quả in ra màn hình là:",
+                              "options":  [
+                                              "5",
+                                              "3",
+                                              "4",
+                                              "0"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003ea\u003c/code\u003e tăng lần lượt \u003ccode\u003e0 → 1 → 2 → 3\u003c/code\u003e. Khi \u003ccode\u003ea == 3\u003c/code\u003e gặp \u003ccode\u003ebreak\u003c/code\u003e thoát vòng lặp ngay → in ra \u003cstrong\u003e3\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "B6-21",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.4 • Truyền tham trị trong C",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 21)",
+                              "question":  "Khi truyền tham trị trong C, điều gì xảy ra?",
+                              "options":  [
+                                              "Biến trong hàm bị thay đổi giá trị thật ngoài main()",
+                                              "Giá trị của biến được sao chép vào tham số hàm",
+                                              "Địa chỉ của biến được truyền vào hàm",
+                                              "Biến toàn cục bị ghi đè"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Khi truyền tham trị (pass by value), C chỉ \u003cstrong\u003esao chép giá trị của đối số vào tham số hình thức\u003c/strong\u003e của hàm."
+                          },
+                          {
+                              "id":  "B6-22",
+                              "type":  "mcq",
+                              "topic":  "L.O.3.5 • Lớp lưu trữ register",
+                              "source":  "Đề CK HK251 – Mã đề 2512 (Câu 22)",
+                              "question":  "Khi nào nên dùng \u003ccode\u003eregister\u003c/code\u003e?",
+                              "options":  [
+                                              "Khi cần lưu trữ dữ liệu lớn",
+                                              "Khi cần lưu trữ biến dùng nhiều lần trong vòng lặp",
+                                              "Khi cần truy cập biến toàn cục",
+                                              "Khi cần giữ giá trị giữa các lần gọi hàm"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Từ khóa \u003ccode\u003eregister\u003c/code\u003e gợi ý trình biên dịch lưu biến cục bộ (thường là biến đếm vòng lặp được truy cập nhiều lần) vào thanh ghi CPU để tăng tốc độ truy xuất. (Giữ giá trị giữa các lần gọi hàm là công dụng của \u003ccode\u003estatic\u003c/code\u003e)."
+                          },
+                          {
                               "id":  "B6-26",
                               "type":  "mcq",
                               "topic":  "L.O.4.4 • Đệ quy bước nhảy 2",
@@ -7991,66 +8053,6 @@
                                           ],
                               "correctIndex":  1,
                               "explanation":  "Biến \u003ccode\u003ex = 20\u003c/code\u003e bên trong cặp ngoặc nhọn che khuất (shadow) biến \u003ccode\u003ex = 10\u003c/code\u003e bên ngoài → in \u003ccode\u003e20\u003c/code\u003e. Sau khi ra khỏi khối lệnh, \u003ccode\u003ex = 20\u003c/code\u003e bị hủy, lệnh \u003ccode\u003eprintf\u003c/code\u003e ngoài in \u003ccode\u003e10\u003c/code\u003e ⇒ \u003cstrong\u003e20 10\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B5-21",
-                              "type":  "mcq",
-                              "topic":  "Chương 10 \u0026amp; 14 • Đệ quy dùng biến static bên trong hàm",
-                              "source":  "Slide Chương 10 \u0026amp; 14",
-                              "question":  "Kết quả in ra màn hình của lời gọi \u003ccode\u003eprintf(\"%d\", g(5));\u003c/code\u003e với hàm sau là bao nhiêu?\u003cpre class=\"code-block\"\u003eint g(int n) {\n    static int c = 0;\n    c += n;\n    if (n \u0026lt;= 1) return c;\n    return g(n - 2);\n}\u003c/pre\u003e",
-                              "options":  [
-                                              "5",
-                                              "9",
-                                              "8",
-                                              "15"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Biến \u003ccode\u003estatic int c\u003c/code\u003e được dùng chung xuyên suốt mọi tầng đệ quy:\u003cbr\u003e• \u003ccode\u003eg(5)\u003c/code\u003e: \u003ccode\u003ec = 0 + 5 = 5\u003c/code\u003e, gọi \u003ccode\u003eg(3)\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003eg(3)\u003c/code\u003e: \u003ccode\u003ec = 5 + 3 = 8\u003c/code\u003e, gọi \u003ccode\u003eg(1)\u003c/code\u003e.\u003cbr\u003e• \u003ccode\u003eg(1)\u003c/code\u003e: \u003ccode\u003ec = 8 + 1 = 9\u003c/code\u003e, chạm \u003ccode\u003en \u0026lt;= 1\u003c/code\u003e → trả về \u003cstrong\u003e9\u003c/strong\u003e."
-                          },
-                          {
-                              "id":  "B5-22",
-                              "type":  "mcq",
-                              "topic":  "Chương 9 \u0026amp; 14 • Đệ quy tương hỗ (gián tiếp)",
-                              "source":  "Slide Chương 9 (tr. 45)",
-                              "question":  "Kết quả in ra màn hình của lời gọi \u003ccode\u003eprintf(\"%d\", A(4));\u003c/code\u003e với cặp hàm đệ quy gián tiếp sau là bao nhiêu?\u003cpre class=\"code-block\"\u003eint B(int n);\nint A(int n) {\n    if (n \u0026lt;= 0) return 0;\n    return n + B(n - 1);\n}\nint B(int n) {\n    if (n \u0026lt;= 0) return 1;\n    return n + A(n - 2);\n}\u003c/pre\u003e",
-                              "options":  [
-                                              "8",
-                                              "9",
-                                              "10",
-                                              "7"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Tính từng bước từ ngoài vào:\u003cbr\u003e\u003ccode\u003eA(4) = 4 + B(3)\u003c/code\u003e\u003cbr\u003e\u003ccode\u003eB(3) = 3 + A(1)\u003c/code\u003e\u003cbr\u003e\u003ccode\u003eA(1) = 1 + B(0) = 1 + 1 = 2\u003c/code\u003e\u003cbr\u003e⇒ \u003ccode\u003eB(3) = 3 + 2 = 5\u003c/code\u003e ⇒ \u003ccode\u003eA(4) = 4 + 5 = \u003cstrong\u003e9\u003c/strong\u003e\u003c/code\u003e."
-                          },
-                          {
-                              "id":  "B5-24",
-                              "type":  "mcq",
-                              "topic":  "Chương 14 • Tổng số lần gọi hàm của Fibonacci đệ quy",
-                              "source":  "Slide Chương 14 \u0026amp; Ôn tập giữa kỳ (L.O.2.3)",
-                              "question":  "Kết quả in ra màn hình của đoạn code C sau là gì?\u003cpre class=\"code-block\"\u003eint dem = 0;\nint fib(int n) {\n    dem++;\n    if (n \u0026lt;= 1) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\nint main() {\n    int r = fib(4);\n    printf(\"%d %d\", r, dem);\n    return 0;\n}\u003c/pre\u003e",
-                              "options":  [
-                                              "5 5",
-                                              "5 9",
-                                              "5 7",
-                                              "3 5"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "• Giá trị: \u003ccode\u003efib(0)=1, fib(1)=1, fib(2)=2, fib(3)=3, fib(4)=\u003cstrong\u003e5\u003c/strong\u003e\u003c/code\u003e.\u003cbr\u003e• Cây gọi: \u003ccode\u003efib(4)\u003c/code\u003e gọi \u003ccode\u003efib(3)\u003c/code\u003e (5 lần) + \u003ccode\u003efib(2)\u003c/code\u003e (3 lần) + chính nó (1 lần) = \u003ccode\u003e5 + 3 + 1 = \u003cstrong\u003e9\u003c/strong\u003e\u003c/code\u003e lần gọi hàm."
-                          },
-                          {
-                              "id":  "B5-26",
-                              "type":  "mcq",
-                              "topic":  "Chương 10 • Biểu thức khởi tạo biến static",
-                              "source":  "Slide Chương 10 (tr. 24–25)",
-                              "question":  "Tại sao đoạn code sau bên trong hàm \u003ccode\u003emain()\u003c/code\u003e bị trình biên dịch C báo \u003cstrong\u003eLỖI\u003c/strong\u003e?\u003cpre class=\"code-block\"\u003eint x = 5;\nstatic int y = x + 1;\u003c/pre\u003e",
-                              "options":  [
-                                              "Vì biến static không được phép gán giá trị khởi tạo",
-                                              "Vì biến static chỉ được phép khởi tạo bằng biểu thức hằng (constant expression) xác định lúc biên dịch, không được phụ thuộc biến động x",
-                                              "Vì thiếu từ khóa auto trước int x",
-                                              "Vì x + 1 vượt quá tầm giá trị của int"
-                                          ],
-                              "correctIndex":  1,
-                              "explanation":  "Theo bảng khởi tạo Slide Chương 10 (tr. 24–25): biến toàn cục và biến \u003ccode\u003estatic\u003c/code\u003e chỉ được khởi tạo 1 lần từ đầu chương trình nên giá trị khởi tạo \u003cstrong\u003ebắt buộc là biểu thức hằng\u003c/strong\u003e."
                           },
                           {
                               "id":  "B6-34",
@@ -9366,6 +9368,793 @@
                                          ]
                           }
                       ]
+    },
+    {
+        "id":  "bo-14",
+        "title":  "Đề tham khảo 1 (37 câu • EN)",
+        "subtitle":  "Đề tham khảo (Sample Final Exam) • 35 MCQs (7.00đ) + 2 Written (3.00đ)",
+        "examMinutes":  90,
+        "mcqCorrectCents":  20,
+        "mcqWrongCents":  10,
+        "description":  "Nguồn: Đề tham khảo (Sample Final Exam — EE2081, giữ nguyên tiếng Anh gốc). Cấu trúc chuẩn 37 câu: 35 MCQs (LO3.1–LO4.1, +0.20đ / -0.10đ = 7.00đ) + 2 Written Questions (3.00đ) = 10.00đ.",
+        "questions":  [
+                          {
+                              "id":  "SFE-Q1",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint a = 10, b = 20;\nint *p = \u0026amp;a, *q = \u0026amp;b;\n*p = *q + 5;\np = q;\n*p = 30;\nprintf(\"%d %d\", a, b);\u003c/pre\u003e",
+                              "options":  [
+                                              "10 30",
+                                              "25 30",
+                                              "30 20",
+                                              "25 20"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Initially \u003ccode\u003ep = \u0026amp;a\u003c/code\u003e (\u003ccode\u003e10\u003c/code\u003e), \u003ccode\u003eq = \u0026amp;b\u003c/code\u003e (\u003ccode\u003e20\u003c/code\u003e). \u003ccode\u003e\u003cem\u003ep = \u003c/em\u003eq + 5\u003c/code\u003e sets \u003ccode\u003ea = 25\u003c/code\u003e. Then \u003ccode\u003ep = q\u003c/code\u003e makes \u003ccode\u003ep\u003c/code\u003e point to \u003ccode\u003eb\u003c/code\u003e. Finally \u003ccode\u003e*p = 30\u003c/code\u003e sets \u003ccode\u003eb = 30\u003c/code\u003e. Output: \u003ccode\u003e25 30\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q2",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint arr[] = {10, 20, 30, 40};\nint *p = arr;\nint x = *p++;\nint y = (*p)++;\nint z = *++p;\nprintf(\"%d %d %d %d\", x, y, z, arr[1]);\u003c/pre\u003e",
+                              "options":  [
+                                              "10 20 30 21",
+                                              "20 21 30 21",
+                                              "10 21 30 20",
+                                              "10 20 21 21"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "- \u003ccode\u003ex = \u003cem\u003ep++\u003c/code\u003e: postfix \u003ccode\u003e++\u003c/code\u003e has higher precedence than \u003ccode\u003e\u003c/em\u003e\u003c/code\u003e; yields \u003ccode\u003e*p\u003c/code\u003e (\u003ccode\u003earr[0] = 10\u003c/code\u003e), then advances \u003ccode\u003ep\u003c/code\u003e to \u003ccode\u003e\u0026amp;arr[1]\u003c/code\u003e.\u003cbr /\u003e- \u003ccode\u003ey = (*p)++\u003c/code\u003e: dereferences \u003ccode\u003ep\u003c/code\u003e (\u003ccode\u003earr[1] = 20\u003c/code\u003e), assigns \u003ccode\u003e20\u003c/code\u003e to \u003ccode\u003ey\u003c/code\u003e, and increments \u003ccode\u003earr[1]\u003c/code\u003e to \u003ccode\u003e21\u003c/code\u003e; \u003ccode\u003ep\u003c/code\u003e stays at \u003ccode\u003e\u0026amp;arr[1]\u003c/code\u003e.\u003cbr /\u003e- \u003ccode\u003ez = *++p\u003c/code\u003e: prefix \u003ccode\u003e++\u003c/code\u003e advances \u003ccode\u003ep\u003c/code\u003e to \u003ccode\u003e\u0026amp;arr[2]\u003c/code\u003e, then dereferences to get \u003ccode\u003e30\u003c/code\u003e.\u003cbr /\u003e- \u003ccode\u003earr[1]\u003c/code\u003e is now \u003ccode\u003e21\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q3",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Given the declarations below, which statement causes a \u003cstrong\u003ecompilation error\u003c/strong\u003e?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint a = 5, b = 10;\nconst int *p1 = \u0026amp;a;\nint *const p2 = \u0026amp;a;\u003c/pre\u003e",
+                              "options":  [
+                                              "p1 = \u0026b;",
+                                              "*p2 = 20;",
+                                              "p2 = \u0026b;",
+                                              "int c = *p1;"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "- \u003ccode\u003econst int \u003cem\u003ep1\u003c/code\u003e: pointer to a \u003ccode\u003econst int\u003c/code\u003e — you \u003cstrong\u003ecan\u003c/strong\u003e reassign \u003ccode\u003ep1\u003c/code\u003e (\u003ccode\u003ep1 = \u0026amp;b\u003c/code\u003e), but cannot modify \u003ccode\u003e\u003c/em\u003ep1\u003c/code\u003e.\u003cbr /\u003e- \u003ccode\u003eint \u003cem\u003econst p2\u003c/code\u003e: \u003ccode\u003econst\u003c/code\u003e pointer to a mutable \u003ccode\u003eint\u003c/code\u003e — you \u003cstrong\u003ecan\u003c/strong\u003e modify \u003ccode\u003e\u003c/em\u003ep2\u003c/code\u003e (\u003ccode\u003e*p2 = 20\u003c/code\u003e), but \u003cstrong\u003ecannot\u003c/strong\u003e reassign \u003ccode\u003ep2\u003c/code\u003e (\u003ccode\u003ep2 = \u0026amp;b\u003c/code\u003e fails to compile)."
+                          },
+                          {
+                              "id":  "SFE-Q4",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003evoid redirect(int **pp, int *target) {\n    *pp = target;\n}\n\nint main(void) {\n    int a = 3, b = 7;\n    int *p = \u0026amp;a;\n    redirect(\u0026amp;p, \u0026amp;b);\n    *p += a;\n    printf(\"%d %d\", a, b);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "6 7",
+                                              "3 7",
+                                              "10 7",
+                                              "3 10"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "\u003ccode\u003eredirect(\u0026amp;p, \u0026amp;b)\u003c/code\u003e dereferences \u003ccode\u003epp\u003c/code\u003e to change \u003ccode\u003emain\u003c/code\u003e\u0027s \u003ccode\u003ep\u003c/code\u003e so it points to \u003ccode\u003eb\u003c/code\u003e. Then \u003ccode\u003e*p += a\u003c/code\u003e adds \u003ccode\u003e3\u003c/code\u003e to \u003ccode\u003eb\u003c/code\u003e (\u003ccode\u003e7 + 3 = 10\u003c/code\u003e), leaving \u003ccode\u003ea = 3\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q5",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Which of the following statements about a \u003ccode\u003evoid *\u003c/code\u003e (generic pointer) in ISO C is \u003cstrong\u003eTRUE\u003c/strong\u003e?",
+                              "options":  [
+                                              "A `void *` can be dereferenced directly (`*vp`) to read 1 byte of memory.",
+                                              "Pointer arithmetic such as `vp + 1` is standardized in ISO C to advance by 1 byte.",
+                                              "A `void *` can store the address of any object type, but it must be converted (cast or assigned) to a concrete object pointer type before dereferencing.",
+                                              "A `void *` always occupies `0` bytes in memory because `void` is an incomplete type."
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003evoid *\u003c/code\u003e is a generic object pointer. In ISO C it cannot be dereferenced directly and has no standard pointer arithmetic; you must convert it to a typed pointer first."
+                          },
+                          {
+                              "id":  "SFE-Q6",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint add(int a, int b) { return a + b; }\nint mul(int a, int b) { return a * b; }\n\nint apply(int (*op)(int, int), int x, int y) {\n    return op(x, y);\n}\n\nint main(void) {\n    int (*ops[2])(int, int) = {add, mul};\n    printf(\"%d\", apply(ops[1], apply(ops[0], 2, 3), 4));\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "14",
+                                              "20",
+                                              "10",
+                                              "24"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003eops[0]\u003c/code\u003e is \u003ccode\u003eadd\u003c/code\u003e and \u003ccode\u003eops[1]\u003c/code\u003e is \u003ccode\u003emul\u003c/code\u003e. First \u003ccode\u003eapply(ops[0], 2, 3)\u003c/code\u003e returns \u003ccode\u003e2 + 3 = 5\u003c/code\u003e. Then \u003ccode\u003eapply(ops[1], 5, 4)\u003c/code\u003e returns \u003ccode\u003e5 * 4 = 20\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q7",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint f(int n) {\n    static int s = 0;\n    if (n \u0026lt;= 0) return s;\n    s += n;\n    return f(n - 2);\n}\n\nint main(void) {\n    printf(\"%d \", f(5));\n    printf(\"%d\", f(3));\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "9 4",
+                                              "9 13",
+                                              "8 11",
+                                              "5 3"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003estatic int s = 0;\u003c/code\u003e is initialized \u003cstrong\u003eonce\u003c/strong\u003e and retains its value across all recursive and subsequent calls:\u003cbr /\u003e- \u003ccode\u003ef(5)\u003c/code\u003e: \u003ccode\u003es\u003c/code\u003e becomes \u003ccode\u003e0 + 5 + 3 + 1 = 9\u003c/code\u003e, returns \u003ccode\u003e9\u003c/code\u003e.\u003cbr /\u003e- \u003ccode\u003ef(3)\u003c/code\u003e: starts with \u003ccode\u003es = 9\u003c/code\u003e, adds \u003ccode\u003e3 + 1 = 4\u003c/code\u003e, becomes \u003ccode\u003e13\u003c/code\u003e, returns \u003ccode\u003e13\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q8",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003e#define SQ(x) x * x\n\nint main(void) {\n    int a = 3;\n    printf(\"%d\", SQ(a + 2));\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "25",
+                                              "15",
+                                              "11",
+                                              "13"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "Macros perform textual substitution before compilation. \u003ccode\u003eSQ(a + 2)\u003c/code\u003e expands to \u003ccode\u003ea + 2 \u003cem\u003e a + 2 = 3 + (2 \u003c/em\u003e 3) + 2 = 11\u003c/code\u003e. (Fix: \u003ccode\u003e#define SQ(x) ((x) * (x))\u003c/code\u003e, or better, use an \u003ccode\u003einline\u003c/code\u003e function.)"
+                          },
+                          {
+                              "id":  "SFE-Q9",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Consider the following function:\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint *make_val(int x) {\n    int res = x * 2;\n    return \u0026amp;res;\n}\u003c/pre\u003e\u003cbr /\u003eWhy is dereferencing the pointer returned by \u003ccode\u003emake_val(5)\u003c/code\u003e in \u003ccode\u003emain()\u003c/code\u003e \u003cstrong\u003eundefined behavior\u003c/strong\u003e?",
+                              "options":  [
+                                              "`res` is stored on the heap and must be cast before returning.",
+                                              "`res` has automatic storage duration (stack-allocated); its lifetime ends when `make_val` returns, leaving a dangling pointer.",
+                                              "The `\u0026` operator cannot be applied to a local variable initialized by an expression.",
+                                              "Functions in C are not allowed to have a pointer return type."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003eres\u003c/code\u003e is a local automatic variable stored in \u003ccode\u003emake_val\u003c/code\u003e\u0027s stack frame. Once \u003ccode\u003emake_val\u003c/code\u003e returns, \u003ccode\u003eres\u003c/code\u003e\u0027s lifetime ends, so \u003ccode\u003e\u0026amp;res\u003c/code\u003e is a \u003cstrong\u003edangling pointer\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q10",
+                              "type":  "mcq",
+                              "topic":  "LO3.1 • Advanced C \u0026 Pointers",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint a[6] = {2, 4, 6, 8, 10, 12};\nint *p1 = \u0026amp;a[1];\nint *p2 = \u0026amp;a[5];\nprintf(\"%td %d\", p2 - p1, *(p2 - 2));\u003c/pre\u003e",
+                              "options":  [
+                                              "4 8",
+                                              "16 8",
+                                              "4 6",
+                                              "5 10"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "Pointer subtraction \u003ccode\u003ep2 - p1\u003c/code\u003e yields the number of \u003cstrong\u003eelements\u003c/strong\u003e between them (\u003ccode\u003e5 - 1 = 4\u003c/code\u003e, not bytes). \u003ccode\u003e*(p2 - 2)\u003c/code\u003e is \u003ccode\u003ea[5 - 2] = a[3] = 8\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q11",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "On a 64-bit platform (\u003ccode\u003esizeof(int) = 4\u003c/code\u003e, \u003ccode\u003esizeof(void *) = 8\u003c/code\u003e), what is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003evoid check(int a[]) {\n    printf(\"%zu\", sizeof(a));\n}\n\nint main(void) {\n    int data[10] = {0};\n    printf(\"%zu \", sizeof(data));\n    check(data);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "40 40",
+                                              "10 10",
+                                              "40 4",
+                                              "40 8"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "In \u003ccode\u003emain\u003c/code\u003e, \u003ccode\u003edata\u003c/code\u003e is an array of 10 \u003ccode\u003eint\u003c/code\u003es, so \u003ccode\u003esizeof(data) = 10 \u003cem\u003e 4 = 40\u003c/code\u003e. In \u003ccode\u003evoid check(int a[])\u003c/code\u003e, the parameter \u003ccode\u003eint a[]\u003c/code\u003e is adjusted by the compiler to \u003ccode\u003eint \u003c/em\u003ea\u003c/code\u003e, so \u003ccode\u003esizeof(a) = sizeof(int *) = 8\u003c/code\u003e on 64-bit."
+                          },
+                          {
+                              "id":  "SFE-Q12",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint a[5] = {2, 4};\nint *p = a + 1;\nprintf(\"%d %d %d\", p[0], p[2], p[-1]);\u003c/pre\u003e",
+                              "options":  [
+                                              "4 0 2",
+                                              "2 4 0",
+                                              "4 2 0",
+                                              "Compilation error because negative array subscripts (`p[-1]`) are forbidden in C."
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "Partial initialization zero-fills remaining elements: \u003ccode\u003ea = {2, 4, 0, 0, 0}\u003c/code\u003e. Since \u003ccode\u003ep = \u0026amp;a[1]\u003c/code\u003e, \u003ccode\u003ep[0] = a[1] = 4\u003c/code\u003e, \u003ccode\u003ep[2] = a[3] = 0\u003c/code\u003e, and \u003ccode\u003ep[-1] = *(p - 1) = a[0] = 2\u003c/code\u003e. Negative indexing is legal in C as long as the resulting pointer stays within the array bounds."
+                          },
+                          {
+                              "id":  "SFE-Q13",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nint (*p)[3] = m;\nprintf(\"%d %d\", *(*(p + 1) + 2), p[0][1]);\u003c/pre\u003e",
+                              "options":  [
+                                              "5 2",
+                                              "6 2",
+                                              "6 4",
+                                              "3 5"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003ep\u003c/code\u003e points to row 0 (\u003ccode\u003e{1, 2, 3}\u003c/code\u003e). \u003ccode\u003ep + 1\u003c/code\u003e points to row 1 (\u003ccode\u003e{4, 5, 6}\u003c/code\u003e). \u003ccode\u003e*(p + 1) + 2\u003c/code\u003e points to \u003ccode\u003em[1][2] = 6\u003c/code\u003e. \u003ccode\u003ep[0][1]\u003c/code\u003e is \u003ccode\u003em[0][1] = 2\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q14",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Which function prototype is \u003cstrong\u003eINVALID\u003c/strong\u003e in C for accepting a 2D array declared as \u003ccode\u003eint mat[4][5];\u003c/code\u003e?",
+                              "options":  [
+                                              "void process(int a[4][5]);",
+                                              "void process(int a[][5]);",
+                                              "void process(int (*a)[5]);",
+                                              "void process(int a[4][]);"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "When passing a multidimensional array, the compiler needs the size of every dimension \u003cstrong\u003eexcept the first\u003c/strong\u003e to compute row strides (\u003ccode\u003ei * COLS + j\u003c/code\u003e). Leaving the column size empty (\u003ccode\u003ea[4][]\u003c/code\u003e) is a compilation error."
+                          },
+                          {
+                              "id":  "SFE-Q15",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003echar s[12] = \"EE2081\";\nprintf(\"%zu %zu\", sizeof(s), strlen(s));\u003c/pre\u003e",
+                              "options":  [
+                                              "7 6",
+                                              "12 7",
+                                              "12 6",
+                                              "6 6"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003esizeof(s)\u003c/code\u003e returns the total allocated array capacity in bytes (\u003ccode\u003e12\u003c/code\u003e), whereas \u003ccode\u003estrlen(s)\u003c/code\u003e counts characters up to (not including) \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e (\u003ccode\u003e\"EE2081\"\u003c/code\u003e has 6 characters)."
+                          },
+                          {
+                              "id":  "SFE-Q16",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Consider the following snippet:\u003cbr /\u003e\u003cpre class=\"code-block\"\u003echar a[] = \"hello\";\nchar *b = \"hello\";\na[0] = \u0027H\u0027;   // Line 1\nb[0] = \u0027H\u0027;   // Line 2\u003c/pre\u003e\u003cbr /\u003eWhich statement is \u003cstrong\u003eTRUE\u003c/strong\u003e?",
+                              "options":  [
+                                              "Both Line 1 and Line 2 are valid and modify their strings to `\"Hello\"`.",
+                                              "Line 1 is valid because `a` is a modifiable local array holding a copy of `\"hello\"`, whereas Line 2 invokes undefined behavior because `b` points to a string literal.",
+                                              "Line 1 causes a compilation error, while Line 2 is valid.",
+                                              "Both Line 1 and Line 2 cause undefined behavior because `\"hello\"` is always read-only."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003echar a[] = \"hello\";\u003c/code\u003e copies the literal into a modifiable stack array. \u003ccode\u003echar *b = \"hello\";\u003c/code\u003e points directly to the string literal (typically in read-only memory); writing through \u003ccode\u003eb[0]\u003c/code\u003e is undefined behavior."
+                          },
+                          {
+                              "id":  "SFE-Q17",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003echar s[] = \"HCMUT-2026\";\nchar *p = strchr(s, \u0027-\u0027);\nif (p != NULL) {\n    printf(\"%s %td\", p + 1, p - s);\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "-2026 5",
+                                              "2026 6",
+                                              "2026 5",
+                                              "HCMUT 5"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003estrchr(s, \u0027-\u0027)\u003c/code\u003e returns a pointer to \u003ccode\u003es[5]\u003c/code\u003e (\u003ccode\u003e\u0027-\u0027\u003c/code\u003e). Thus \u003ccode\u003ep + 1\u003c/code\u003e points to \u003ccode\u003e\"2026\"\u003c/code\u003e, and \u003ccode\u003ep - s = 5\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q18",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Suppose a program executes \u003ccode\u003efgets(buf, 10, stdin);\u003c/code\u003e and the user types \u003ccode\u003eABC\u003c/code\u003e followed by pressing the \u003cstrong\u003eEnter\u003c/strong\u003e key. What are the first five characters stored in \u003ccode\u003ebuf[0]\u003c/code\u003e through \u003ccode\u003ebuf[4]\u003c/code\u003e?",
+                              "options":  [
+                                              "`\u0027A\u0027`, `\u0027B\u0027`, `\u0027C\u0027`, `\u0027\\0\u0027`, indeterminate",
+                                              "`\u0027A\u0027`, `\u0027B\u0027`, `\u0027C\u0027`, `\u0027\\n\u0027`, `\u0027\\0\u0027`",
+                                              "`\u0027A\u0027`, `\u0027B\u0027`, `\u0027C\u0027`, `\u0027 \u0027`, `\u0027\\0\u0027`",
+                                              "`\u0027A\u0027`, `\u0027B\u0027`, `\u0027C\u0027`, `EOF`, `\u0027\\0\u0027`"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Unlike \u003ccode\u003escanf(\"%s\", ...)\u003c/code\u003e, \u003ccode\u003efgets()\u003c/code\u003e reads up to \u003ccode\u003en - 1\u003c/code\u003e characters \u003cstrong\u003eincluding\u003c/strong\u003e the trailing newline \u003ccode\u003e\u0027\\n\u0027\u003c/code\u003e if it fits, and always appends \u003ccode\u003e\u0027\\0\u0027\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q19",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003echar dst[10] = \"C\";\nchar src[] = \"Lang\";\nstrcat(dst, src);\ndst[2] = \u0027\\0\u0027;\nprintf(\"%s %zu\", dst, strlen(dst));\u003c/pre\u003e",
+                              "options":  [
+                                              "CL 2",
+                                              "CLang 5",
+                                              "CL 5",
+                                              "C 1"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "\u003ccode\u003estrcat(dst, src)\u003c/code\u003e produces \u003ccode\u003e\"CLang\\0\"\u003c/code\u003e. Overwriting \u003ccode\u003edst[2] = \u0027\\0\u0027\u003c/code\u003e terminates the C string after \u003ccode\u003e\u0027L\u0027\u003c/code\u003e, so \u003ccode\u003eprintf(\"%s\")\u003c/code\u003e prints \u003ccode\u003eCL\u003c/code\u003e and \u003ccode\u003estrlen(dst)\u003c/code\u003e returns \u003ccode\u003e2\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q20",
+                              "type":  "mcq",
+                              "topic":  "LO3.2 • Arrays \u0026 Strings",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Which \u003ccode\u003efopen()\u003c/code\u003e mode string opens a text file for \u003cstrong\u003eappending\u003c/strong\u003e data at the end of the file without erasing existing contents (and creates the file if it does not yet exist)?",
+                              "options":  [
+                                              "\"r\"",
+                                              "\"w\"",
+                                              "\"a\"",
+                                              "\"r+\""
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003e\"a\"\u003c/code\u003e opens for appending at EOF (creating the file if needed) without truncating existing data. (\u003ccode\u003e\"w\"\u003c/code\u003e truncates existing files; \u003ccode\u003e\"r\"\u003c/code\u003e and \u003ccode\u003e\"r+\"\u003c/code\u003e fail if the file does not exist.)"
+                          },
+                          {
+                              "id":  "SFE-Q21",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003etypedef struct {\n    int x;\n    int y;\n} Point;\n\nint main(void) {\n    Point p = {3, 4};\n    Point *ptr = \u0026amp;p;\n    ptr-\u0026gt;x += 2;\n    (*ptr).y *= 3;\n    printf(\"%d %d\", p.x, p.y);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "3 4",
+                                              "5 4",
+                                              "3 12",
+                                              "5 12"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "\u003ccode\u003eptr-\u0026gt;x += 2\u003c/code\u003e sets \u003ccode\u003ep.x = 3 + 2 = 5\u003c/code\u003e. \u003ccode\u003e(\u003cem\u003eptr).y \u003c/em\u003e= 3\u003c/code\u003e sets \u003ccode\u003ep.y = 4 * 3 = 12\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q22",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Assume a 64-bit platform with natural alignment (\u003ccode\u003esizeof(char) = 1\u003c/code\u003e, \u003ccode\u003esizeof(int) = 4\u003c/code\u003e). What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003estruct A {\n    char c1;\n    int x;\n    char c2;\n};\n\nstruct B {\n    int x;\n    char c1;\n    char c2;\n};\n\nint main(void) {\n    printf(\"%zu %zu\", sizeof(struct A), sizeof(struct B));\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "6 6",
+                                              "12 8",
+                                              "8 8",
+                                              "12 12"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "- \u003ccode\u003estruct A\u003c/code\u003e: \u003ccode\u003ec1\u003c/code\u003e (offset 0, 1B) + 3B padding + \u003ccode\u003ex\u003c/code\u003e (offset 4, 4B) + \u003ccode\u003ec2\u003c/code\u003e (offset 8, 1B) + 3B trailing padding (so total size is a multiple of max alignment 4) = \u003cstrong\u003e12 bytes\u003c/strong\u003e.\u003cbr /\u003e- \u003ccode\u003estruct B\u003c/code\u003e: \u003ccode\u003ex\u003c/code\u003e (offset 0, 4B) + \u003ccode\u003ec1\u003c/code\u003e (offset 4, 1B) + \u003ccode\u003ec2\u003c/code\u003e (offset 5, 1B) + 2B trailing padding = \u003cstrong\u003e8 bytes\u003c/strong\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q23",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003etypedef struct {\n    int id;\n    int score;\n} Student;\n\nvoid bump_val(Student s) { s.score += 10; }\nvoid bump_ptr(Student *s) { s-\u0026gt;score += 10; }\n\nint main(void) {\n    Student st = {1, 70};\n    bump_val(st);\n    bump_ptr(\u0026amp;st);\n    printf(\"%d\", st.score);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "70",
+                                              "80",
+                                              "90",
+                                              "Compilation error because structs cannot be passed by value in C."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Structs are passed \u003cstrong\u003eby value\u003c/strong\u003e in C: \u003ccode\u003ebump_val(st)\u003c/code\u003e modifies only a local copy, leaving \u003ccode\u003est.score == 70\u003c/code\u003e. \u003ccode\u003ebump_ptr(\u0026amp;st)\u003c/code\u003e modifies \u003ccode\u003est.score\u003c/code\u003e through a pointer to \u003ccode\u003e80\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q24",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003estruct Config {\n    int baud;\n    int parity;\n    int stop_bits;\n};\n\nint main(void) {\n    struct Config cfg = { .stop_bits = 2, .baud = 9600 };\n    printf(\"%d %d %d\", cfg.baud, cfg.parity, cfg.stop_bits);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "9600 0 2",
+                                              "2 9600 0",
+                                              "9600 \u003cgarbage\u003e 2",
+                                              "Compilation error because designated initializers must appear in declaration order."
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "C99/C11 designated initializers may appear in any order, and any omitted members (here \u003ccode\u003eparity\u003c/code\u003e) are automatically zero-initialized."
+                          },
+                          {
+                              "id":  "SFE-Q25",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Assume \u003ccode\u003esizeof(char) = 1\u003c/code\u003e, \u003ccode\u003esizeof(int) = 4\u003c/code\u003e, and \u003ccode\u003esizeof(double) = 8\u003c/code\u003e. Given:\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eunion Packet {\n    char tag;\n    int code;\n    double value;\n};\u003c/pre\u003e\u003cbr /\u003eWhat is \u003ccode\u003esizeof(union Packet)\u003c/code\u003e, and how are its members laid out in memory?",
+                              "options":  [
+                                              "`13` bytes; members are stored sequentially without padding.",
+                                              "`16` bytes; members are stored sequentially with alignment padding.",
+                                              "`8` bytes; all members share the same starting memory address, so only one member can hold an active value at a time.",
+                                              "`4` bytes; the compiler averages the sizes of the members."
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "A \u003ccode\u003eunion\u003c/code\u003e\u0027s size is at least the size of its largest member (\u003ccode\u003edouble\u003c/code\u003e = 8 bytes), and all members overlap starting at offset 0."
+                          },
+                          {
+                              "id":  "SFE-Q26",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Assume a \u003cstrong\u003elittle-endian\u003c/strong\u003e architecture with 32-bit \u003ccode\u003eunsigned int\u003c/code\u003e (such as x86-64 or ARM Cortex-M). What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eunion Data {\n    unsigned int word;\n    unsigned char bytes[4];\n};\n\nint main(void) {\n    union Data d;\n    d.word = 0x12345678u;\n    d.bytes[0] = 0xABu;\n    printf(\"%X\", d.word);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "AB345678",
+                                              "123456AB",
+                                              "1234AB78",
+                                              "785634AB"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "On a little-endian machine, \u003ccode\u003ebytes[0]\u003c/code\u003e is the \u003cstrong\u003eleast significant byte\u003c/strong\u003e (\u003ccode\u003e0x78\u003c/code\u003e). Replacing it with \u003ccode\u003e0xAB\u003c/code\u003e changes \u003ccode\u003e0x12345678\u003c/code\u003e to \u003ccode\u003e0x123456AB\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q27",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eenum Level {\n    LOW = 1,\n    MEDIUM,\n    HIGH = 10,\n    CRITICAL\n};\n\nint main(void) {\n    printf(\"%d %d\", MEDIUM, CRITICAL);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "2 11",
+                                              "1 10",
+                                              "2 3",
+                                              "0 11"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "Unassigned enumerators increment by 1 from the previous enumerator: \u003ccode\u003eLOW = 1\u003c/code\u003e, \u003ccode\u003eMEDIUM = 2\u003c/code\u003e, \u003ccode\u003eHIGH = 10\u003c/code\u003e, \u003ccode\u003eCRITICAL = 11\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q28",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003etypedef struct {\n    char name[8];\n    int qty;\n} Item;\n\nint main(void) {\n    Item inv[3] = {{\"LED\", 10}, {\"RES\", 25}, {\"CAP\", 15}};\n    Item *p = inv + 1;\n    printf(\"%s %d\", (p + 1)-\u0026gt;name, p-\u0026gt;qty);\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "CAP 15",
+                                              "RES 25",
+                                              "CAP 25",
+                                              "RES 15"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003ep = inv + 1\u003c/code\u003e points to \u003ccode\u003einv[1]\u003c/code\u003e (\u003ccode\u003e{\"RES\", 25}\u003c/code\u003e), so \u003ccode\u003ep-\u0026gt;qty\u003c/code\u003e is \u003ccode\u003e25\u003c/code\u003e. \u003ccode\u003ep + 1\u003c/code\u003e points to \u003ccode\u003einv[2]\u003c/code\u003e (\u003ccode\u003e{\"CAP\", 15}\u003c/code\u003e), so \u003ccode\u003e(p + 1)-\u0026gt;name\u003c/code\u003e is \u003ccode\u003e\"CAP\"\u003c/code\u003e. Output: \u003ccode\u003eCAP 25\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q29",
+                              "type":  "mcq",
+                              "topic":  "LO3.3 • User-Defined Data Types",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Compare the two declarations below:\u003cbr /\u003e\u003cpre class=\"code-block\"\u003etypedef int* IntPtr;\nIntPtr a, b;\n\n#define INT_PTR int*\nINT_PTR c, d;\u003c/pre\u003e\u003cbr /\u003eWhat are the exact types of \u003ccode\u003ea\u003c/code\u003e, \u003ccode\u003eb\u003c/code\u003e, \u003ccode\u003ec\u003c/code\u003e, and \u003ccode\u003ed\u003c/code\u003e?",
+                              "options":  [
+                                              "All four (`a`, `b`, `c`, `d`) have type `int *`.",
+                                              "`a` and `b` have type `int *`; `c` has type `int *` and `d` has type `int`.",
+                                              "`a` and `c` have type `int *`; `b` and `d` have type `int`.",
+                                              "`a` and `b` cause a compilation error because `typedef` cannot alias pointer types."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003etypedef\u003c/code\u003e creates a true type alias, so \u003ccode\u003eIntPtr a, b;\u003c/code\u003e declares both \u003ccode\u003ea\u003c/code\u003e and \u003ccode\u003eb\u003c/code\u003e as \u003ccode\u003eint \u003cem\u003e\u003c/code\u003e. \u003ccode\u003e#define\u003c/code\u003e is pure text replacement, so \u003ccode\u003eINT_PTR c, d;\u003c/code\u003e expands to \u003ccode\u003eint\u003c/em\u003e c, d;\u003c/code\u003e, where \u003ccode\u003e\u003cem\u003e\u003c/code\u003e binds only to \u003ccode\u003ec\u003c/code\u003e (\u003ccode\u003ec\u003c/code\u003e is \u003ccode\u003eint \u003c/em\u003e\u003c/code\u003e, \u003ccode\u003ed\u003c/code\u003e is \u003ccode\u003eint\u003c/code\u003e)."
+                          },
+                          {
+                              "id":  "SFE-Q30",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Which statement accurately describes the key difference between \u003ccode\u003ecalloc(n, sizeof(int))\u003c/code\u003e and \u003ccode\u003emalloc(n * sizeof(int))\u003c/code\u003e?",
+                              "options":  [
+                                              "`calloc` allocates memory on the stack, whereas `malloc` allocates memory on the heap.",
+                                              "`calloc` automatically frees the block at the end of the function, whereas `malloc` requires `free()`.",
+                                              "`calloc` initializes all allocated bytes to zero, whereas `malloc` leaves the allocated memory uninitialized (indeterminate).",
+                                              "`calloc` can only allocate arrays of `char`, whereas `malloc` works with any type."
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003ecalloc(n, size)\u003c/code\u003e zeroes all allocated bytes; \u003ccode\u003emalloc(bytes)\u003c/code\u003e leaves memory contents indeterminate."
+                          },
+                          {
+                              "id":  "SFE-Q31",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Why is \u003ccode\u003ep = realloc(p, new_size);\u003c/code\u003e considered unsafe compared to using a temporary pointer (\u003ccode\u003eint *tmp = realloc(p, new_size); if (tmp != NULL) { p = tmp; }\u003c/code\u003e)?",
+                              "options":  [
+                                              "`realloc()` always frees `p` even when it fails.",
+                                              "If `realloc()` fails, it returns `NULL` while leaving the original block allocated; overwriting `p` directly loses the pointer to the original block, causing a memory leak.",
+                                              "`realloc()` cannot accept the same variable on both sides of `=`, causing a compilation error.",
+                                              "`realloc()` only works if the result is stored in a `static` pointer."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "When \u003ccode\u003erealloc()\u003c/code\u003e fails, it returns \u003ccode\u003eNULL\u003c/code\u003e and does \u003cstrong\u003enot\u003c/strong\u003e free the old block. Assigning directly back to \u003ccode\u003ep\u003c/code\u003e destroys the only reference to the original heap block (memory leak)."
+                          },
+                          {
+                              "id":  "SFE-Q32",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What memory error occurs in the following code snippet?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint *p = malloc(5 * sizeof(int));\nint *q = malloc(5 * sizeof(int));\nif (p != NULL \u0026amp;\u0026amp; q != NULL) {\n    p = q;\n    free(p);\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "Double free",
+                                              "Stack overflow",
+                                              "Buffer overflow",
+                                              "Memory leak (the first block allocated for `p` is lost and never freed)"
+                                          ],
+                              "correctIndex":  3,
+                              "explanation":  "\u003ccode\u003ep = q;\u003c/code\u003e overwrites \u003ccode\u003ep\u003c/code\u003e with the address of the second block without freeing the first block. \u003ccode\u003efree(p)\u003c/code\u003e frees the second block (also leaving \u003ccode\u003eq\u003c/code\u003e dangling), while the first block is permanently leaked."
+                          },
+                          {
+                              "id":  "SFE-Q33",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Which of the following operations is \u003cstrong\u003eguaranteed to be safe (well-defined)\u003c/strong\u003e in Standard C?",
+                              "options":  [
+                                              "Calling `free(p)` twice in a row on the same non-`NULL` heap pointer `p`.",
+                                              "Calling `free(p)` when `p` points to a local stack variable (`int x = 5; int *p = \u0026x;`).",
+                                              "Calling `free(NULL)`.",
+                                              "Reading `p[0]` immediately after `free(p)`."
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "The C standard guarantees that \u003ccode\u003efree(NULL)\u003c/code\u003e performs no action. Double free, freeing stack memory, and reading freed memory (use-after-free) are all undefined behavior."
+                          },
+                          {
+                              "id":  "SFE-Q34",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "What is the output of the following program (assuming all allocations succeed)?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint *a = calloc(4, sizeof(int));\nif (a != NULL) {\n    for (int i = 0; i \u0026lt; 4; i++) {\n        *(a + i) = i * 2 + 1;\n    }\n    int *tmp = realloc(a, 6 * sizeof(int));\n    if (tmp != NULL) {\n        a = tmp;\n        a[4] = a[1] + a[3];\n        printf(\"%d %d\", a[2], a[4]);\n    }\n    free(a);\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "5 10",
+                                              "3 10",
+                                              "5 8",
+                                              "7 10"
+                                          ],
+                              "correctIndex":  0,
+                              "explanation":  "Loop sets \u003ccode\u003ea[0..3] = {1, 3, 5, 7}\u003c/code\u003e. \u003ccode\u003erealloc\u003c/code\u003e preserves those 4 elements when growing to 6 elements. Then \u003ccode\u003ea[4] = a[1] + a[3] = 3 + 7 = 10\u003c/code\u003e. Printing \u003ccode\u003ea[2]\u003c/code\u003e and \u003ccode\u003ea[4]\u003c/code\u003e outputs \u003ccode\u003e5 10\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-Q35",
+                              "type":  "mcq",
+                              "topic":  "LO4.1 • Dynamic Memory Allocation",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "Suppose a dynamic 2D array with \u003ccode\u003erows\u003c/code\u003e rows and \u003ccode\u003ecols\u003c/code\u003e columns was allocated as follows:\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint **mat = malloc(rows * sizeof(int *));\nfor (int i = 0; i \u0026lt; rows; i++) {\n    mat[i] = malloc(cols * sizeof(int));\n}\u003c/pre\u003e\u003cbr /\u003eAssuming all allocations succeeded, what is the \u003cstrong\u003ecorrect\u003c/strong\u003e way to release all allocated memory?",
+                              "options":  [
+                                              "`free(mat);` alone is sufficient because `mat` owns all row buffers.",
+                                              "First `free(mat);`, then loop `i = 0 .. rows - 1` calling `free(mat[i]);`.",
+                                              "First loop `i = 0 .. rows - 1` calling `free(mat[i]);`, then call `free(mat);`.",
+                                              "Call `free(*mat);` followed by `free(mat);`."
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "You must free each row \u003ccode\u003emat[i]\u003c/code\u003e \u003cstrong\u003ebefore\u003c/strong\u003e freeing the pointer array \u003ccode\u003emat\u003c/code\u003e. Freeing \u003ccode\u003emat\u003c/code\u003e first makes accessing \u003ccode\u003emat[i]\u003c/code\u003e a use-after-free bug, and calling only \u003ccode\u003efree(mat)\u003c/code\u003e leaks every row."
+                          },
+                          {
+                              "id":  "SFE-W01",
+                              "type":  "essay",
+                              "maxPoints":  1.5,
+                              "isCode":  true,
+                              "topic":  "LO3.1 • Pointers — Debug \u0026 Fix Code Errors",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "\u003cstrong\u003eWritten Question 1 (1.50 pts):\u003c/strong\u003e The program below is intended to find min/max via pointer parameters in \u003ccode\u003efind_min_max()\u003c/code\u003e, dynamically allocate and return elements strictly greater than \u003ccode\u003e10\u003c/code\u003e in \u003ccode\u003efilter_above()\u003c/code\u003e, print the results, and free allocated memory. However, it contains \u003cstrong\u003e5 distinct bugs\u003c/strong\u003e:\u003cpre class=\"code-block\"\u003e01  #include \u0026lt;stdio.h\u0026gt;\n02  #include \u0026lt;stdlib.h\u0026gt;\n03\n04  void find_min_max(const int *arr, int n, int *min_out, int *max_out) {\n05      min_out = arr[0];\n06      max_out = arr[0];\n07      for (int i = 1; i \u0026lt; n; i++) {\n08          if (*(arr + i) \u0026lt; *min_out) *min_out = *(arr + i);\n09          if (*(arr + i) \u0026gt; *max_out) *max_out = *(arr + i);\n10      }\n11  }\n12\n13  int *filter_above(const int *arr, int n, int limit, int *out_count) {\n14      int count = 0;\n15      for (int i = 0; i \u0026lt; n; i++) {\n16          if (arr[i] \u0026gt; limit) count++;\n17      }\n18      *out_count = count;\n19      int *res = malloc(count);\n20      if (res == NULL) return NULL;\n21\n22      int *w = res;\n23      for (int i = 0; i \u0026lt; n; i++) {\n24          if (arr[i] \u0026gt; limit) {\n25              *w = arr[i];\n26              w++;\n27          }\n28      }\n29      return w;\n30  }\n31\n32  int main(void) {\n33      int data[] = {12, 5, 27, 9, 18, 3};\n34      int n = sizeof(data) / sizeof(data[0]);\n35      int mn, mx;\n36      find_min_max(data, n, mn, mx);\n37      printf(\"Min = %d, Max = %d\\n\", mn, mx);\n38\n39      int filtered_n = 0;\n40      int *above = filter_above(data, n, 10, \u0026amp;filtered_n);\n41      if (above != NULL) {\n42          printf(\"Above 10 (%d):\", filtered_n);\n43          for (int i = 0; i \u0026lt; filtered_n; i++) {\n44              printf(\" %d\", above[i]);\n45          }\n46          printf(\"\\n\");\n47      }\n48      return 0;\n49  }\u003c/pre\u003e\u003cstrong\u003eTasks:\u003c/strong\u003e\u003cbr /\u003e1. (0.75 pts) Identify all 5 bugs by line number and briefly explain what is wrong with each.\u003cbr /\u003e2. (0.75 pts) Write the corrected version and state the exact output.",
+                              "modelAnswerHtml":  "\u003cpre class=\"code-block\"\u003e#include \u0026lt;stdio.h\u0026gt;\n#include \u0026lt;stdlib.h\u0026gt;\n\nvoid find_min_max(const int *arr, int n, int *min_out, int *max_out) {\n    *min_out = arr[0];\n    *max_out = arr[0];\n    for (int i = 1; i \u0026lt; n; i++) {\n        if (*(arr + i) \u0026lt; *min_out) *min_out = *(arr + i);\n        if (*(arr + i) \u0026gt; *max_out) *max_out = *(arr + i);\n    }\n}\n\nint *filter_above(const int *arr, int n, int limit, int *out_count) {\n    int count = 0;\n    for (int i = 0; i \u0026lt; n; i++) {\n        if (arr[i] \u0026gt; limit) count++;\n    }\n    *out_count = count;\n    if (count == 0) return NULL;\n\n    int *res = malloc((size_t)count * sizeof(int));\n    if (res == NULL) return NULL;\n\n    int *w = res;\n    for (int i = 0; i \u0026lt; n; i++) {\n        if (arr[i] \u0026gt; limit) {\n            *w = arr[i];\n            w++;\n        }\n    }\n    return res;\n}\n\nint main(void) {\n    int data[] = {12, 5, 27, 9, 18, 3};\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    int mn, mx;\n    find_min_max(data, n, \u0026amp;mn, \u0026amp;mx);\n    printf(\"Min = %d, Max = %d\\n\", mn, mx);\n\n    int filtered_n = 0;\n    int *above = filter_above(data, n, 10, \u0026amp;filtered_n);\n    if (above != NULL) {\n        printf(\"Above 10 (%d):\", filtered_n);\n        for (int i = 0; i \u0026lt; filtered_n; i++) {\n            printf(\" %d\", above[i]);\n        }\n        printf(\"\\n\");\n        free(above);\n        above = NULL;\n    }\n    return 0;\n}\n/* Verified Output:\nMin = 3, Max = 27\nAbove 10 (3): 12 27 18\n*/\u003c/pre\u003e",
+                              "modelCopyText":  "#include \u003cstdio.h\u003e\n#include \u003cstdlib.h\u003e\n\nvoid find_min_max(const int *arr, int n, int *min_out, int *max_out) {\n    *min_out = arr[0];\n    *max_out = arr[0];\n    for (int i = 1; i \u003c n; i++) {\n        if (*(arr + i) \u003c *min_out) *min_out = *(arr + i);\n        if (*(arr + i) \u003e *max_out) *max_out = *(arr + i);\n    }\n}\n\nint *filter_above(const int *arr, int n, int limit, int *out_count) {\n    int count = 0;\n    for (int i = 0; i \u003c n; i++) {\n        if (arr[i] \u003e limit) count++;\n    }\n    *out_count = count;\n    if (count == 0) return NULL;\n\n    int *res = malloc((size_t)count * sizeof(int));\n    if (res == NULL) return NULL;\n\n    int *w = res;\n    for (int i = 0; i \u003c n; i++) {\n        if (arr[i] \u003e limit) {\n            *w = arr[i];\n            w++;\n        }\n    }\n    return res;\n}\n\nint main(void) {\n    int data[] = {12, 5, 27, 9, 18, 3};\n    int n = (int)(sizeof(data) / sizeof(data[0]));\n    int mn, mx;\n    find_min_max(data, n, \u0026mn, \u0026mx);\n    printf(\"Min = %d, Max = %d\\n\", mn, mx);\n\n    int filtered_n = 0;\n    int *above = filter_above(data, n, 10, \u0026filtered_n);\n    if (above != NULL) {\n        printf(\"Above 10 (%d):\", filtered_n);\n        for (int i = 0; i \u003c filtered_n; i++) {\n            printf(\" %d\", above[i]);\n        }\n        printf(\"\\n\");\n        free(above);\n        above = NULL;\n    }\n    return 0;\n}\n/* Verified Output:\nMin = 3, Max = 27\nAbove 10 (3): 12 27 18\n*/",
+                              "explanation":  "5 bugs: (1) Lines 05–06: missing dereference \u003ccode\u003e*min_out = arr[0]; *max_out = arr[0];\u003c/code\u003e; (2) Line 19: \u003ccode\u003emalloc(count)\u003c/code\u003e allocates bytes instead of \u003ccode\u003e(size_t)count * sizeof(int)\u003c/code\u003e; (3) Line 29: \u003ccode\u003ereturn w;\u003c/code\u003e returns advanced pointer instead of \u003ccode\u003ereturn res;\u003c/code\u003e; (4) Line 36: \u003ccode\u003efind_min_max(data, n, mn, mx)\u003c/code\u003e missing \u003ccode\u003e\u0026amp;mn, \u0026amp;mx\u003c/code\u003e; (5) Lines 47–48: missing \u003ccode\u003efree(above);\u003c/code\u003e (memory leak). Output: \u003ccode\u003eMin = 3, Max = 27\u003c/code\u003e and \u003ccode\u003eAbove 10 (3): 12 27 18\u003c/code\u003e.",
+                              "rubric":  [
+                                             {
+                                                 "text":  "Identify \u0026 fix Lines 05–06 (*min_out, *max_out) and Line 36 (\u0026mn, \u0026mx)",
+                                                 "points":  0.45
+                                             },
+                                             {
+                                                 "text":  "Identify \u0026 fix Line 19 malloc((size_t)count * sizeof(int))",
+                                                 "points":  0.3
+                                             },
+                                             {
+                                                 "text":  "Identify \u0026 fix Line 29 return res; instead of return w;",
+                                                 "points":  0.3
+                                             },
+                                             {
+                                                 "text":  "Identify \u0026 fix missing free(above) memory leak and state exact output (Min=3, Max=27; Above 10 (3): 12 27 18)",
+                                                 "points":  0.45
+                                             }
+                                         ]
+                          },
+                          {
+                              "id":  "SFE-W02",
+                              "type":  "essay",
+                              "maxPoints":  1.5,
+                              "isCode":  false,
+                              "topic":  "LO3.3 • User-Defined Data Types — Algorithm \u0026 Flowchart",
+                              "source":  "Đề tham khảo (Sample Final Exam)",
+                              "question":  "\u003cstrong\u003eWritten Question 2 (1.50 pts):\u003c/strong\u003e An embedded controller manages an array \u003ccode\u003esensors\u003c/code\u003e of \u003ccode\u003en\u003c/code\u003e (\u003ccode\u003en \u0026gt;= 1\u003c/code\u003e) temperature sensor nodes (\u003ccode\u003eid\u003c/code\u003e, \u003ccode\u003efloat temp\u003c/code\u003e, \u003ccode\u003eSensorStatus status\u003c/code\u003e with \u003ccode\u003eOFFLINE=0, OK=1, WARNING=2, CRITICAL=3\u003c/code\u003e). Design \u003ccode\u003eanalyze_sensors(SensorNode sensors[], int n)\u003c/code\u003e:\u003cbr /\u003e• Skip \u003ccode\u003eOFFLINE\u003c/code\u003e sensors (increment \u003ccode\u003eoffline_count\u003c/code\u003e only).\u003cbr /\u003e• For active sensors: set \u003ccode\u003eCRITICAL\u003c/code\u003e (\u003ccode\u003e\u0026gt;80.0\u003c/code\u003e), \u003ccode\u003eWARNING\u003c/code\u003e (\u003ccode\u003e\u0026gt;=60.0\u003c/code\u003e), or \u003ccode\u003eOK\u003c/code\u003e; track \u003ccode\u003emax_temp\u003c/code\u003e/\u003ccode\u003emax_id\u003c/code\u003e (safe init on \u003ccode\u003eactive_count == 0\u003c/code\u003e); accumulate \u003ccode\u003esum_temp\u003c/code\u003e \u0026amp; \u003ccode\u003eactive_count\u003c/code\u003e.\u003cbr /\u003e• After loop: if \u003ccode\u003eactive_count \u0026gt; 0\u003c/code\u003e compute \u003ccode\u003eavg_temp = sum_temp / active_count\u003c/code\u003e and print summary; else print \u003ccode\u003e\u0026quot;All sensors offline\u0026quot;\u003c/code\u003e.\u003cbr /\u003e\u003cstrong\u003eTasks:\u003c/strong\u003e\u003cbr /\u003e1. (0.30 pts) Write C \u003ccode\u003etypedef enum SensorStatus\u003c/code\u003e and \u003ccode\u003etypedef struct SensorNode\u003c/code\u003e.\u003cbr /\u003e2. (0.90 pts) Describe/draw the complete Flowchart for \u003ccode\u003eanalyze_sensors()\u003c/code\u003e.\u003cbr /\u003e3. (0.30 pts) Trace on \u003ccode\u003e{101, 55.0, OK}\u003c/code\u003e, \u003ccode\u003e{102, 95.0, OFFLINE}\u003c/code\u003e, \u003ccode\u003e{103, 75.0, OK}\u003c/code\u003e and state final statuses \u0026amp; printed summary.",
+                              "modelAnswerHtml":  "\u003cpre class=\"code-block\"\u003etypedef enum {\n    OFFLINE = 0,\n    OK = 1,\n    WARNING = 2,\n    CRITICAL = 3\n} SensorStatus;\n\ntypedef struct {\n    int id;\n    float temp;\n    SensorStatus status;\n} SensorNode;\n\n/* Algorithm / Flowchart summary for analyze_sensors(SensorNode sensors[], int n):\n * 1. Init active_count=0, offline_count=0, sum_temp=0.0, max_temp=0.0, max_id=-1, i=0\n * 2. Loop while i \u0026lt; n:\n *    - If sensors[i].status == OFFLINE -\u0026gt; offline_count++ (skip rest)\n *    - Else:\n *        if temp \u0026gt; 80.0 -\u0026gt; CRITICAL\n *        else if temp \u0026gt;= 60.0 -\u0026gt; WARNING\n *        else -\u0026gt; OK\n *        if active_count == 0 || temp \u0026gt; max_temp -\u0026gt; max_temp = temp; max_id = id\n *        sum_temp += temp; active_count++\n *    - i++\n * 3. After loop:\n *    - If active_count \u0026gt; 0 -\u0026gt; avg_temp = sum_temp / active_count; print summary\n *    - Else -\u0026gt; print \"All sensors offline\"\n *\n * Dry-Run Trace (n = 3):\n * - Final statuses: sensors[0]=OK (1), sensors[1]=OFFLINE (0), sensors[2]=WARNING (2)\n * - Summary: active_count=2, offline_count=1, avg_temp=65.0, max_id=103, max_temp=75.0\n */\u003c/pre\u003e",
+                              "modelCopyText":  "typedef enum {\n    OFFLINE = 0,\n    OK = 1,\n    WARNING = 2,\n    CRITICAL = 3\n} SensorStatus;\n\ntypedef struct {\n    int id;\n    float temp;\n    SensorStatus status;\n} SensorNode;\n\n/* Algorithm / Flowchart summary for analyze_sensors(SensorNode sensors[], int n):\n * 1. Init active_count=0, offline_count=0, sum_temp=0.0, max_temp=0.0, max_id=-1, i=0\n * 2. Loop while i \u003c n:\n *    - If sensors[i].status == OFFLINE -\u003e offline_count++ (skip rest)\n *    - Else:\n *        if temp \u003e 80.0 -\u003e CRITICAL\n *        else if temp \u003e= 60.0 -\u003e WARNING\n *        else -\u003e OK\n *        if active_count == 0 || temp \u003e max_temp -\u003e max_temp = temp; max_id = id\n *        sum_temp += temp; active_count++\n *    - i++\n * 3. After loop:\n *    - If active_count \u003e 0 -\u003e avg_temp = sum_temp / active_count; print summary\n *    - Else -\u003e print \"All sensors offline\"\n *\n * Dry-Run Trace (n = 3):\n * - Final statuses: sensors[0]=OK (1), sensors[1]=OFFLINE (0), sensors[2]=WARNING (2)\n * - Summary: active_count=2, offline_count=1, avg_temp=65.0, max_id=103, max_temp=75.0\n */",
+                              "explanation":  "Key checks: \u003ccode\u003eOFFLINE\u003c/code\u003e sensor (102, 95.0°C) is skipped so its status stays \u003ccode\u003eOFFLINE\u003c/code\u003e and it does NOT affect \u003ccode\u003emax_temp\u003c/code\u003e or \u003ccode\u003eavg_temp\u003c/code\u003e. Final summary: \u003ccode\u003eactive_count = 2, offline_count = 1, avg_temp = 65.0, max_id = 103, max_temp = 75.0\u003c/code\u003e.",
+                              "rubric":  [
+                                             {
+                                                 "text":  "Task 1: Correct typedef enum SensorStatus (0..3) and typedef struct SensorNode",
+                                                 "points":  0.3
+                                             },
+                                             {
+                                                 "text":  "Task 2a: Proper init, loop i \u003c n, OFFLINE skip check, and 3-way temp classification",
+                                                 "points":  0.5
+                                             },
+                                             {
+                                                 "text":  "Task 2b: Safe max_temp init (active_count == 0) and division-by-zero guard (active_count \u003e 0)",
+                                                 "points":  0.4
+                                             },
+                                             {
+                                                 "text":  "Task 3: Correct dry-run trace (OK, OFFLINE, WARNING; active=2, offline=1, avg=65.0, max_id=103, max_temp=75.0)",
+                                                 "points":  0.3
+                                             }
+                                         ]
+                          }
+                      ]
+    },
+    {
+        "id":  "bo-15",
+        "title":  "Đề tham khảo 2 — Bonus (11 câu • EN)",
+        "subtitle":  "Đề tham khảo (Sample Final Exam - Bonus) • 10 MCQs (2.00đ) + 1 Written (1.50đ)",
+        "examMinutes":  30,
+        "mcqCorrectCents":  20,
+        "mcqWrongCents":  10,
+        "description":  "Nguồn: Đề tham khảo (Sample Final Exam - Part III Bonus, giữ nguyên tiếng Anh gốc). Gồm 10 MCQs (Lessons 1–6 \u0026 Linked Lists LO4.2 = 2.00đ) + 1 Written Linked List (1.50đ) = 3.50đ.",
+        "questions":  [
+                          {
+                              "id":  "SFE-B1",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 1 — Introduction \u0026 Compilation",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is the correct order of stages in the standard C compilation pipeline from source file (\u003ccode\u003e.c\u003c/code\u003e) to executable binary?",
+                              "options":  [
+                                              "Compiling → Preprocessing → Linking → Assembling",
+                                              "Preprocessing → Compiling → Assembling → Linking",
+                                              "Preprocessing → Assembling → Compiling → Linking",
+                                              "Assembling → Preprocessing → Compiling → Linking"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Standard C build pipeline: \u003cstrong\u003ePreprocessing → Compiling → Assembling → Linking\u003c/strong\u003e. \u003cem\u003e(Lesson 1)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B2",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 2 — Data Types \u0026 Bitwise Operators",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eunsigned int x = 0x0Au; // binary: 0000 1010\nunsigned int y = (x \u0026lt;\u0026lt; 2) | 0x03u;\nprintf(\"%u\", y);\u003c/pre\u003e",
+                              "options":  [
+                                              "40",
+                                              "43",
+                                              "23",
+                                              "15"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003e0x0A\u003c/code\u003e (\u003ccode\u003e10\u003c/code\u003e) shifted left by 2 is \u003ccode\u003e40\u003c/code\u003e (\u003ccode\u003e0b101000\u003c/code\u003e); bitwise OR with \u003ccode\u003e0x03\u003c/code\u003e (\u003ccode\u003e0b11\u003c/code\u003e) gives \u003ccode\u003e43\u003c/code\u003e (\u003ccode\u003e0b101011\u003c/code\u003e). \u003cem\u003e(Lesson 2)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B3",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 3 — Control Flow \u0026 `switch`",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint k = 2, total = 0;\nswitch (k) {\n    case 1: total += 10;\n    case 2: total += 20;\n    case 3: total += 30; break;\n    default: total += 40;\n}\nprintf(\"%d\", total);\u003c/pre\u003e",
+                              "options":  [
+                                              "20",
+                                              "50",
+                                              "90",
+                                              "60"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003ek == 2\u003c/code\u003e jumps to \u003ccode\u003ecase 2\u003c/code\u003e (\u003ccode\u003e+20\u003c/code\u003e), falls through without \u003ccode\u003ebreak\u003c/code\u003e into \u003ccode\u003ecase 3\u003c/code\u003e (\u003ccode\u003e+30\u003c/code\u003e), then exits at \u003ccode\u003ebreak\u003c/code\u003e. Total = \u003ccode\u003e50\u003c/code\u003e. \u003cem\u003e(Lesson 3)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B4",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 4 — Loop Structures",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is the output of the following C code?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint sum = 0;\nfor (int i = 1; i \u0026lt;= 5; i++) {\n    if (i % 2 == 0) continue;\n    sum += i;\n}\nprintf(\"%d\", sum);\u003c/pre\u003e",
+                              "options":  [
+                                              "6",
+                                              "15",
+                                              "9",
+                                              "1"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "\u003ccode\u003econtinue\u003c/code\u003e skips \u003ccode\u003ei = 2\u003c/code\u003e and \u003ccode\u003ei = 4\u003c/code\u003e, summing \u003ccode\u003e1 + 3 + 5 = 9\u003c/code\u003e. \u003cem\u003e(Lesson 4)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B5",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 5 — Functions, Memory Regions \u0026 Storage Classes",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "Where is an uninitialized file-scope (global) variable such as \u003ccode\u003eint g_counter;\u003c/code\u003e typically stored in a C program\u0027s memory layout, and what is its initial value at program startup?",
+                              "options":  [
+                                              "Stack; indeterminate (garbage) value",
+                                              "Heap; initialized to `0`",
+                                              "Uninitialized Data Segment (BSS); initialized to `0`",
+                                              "Text (Code) Segment; read-only `0`"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "Uninitialized global/static variables reside in the \u003cstrong\u003eBSS (Uninitialized Data Segment)\u003c/strong\u003e and are zero-initialized at runtime. \u003cem\u003e(Lesson 5)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B6",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Lesson 6 — Advanced Functions \u0026 Recursion",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is the output of the following program?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003eint mystery(int n) {\n    if (n \u0026lt;= 1) return 1;\n    return n + mystery(n - 2);\n}\n\nint main(void) {\n    printf(\"%d\", mystery(6));\n    return 0;\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "12",
+                                              "13",
+                                              "15",
+                                              "21"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003emystery(6) = 6 + mystery(4) = 6 + 4 + mystery(2) = 6 + 4 + 2 + mystery(0) = 6 + 4 + 2 + 1 = 13\u003c/code\u003e. \u003cem\u003e(Lesson 6)\u003c/em\u003e"
+                          },
+                          {
+                              "id":  "SFE-B7",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Self-Referential Structs",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "Why does \u003ccode\u003estruct Node { int data; struct Node next; };\u003c/code\u003e fail to compile, whereas \u003ccode\u003estruct Node { int data; struct Node *next; };\u003c/code\u003e compiles cleanly?",
+                              "options":  [
+                                              "`struct` members cannot have the same type name as the enclosing `struct`, even as pointers.",
+                                              "Inside its own definition, `struct Node` is an incomplete type (embedding it by value would require infinite size), whereas a pointer `struct Node *` has a known fixed size.",
+                                              "C forbids nested structs of any kind.",
+                                              "`next` is a reserved keyword in C11."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Inside \u003ccode\u003estruct Node\u003c/code\u003e, the struct type is still incomplete, so a value member \u003ccode\u003estruct Node next\u003c/code\u003e would have infinite size; a pointer \u003ccode\u003estruct Node *next\u003c/code\u003e has a fixed pointer size."
+                          },
+                          {
+                              "id":  "SFE-B8",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Prepending a Node",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "Given a singly linked list with head pointer \u003ccode\u003eNode \u003cem\u003ehead\u003c/code\u003e and a newly allocated node \u003ccode\u003eNode \u003c/em\u003en\u003c/code\u003e, which statement sequence correctly inserts \u003ccode\u003en\u003c/code\u003e at the \u003cstrong\u003ehead (front)\u003c/strong\u003e of the list?",
+                              "options":  [
+                                              "head = n; n-\u003enext = head;",
+                                              "n-\u003enext = head; head = n;",
+                                              "head-\u003enext = n; head = n;",
+                                              "n-\u003enext = head-\u003enext; head = n;"
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "Link the new node to the old head \u003cem\u003efirst\u003c/em\u003e, then update \u003ccode\u003ehead\u003c/code\u003e. Reversing the order creates a self-loop and leaks the existing list."
+                          },
+                          {
+                              "id":  "SFE-B9",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Linked List Traversal",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "Suppose a singly linked list contains \u003ccode\u003e10 -\u0026gt; 20 -\u0026gt; 30 -\u0026gt; NULL\u003c/code\u003e pointed to by \u003ccode\u003ehead\u003c/code\u003e. What is the value of \u003ccode\u003eacc\u003c/code\u003e after the loop finishes?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003etypedef struct Node {\n    int val;\n    struct Node *next;\n} Node;\n\nint acc = 0;\nfor (Node *cur = head; cur != NULL; cur = cur-\u0026gt;next) {\n    if (cur-\u0026gt;next != NULL) {\n        acc += cur-\u0026gt;val;\n    }\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "60",
+                                              "50",
+                                              "30",
+                                              "20"
+                                          ],
+                              "correctIndex":  2,
+                              "explanation":  "The condition \u003ccode\u003ecur-\u0026gt;next != NULL\u003c/code\u003e skips the last node (\u003ccode\u003e30\u003c/code\u003e), summing \u003ccode\u003e10 + 20 = 30\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-B10",
+                              "type":  "mcq",
+                              "topic":  "Bonus • Freeing a Linked List",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "What is wrong with the following loop intended to free every node in a singly linked list?\u003cbr /\u003e\u003cpre class=\"code-block\"\u003efor (Node *cur = head; cur != NULL; cur = cur-\u0026gt;next) {\n    free(cur);\n}\u003c/pre\u003e",
+                              "options":  [
+                                              "It skips freeing the first node (`head`).",
+                                              "It causes a **use-after-free** (undefined behavior) because `cur-\u003enext` is accessed *after* `free(cur)` has already released `cur`.",
+                                              "`free()` cannot be called inside a `for` loop.",
+                                              "It frees the list in reverse order, which is forbidden on the heap."
+                                          ],
+                              "correctIndex":  1,
+                              "explanation":  "\u003ccode\u003efree(cur)\u003c/code\u003e invalidates \u003ccode\u003ecur\u003c/code\u003e before the loop update expression \u003ccode\u003ecur = cur-\u0026gt;next\u003c/code\u003e reads \u003ccode\u003ecur-\u0026gt;next\u003c/code\u003e (use-after-free). Fix: save \u003ccode\u003eNode *next = cur-\u0026gt;next;\u003c/code\u003e before calling \u003ccode\u003efree(cur);\u003c/code\u003e."
+                          },
+                          {
+                              "id":  "SFE-B11",
+                              "type":  "essay",
+                              "maxPoints":  1.5,
+                              "isCode":  true,
+                              "topic":  "Bonus • Lesson 13 — Linked List Deletion (LO4.2)",
+                              "source":  "Đề tham khảo (Sample Final Exam - Bonus)",
+                              "question":  "\u003cstrong\u003eBonus B11 (1.50 pts — Written Practice: Linked List Deletion):\u003c/strong\u003e Given:\u003cpre class=\"code-block\"\u003etypedef struct Node {\n    int data;\n    struct Node *next;\n} Node;\u003c/pre\u003eWrite a C function \u003ccode\u003eint delete_first(Node **head, int target);\u003c/code\u003e that deletes the \u003cstrong\u003efirst\u003c/strong\u003e node whose \u003ccode\u003edata == target\u003c/code\u003e, frees its memory, updates \u003ccode\u003e*head\u003c/code\u003e if the head node was deleted, and returns \u003ccode\u003e1\u003c/code\u003e if a node was deleted or \u003ccode\u003e0\u003c/code\u003e if \u003ccode\u003etarget\u003c/code\u003e was not found (or if the list is empty).",
+                              "modelAnswerHtml":  "\u003cpre class=\"code-block\"\u003eint delete_first(Node **head, int target) {\n    if (head == NULL || *head == NULL) {\n        return 0;\n    }\n\n    Node *curr = *head;\n    Node *prev = NULL;\n\n    while (curr != NULL \u0026amp;\u0026amp; curr-\u0026gt;data != target) {\n        prev = curr;\n        curr = curr-\u0026gt;next;\n    }\n\n    if (curr == NULL) {\n        return 0; // target not found\n    }\n\n    if (prev == NULL) {\n        *head = curr-\u0026gt;next; // deleting the head node\n    } else {\n        prev-\u0026gt;next = curr-\u0026gt;next; // deleting a middle or tail node\n    }\n\n    free(curr);\n    return 1;\n}\u003c/pre\u003e",
+                              "modelCopyText":  "int delete_first(Node **head, int target) {\n    if (head == NULL || *head == NULL) {\n        return 0;\n    }\n\n    Node *curr = *head;\n    Node *prev = NULL;\n\n    while (curr != NULL \u0026\u0026 curr-\u003edata != target) {\n        prev = curr;\n        curr = curr-\u003enext;\n    }\n\n    if (curr == NULL) {\n        return 0; // target not found\n    }\n\n    if (prev == NULL) {\n        *head = curr-\u003enext; // deleting the head node\n    } else {\n        prev-\u003enext = curr-\u003enext; // deleting a middle or tail node\n    }\n\n    free(curr);\n    return 1;\n}",
+                              "explanation":  "Always guard \u003ccode\u003ehead == NULL || *head == NULL\u003c/code\u003e, track both \u003ccode\u003eprev\u003c/code\u003e and \u003ccode\u003ecurr\u003c/code\u003e, update \u003ccode\u003e*head = curr-\u0026gt;next\u003c/code\u003e when \u003ccode\u003eprev == NULL\u003c/code\u003e (head deletion) or \u003ccode\u003eprev-\u0026gt;next = curr-\u0026gt;next\u003c/code\u003e otherwise, then \u003ccode\u003efree(curr)\u003c/code\u003e and return \u003ccode\u003e1\u003c/code\u003e.",
+                              "rubric":  [
+                                             {
+                                                 "text":  "Handle empty list / NULL head pointer safely (return 0)",
+                                                 "points":  0.3
+                                             },
+                                             {
+                                                 "text":  "Traverse list with prev \u0026 curr until target found or NULL",
+                                                 "points":  0.4
+                                             },
+                                             {
+                                                 "text":  "Relink properly for both head node (prev == NULL -\u003e *head = curr-\u003enext) and middle/tail node",
+                                                 "points":  0.5
+                                             },
+                                             {
+                                                 "text":  "Call free(curr) and return 1 when deleted (0 if not found)",
+                                                 "points":  0.3
+                                             }
+                                         ]
+                          }
+                      ]
     }
 ];
 
@@ -9969,10 +10758,14 @@
       try { localStorage.removeItem(STORAGE_PENDING_KEY); } catch (_) {}
     }
 
-    // Lưu nháp ngầm vào bộ nhớ máy để phòng sự cố mất điện/sập trình duyệt — KHÔNG cập nhật điểm bộ đề hay gửi mạng liên tục
+    // Lưu nháp ngầm vào bộ nhớ máy để phòng sự cố mất điện/sập trình duyệt — chỉ kích hoạt khi đã trả lời ít nhất 1 câu hỏi
     function updateSilentAttemptDraft() {
       if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId || state.attemptFinalized) return;
       const live = getLiveAttemptTotals();
+      if (live.actionCount <= 0) {
+        clearPendingAttempt();
+        return;
+      }
       state.lastAnswerCount = live.actionCount;
       state.lastAnswerCorrect = live.counts.mcqCorrect;
       state.lastAnswerScoreCents = live.totalEarnedCents;
@@ -10024,9 +10817,14 @@
       } catch (_) {}
     }
 
-    // Chốt và cập nhật điểm ĐÚNG 1 LẦN CUỐI khi người dùng ngừng làm đề (nộp bài, hết giờ, đổi đề, về menu hoặc đóng tab)
+    // Chốt và cập nhật điểm ĐÚNG 1 LẦN CUỐI khi người dùng ngừng làm đề (chỉ tính khi đã trả lời ít nhất 1 câu hỏi)
     function finalizeActiveAttempt(useBeacon = false) {
       if (!state.hasActiveAttempt || state.isRetryMode || !state.currentSetId || state.attemptFinalized) return;
+      const live = getLiveAttemptTotals();
+      if (live.actionCount <= 0) {
+        clearPendingAttempt();
+        return;
+      }
       state.attemptFinalized = true;
       const payload = buildAttemptPayload();
       const payloadCents = Math.round((Number(payload.score) || 0) * 100);
@@ -11666,7 +12464,8 @@ Bạn có muốn gửi tổng điểm ${scoreStr}đ lên BXH ngay bây giờ kh�
       "bo-11": "Bộ đề 11 (OT05)",
       "bo-12": "Bộ đề 12 (HK252)",
       "bo-13": "Bộ đề 13 (ND Ôn)",
-      "bo-14": "Bộ đề 14 (Cũ)"
+      "bo-14": "Đề tham khảo 1 (EN)",
+      "bo-15": "Đề tham khảo 2 — Bonus (EN)"
     };
 
     function parseSetIdAndMode(rawSetId) {
